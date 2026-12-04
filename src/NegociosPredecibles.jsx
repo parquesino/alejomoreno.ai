@@ -1,0 +1,895 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Compass,
+  Database,
+  BrainCircuit,
+  ChevronDown,
+  MessageCircle,
+  AlertTriangle,
+  Clock,
+  Users,
+  FileText,
+  Shield,
+  TrendingUp,
+  Quote,
+} from 'lucide-react';
+
+import TestDespacho from './TestDespacho';
+import Nav from './Nav';
+
+const WHATSAPP_URL =
+  'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20hacer%20el%20test%20%22%C2%BFTu%20despacho%20funciona%20sin%20ti%3F%22';
+
+const DIAGNOSTIC_URL =
+  'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20el%20Diagn%C3%B3stico%20de%20Orden';
+
+const Section = ({ id, children, className = '' }) => (
+  <section id={id} className={`py-20 md:py-28 scroll-mt-24 ${className}`}>
+    <div className="container mx-auto px-6 max-w-6xl">{children}</div>
+  </section>
+);
+
+const Eyebrow = ({ children }) => (
+  <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-cyan-400 mb-4">
+    {children}
+  </span>
+);
+
+const PrimaryCTA = ({ href, label, dark = false, onClick }) => (
+  <a
+    href={href}
+    onClick={onClick}
+    {...(onClick ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+    className={`inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-lg transition-all ${
+      dark
+        ? 'bg-white text-slate-950 hover:bg-cyan-50 shadow-[0_0_20px_rgba(255,255,255,0.15)]'
+        : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:shadow-[0_0_40px_rgba(34,211,238,0.5)]'
+    }`}
+  >
+    {label}
+    <ArrowRight size={20} />
+  </a>
+);
+
+const Faq = ({ q, a }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-white/10">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between gap-6 py-5 text-left"
+      >
+        <span className="font-semibold text-white">{q}</span>
+        <ChevronDown
+          size={20}
+          className={`shrink-0 text-cyan-400 transition-transform ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+      {open && <p className="pb-5 text-gray-400 leading-relaxed">{a}</p>}
+    </div>
+  );
+};
+
+const Layer = ({ number, icon: Icon, title, subtitle, body, note }) => (
+  <div className="relative border border-white/10 rounded-2xl p-8 bg-slate-900/60 hover:border-cyan-500/30 transition-colors">
+    <div className="flex items-center gap-3 mb-5">
+      <div className="w-11 h-11 rounded-lg bg-cyan-950 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+        <Icon size={22} />
+      </div>
+      <div>
+        <span className="text-[0.65rem] font-bold tracking-[0.2em] uppercase text-gray-500">
+          Etapa {number}
+        </span>
+        <h3 className="text-xl font-bold text-white leading-tight">{title}</h3>
+      </div>
+    </div>
+    <p className="text-cyan-400 text-sm font-medium mb-3">{subtitle}</p>
+    <p className="text-gray-400 leading-relaxed text-sm">{body}</p>
+    {note && (
+      <p className="mt-4 text-xs text-gray-500 border-t border-white/10 pt-4 italic">{note}</p>
+    )}
+  </div>
+);
+
+const Stat = ({ value, label, sub }) => (
+  <div className="text-center p-6">
+    <div className="text-3xl md:text-4xl font-bold text-white mb-2">{value}</div>
+    <div className="text-sm font-semibold text-cyan-400 uppercase tracking-wider mb-1">{label}</div>
+    {sub && <div className="text-xs text-gray-500">{sub}</div>}
+  </div>
+);
+
+const SofiShot = ({ src, alt, url, badge, className = '' }) => (
+  <figure className={`relative ${className}`}>
+    <div className="rounded-2xl border border-white/10 overflow-hidden shadow-2xl bg-white">
+      <div className="h-8 bg-slate-950 border-b border-white/5 flex items-center gap-2 px-4">
+        <span className="w-2.5 h-2.5 rounded-full bg-red-500/40" />
+        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/40" />
+        <span className="w-2.5 h-2.5 rounded-full bg-green-500/40" />
+        <span className="ml-3 px-3 py-1 rounded-md bg-slate-900 border border-white/5 text-[10px] text-gray-500">
+          {url}
+        </span>
+      </div>
+      <img src={src} alt={alt} className="w-full" />
+    </div>
+    {badge && (
+      <div className="absolute -top-3 right-3 px-3 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold shadow-lg">
+        {badge}
+      </div>
+    )}
+  </figure>
+);
+
+export default function NegociosPredecibles() {
+  const scrollToSection = (e, id) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+      {/* NAV */}
+      <Nav />
+
+      <header className="relative pt-40 pb-20 md:pt-52 md:pb-28 overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] -z-10" />
+        <div className="container mx-auto px-6 max-w-5xl text-center relative">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="text-xs font-medium tracking-wide uppercase text-cyan-400">
+              Para despachos y firmas de servicios profesionales
+            </span>
+          </div>
+
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight mb-6 leading-[1.05]">
+            Negocios que
+            <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-600">
+              funcionan sin ti.
+            </span>
+          </h1>
+
+          <p className="text-xl md:text-2xl text-white/90 font-medium mb-6">
+            Sin ti en la operación. Contigo en la dirección.
+          </p>
+
+          <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+            Diseño el sistema que hace que tu empresa deje de depender de tu memoria, tu presencia
+            y tu humor. Y después pongo la IA donde de verdad sirve: a pensar, no a improvisar.
+          </p>
+
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6">
+            <PrimaryCTA
+              href="#test"
+              onClick={(e) => scrollToSection(e, 'test')}
+              label="Hacer el test (3 minutos)"
+            />
+            <a
+              href="#caso"
+              onClick={(e) => scrollToSection(e, 'caso')}
+              className="inline-flex items-center gap-2 text-white font-semibold hover:text-cyan-400 transition-colors"
+            >
+              Ver el caso: de US$493 a US$14.000/mes
+              <ArrowRight size={18} />
+            </a>
+          </div>
+
+          <p className="mt-8 text-sm text-gray-500">La IA piensa. El sistema ejecuta.</p>
+        </div>
+      </header>
+
+      {/* CATEGORÍA */}
+      <Section id="categoria" className="border-t border-white/5">
+        <div className="grid lg:grid-cols-2 gap-14 items-start">
+          <div>
+            <Eyebrow>La categoría</Eyebrow>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
+              Un Negocio Predecible produce
+              <br />
+              <span className="text-cyan-400">el mismo resultado sin importar quién esté delante.</span>
+            </h2>
+            <div className="space-y-5 text-gray-300 leading-relaxed">
+              <p>
+                No es un negocio que "va bien". Es un negocio que <strong className="text-white">no
+                se rompe</strong> cuando tú no estás, cuando entra alguien nuevo o cuando llega un
+                mes complicado.
+              </p>
+              <p>
+                La mayoría de empresas pequeñas no son empresas: son el trabajo de una persona con
+                clientes alrededor. Funcionan por memoria, por costumbre y por presencia. Y eso
+                tiene un techo muy bajo.
+              </p>
+              <p>
+                La IA no cambia ese techo. Lo único que hace es <strong className="text-white">llegar
+                antes</strong> al techo.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              {
+                icon: FileText,
+                t: 'El proceso está escrito',
+                d: 'Cada caso del mismo tipo se ejecuta igual. No depende de quién lo lleve ni del día que tenga.',
+              },
+              {
+                icon: Database,
+                t: 'Los datos están en un solo sitio',
+                d: 'Una única fuente de verdad. No hay tres Excels, dos WhatsApps y una carpeta en Drive.',
+              },
+              {
+                icon: Users,
+                t: 'Cada rol sabe qué decide',
+                d: 'El equipo no te consulta todo. Sabe hasta dónde llega y cuándo tiene que escalar.',
+              },
+              {
+                icon: Clock,
+                t: 'El negocio no depende de tus horas',
+                d: 'Puedes estar una semana fuera y nada se para. Eso es un negocio; lo demás es un empleo.',
+              },
+            ].map((item) => (
+              <div
+                key={item.t}
+                className="flex items-start gap-4 p-5 rounded-xl border border-white/10 bg-slate-900/50"
+              >
+                <div className="w-10 h-10 rounded-lg bg-slate-800 border border-white/5 flex items-center justify-center text-cyan-400 shrink-0">
+                  <item.icon size={20} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white text-sm mb-1">{item.t}</h4>
+                  <p className="text-sm text-gray-400 leading-relaxed">{item.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* ENEMIGO */}
+      <Section className="bg-slate-900 border-y border-white/5">
+        <div className="max-w-3xl mx-auto">
+          <Eyebrow>El error que casi todos cometen</Eyebrow>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
+            Te vendieron la IA como si fuera un empleado
+          </h2>
+          <div className="space-y-6 text-lg text-gray-300 leading-relaxed">
+            <p>
+              Llegó un proveedor, te montó un agente, te enseñó cuarenta prompts, cobró y se fue.
+            </p>
+            <p>
+              Pero la IA no conoce tu negocio. No sabe qué decides tú y qué decide un comercial. No
+              sabe qué es un cliente bueno, qué margen necesitas ni qué no se puede tocar. No sabe
+              tus reglas, porque nadie se las escribió.
+            </p>
+            <p>
+              Así que hace lo que haría cualquier empleado brillante sin contexto:{' '}
+              <strong className="text-white">improvisa</strong>.
+            </p>
+            <p>Y una empresa no puede improvisar.</p>
+          </div>
+
+          <div className="mt-10 p-8 rounded-2xl bg-slate-950 border border-cyan-500/20">
+            <p className="text-xl md:text-2xl text-white font-semibold leading-snug">
+              La IA no arregla un negocio desordenado. Lo acelera.
+              <br />
+              <span className="text-cyan-400">
+                Y si tu negocio está desordenado, lo que acelera es el desorden.
+              </span>
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* MÉTODO */}
+      <Section id="metodo">
+        <div className="text-center mb-14">
+          <Eyebrow>El método</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Método Cimiento</h2>
+          <p className="text-xl text-gray-400">
+            Cuatro etapas. En este orden. Sin saltarse ninguna.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <Layer
+            number="1"
+            icon={Compass}
+            title="Plano"
+            subtitle="Diagnóstico de Orden"
+            body="Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta de IA."
+            note="Entregable: documento de 6–8 páginas con prioridades a 90 días."
+          />
+          <Layer
+            number="2"
+            icon={Database}
+            title="Estructura"
+            subtitle="Orden + tecnología a medida"
+            body="Procesos, criterios de decisión, datos y roles. Y la tecnología que sostiene ese orden: paneles, formularios, base de datos, flujos. Todo lo que se puede resolver con una regla, se resuelve con una regla."
+            note="Aquí entra SOFI cuando el despacho lo necesita."
+          />
+          <Layer
+            number="3"
+            icon={BrainCircuit}
+            title="Inteligencia"
+            subtitle="La IA entrenada con tu negocio"
+            body="Contexto, criterios, límites y evaluación. La IA entra donde aporta de verdad: analizar, investigar, redactar, planificar. Y sale de la operación crítica."
+            note="No se vende sin la anterior. Si alguien te la vende suelta, está repitiendo el error que te trajo aquí."
+          />
+          <Layer
+            number="4"
+            icon={TrendingUp}
+            title="Crecimiento"
+            subtitle="Opcional"
+            body="Web, SEO, SEM y estrategia, cuando el negocio ya funciona sin ti. Aquí sí hay algo que escalar, porque el sistema sostiene el volumen."
+            note="No forma parte del método. Se añade después, y solo si tiene sentido."
+          />
+        </div>
+      </Section>
+
+      {/* CASO */}
+      <Section id="caso" className="bg-slate-900 border-y border-white/5">
+        <div className="grid lg:grid-cols-2 gap-14 items-start">
+          <div>
+            <Eyebrow>Caso real</Eyebrow>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
+              De US$493 al mes a US$14.000.
+              <br />
+              <span className="text-cyan-400">Una abogada, sin equipo, sin oficina.</span>
+            </h2>
+            <div className="space-y-5 text-gray-300 leading-relaxed">
+              <p>
+                En octubre de 2024 cada caso era artesanal: documentos por correo, propuestas
+                reescritas, precios decididos bajo presión y todo el conocimiento en la cabeza de una
+                persona.
+              </p>
+              <p>
+                Durante los primeros meses <strong className="text-white">no tocamos la IA</strong>.
+                Se ordenó el negocio: una base de datos como fuente única de verdad, carpetas,
+                scripts de correo, respuestas tipo, catálogo, plantillas y flujos.
+              </p>
+              <p>
+                Después construimos <strong className="text-white">SOFI</strong>, el sistema que
+                cubre la cadena completa del caso. Y solo al final llegó la IA: agentes de SEO, de
+                SEM, un copiloto y un agente de correo. Ninguno en el centro.
+              </p>
+            </div>
+            <div className="mt-8 p-5 rounded-xl border border-cyan-500/20 bg-cyan-500/5">
+              <p className="text-sm text-cyan-200 leading-relaxed">
+                <strong>El cambio que casi nadie mide:</strong> hoy una abogada lleva la operación y
+                la fundadora se dedica a alianzas y contenido. El negocio ya no la necesita dentro
+                del día a día para funcionar.
+              </p>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="rounded-2xl border border-white/10 bg-slate-900 overflow-hidden shadow-2xl">
+              <div className="h-9 bg-slate-950 border-b border-white/5 flex items-center gap-2 px-4">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500/40" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/40" />
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500/40" />
+                <span className="ml-3 px-3 py-1 rounded-md bg-slate-900 border border-white/5 text-[10px] text-gray-500">
+                  colombianpassport.com
+                </span>
+              </div>
+              <img
+                src="/colombianpassport-home.jpg"
+                alt="Web de Colombian Passport, el despacho del caso"
+                className="w-full"
+              />
+            </div>
+
+            <div className="absolute -top-4 -right-3 md:-right-5 px-4 py-2.5 rounded-xl bg-cyan-500 text-slate-950 shadow-xl">
+              <span className="block text-lg font-bold leading-none">28x</span>
+              <span className="block text-[10px] font-bold uppercase tracking-wider">
+                facturación
+              </span>
+            </div>
+
+            <div className="hidden sm:block absolute -bottom-14 -left-4 md:-left-10 max-w-[250px] p-4 rounded-xl bg-slate-950 border border-cyan-500/25 shadow-2xl">
+              <Quote size={16} className="text-cyan-400/70 mb-2" />
+              <p className="text-xs text-gray-300 leading-relaxed">
+                “Pensaba resolverlo con ChatGPT y me rechazaron. Con Camila lo conseguí.”
+              </p>
+              <p className="text-[10px] text-gray-500 mt-2">Robin Criel · Reseña de Google</p>
+            </div>
+
+            <div className="hidden sm:block absolute -bottom-6 right-2 md:-right-4 px-4 py-3 rounded-xl bg-slate-950 border border-white/10 shadow-2xl text-center">
+              <div className="text-amber-400 text-sm tracking-[0.15em]">★★★★★</div>
+              <p className="text-[10px] text-gray-400 mt-1">5,0 · +100 reseñas en Google</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20 rounded-2xl border border-white/10 bg-slate-950/60 overflow-hidden">
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+            <Stat value="28x" label="Facturación" sub="US$493 → US$14.000/mes" />
+            <Stat value="US$159.284" label="En 24 meses" sub="633 pedidos" />
+            <Stat value="+137%" label="Interanual" sub="ene–sep 2026 vs. 2025" />
+            <Stat value="64" label="Casos/persona" sub="antes 18 al mes" />
+          </div>
+          <div className="p-5 border-t border-white/10">
+            <div className="flex items-start gap-3">
+              <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-1" />
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Sí, es mi mujer. Por eso pongo los números y el sistema a la vista: para que lo
+                juzgues tú, no mi apellido.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* QUIÉN SOY */}
+      <Section className="border-t border-white/5">
+        <div className="grid lg:grid-cols-[1fr,auto] gap-10 items-center">
+          <div className="max-w-2xl">
+            <Eyebrow>Quién soy</Eyebrow>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-5 leading-snug">
+              No soy un consultor que aprendió tecnología.
+            </h2>
+            <p className="text-gray-400 leading-relaxed mb-4">
+              Empecé en 2003 fundando una empresa de software en Cali. Pasé por el Estado, dirigí
+              áreas comerciales, abrí mercados para multinacionales y llegué a dirigir la región
+              Andina de un grupo de comunicación, con la cuenta de PepsiCo Foods en tres países.
+            </p>
+            <p className="text-gray-400 leading-relaxed">
+              En 2024 lo dejé para construir el sistema de Colombian Passport. Ahí confirmé lo que
+              ahora vendo.
+            </p>
+          </div>
+          <div>
+            <Link
+              to="/quien-soy"
+              className="inline-flex items-center gap-2 text-cyan-400 font-semibold hover:text-cyan-300 transition-colors"
+            >
+              Leer la historia completa <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      {/* SOFI */}
+      <Section id="sofi">
+        <div className="max-w-3xl mb-12">
+          <Eyebrow>Fases 2 y 3</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">
+            SOFI: el sistema operativo del despacho
+          </h2>
+          <p className="text-lg text-gray-400 leading-relaxed">
+            SOFI no es un CRM. Es el sitio donde el negocio deja de depender de la memoria de su
+            fundador. Los leads se contestan, los clientes se crean con sus datos, las actas y las
+            propuestas se escriben en segundos, las facturas salen solas y cada caso avanza con su
+            flujo. La IA hace lo repetible. Tú haces lo que no se puede repetir.
+          </p>
+        </div>
+
+        <div className="mb-14 rounded-2xl border border-white/10 bg-slate-900/40 p-6 md:p-8">
+          <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">
+            Fase 2 · el rediseño
+          </span>
+          <h3 className="text-xl md:text-2xl font-bold text-white mt-2 mb-3">
+            Antes de configurar SOFI, rediseñamos cómo trabaja tu despacho.
+          </h3>
+          <p className="text-gray-400 leading-relaxed max-w-3xl">
+            Cómo entra un cliente, quién decide qué, dónde vive cada dato y qué pasa cuando alguien
+            falta. Eso no lo resuelve un software: lo resuelve una decisión. SOFI es donde esa
+            decisión se queda.
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-2 mt-8">
+            {['Entra', 'Acta', 'Propuesta', 'Pago', 'Caso', 'Cédula'].map((t, i) => (
+              <div
+                key={t}
+                className="relative rounded-xl border border-white/10 bg-slate-950/60 p-4 text-center"
+              >
+                <span className="text-[10px] text-gray-600">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="text-sm font-bold text-white mt-1">{t}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-gray-500 mt-4">
+            Cada paso deja un dato. Ese dato es lo que después usa la IA.
+          </p>
+
+          <div className="mt-6 pt-6 border-t border-white/10">
+            <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">
+              Fase 3 · la IA
+            </span>
+            <p className="text-gray-400 leading-relaxed mt-2">
+              Sobre ese orden, la IA contesta, revisa, escribe y persigue. No al revés.
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-16 mb-16">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+            <div>
+              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">01</span>
+              <h3 className="text-2xl font-bold text-white mt-2 mb-3">Los leads se contestan solos.</h3>
+              <p className="text-gray-400 leading-relaxed">
+                El WhatsApp entra en una bandeja con clientes, leads y bot. La IA responde con tu
+                información: tus servicios, tus precios, tus criterios. Cuando hace falta criterio,
+                te lo pasa a ti.
+              </p>
+            </div>
+            <SofiShot
+              src="/sofi-whatsapp.jpg?v=4"
+              alt="Bandeja de WhatsApp de SOFI con leads y clientes"
+              url="whatsapp"
+              badge="Contesta solo"
+            />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+            <SofiShot
+              src="/sofi-propuestas.jpg?v=3"
+              alt="Propuestas en SOFI con precio y estado"
+              url="propuestas"
+              badge="Cinco segundos"
+              className="lg:order-1"
+            />
+            <div className="lg:order-2">
+              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">02</span>
+              <h3 className="text-2xl font-bold text-white mt-2 mb-3">
+                La propuesta se escribe en cinco segundos.
+              </h3>
+              <p className="text-gray-400 leading-relaxed">
+                Eliges el servicio y la IA arma la propuesta: precio congelado, hitos de pago y
+                alcance. El cliente firma y paga online. El servicio se activa con el pago, no con
+                la firma.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">03</span>
+            <h3 className="text-2xl font-bold text-white mt-2 mb-3">Nada avanza de memoria.</h3>
+            <p className="text-gray-400 leading-relaxed max-w-3xl mb-6">
+              Cada caso entra con su flujo, sus inputs y sus outputs. El tablero dice en qué etapa
+              está, qué falta y cuántos días lleva de retraso. Lo que se va a romper se ve antes de
+              que se rompa.
+            </p>
+            <SofiShot
+              src="/sofi-kanban.jpg?v=3"
+              alt="Tablero de etapas de SOFI"
+              url="workflows"
+              badge="Flujo, inputs, outputs"
+            />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+            <div>
+              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">04</span>
+              <h3 className="text-2xl font-bold text-white mt-2 mb-3">
+                Todo lo que envía el cliente lo revisa la IA.
+              </h3>
+              <p className="text-gray-400 leading-relaxed">
+                El portal pide los documentos de ese servicio, no una lista genérica. La IA los lee,
+                cruza datos y marca lo que no cuadra. El abogado aprueba o rechaza: nada se radica
+                sin revisión.
+              </p>
+            </div>
+            <SofiShot
+              src="/sofi-caso.jpg?v=3"
+              alt="Expediente y documentos aprobados en SOFI"
+              url="expediente"
+              badge="Con tu criterio"
+            />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+            <SofiShot
+              src="/sofi-copilot.jpg?v=3"
+              alt="Copiloto de SOFI redactando un seguimiento"
+              url="copiloto"
+              badge="Escribe solo"
+              className="lg:order-1"
+            />
+            <div className="lg:order-2">
+              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">05</span>
+              <h3 className="text-2xl font-bold text-white mt-2 mb-3">
+                El seguimiento no depende de nadie.
+              </h3>
+              <p className="text-gray-400 leading-relaxed">
+                Cuando una propuesta lleva 64 días sin firmar, el copiloto escribe el seguimiento y
+                explica por qué. Tú lo editas o lo envías tal cual. La IA propone; el criterio sigue
+                siendo tuyo.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">06</span>
+            <h3 className="text-2xl font-bold text-white mt-2 mb-3">El día empieza resuelto.</h3>
+            <p className="text-gray-400 leading-relaxed max-w-3xl mb-6">
+              Tareas del día, casos desviados, documentos pendientes y acciones del copiloto en una
+              sola pantalla. No hay que decidir por dónde empezar: ya está decidido.
+            </p>
+            <SofiShot
+              src="/sofi-dia.jpg?v=3"
+              alt="Panel del día en SOFI"
+              url="panel del día"
+              badge="Todo resuelto"
+            />
+          </div>
+        </div>
+
+        <div className="mt-16 pt-10 border-t border-white/10">
+          <div className="text-center mb-8">
+            <span className="text-xs font-bold tracking-[0.25em] uppercase text-cyan-400">
+              Y además
+            </span>
+            <h3 className="text-2xl md:text-3xl font-bold text-white mt-3">
+              Lo que pasa antes de que lo veas.
+            </h3>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              {
+                img: '/sofi-clientes.jpg?v=5',
+                t: 'El cliente se crea solo',
+                d: 'Todos sus datos, sin volver a teclearlos.',
+              },
+              {
+                img: '/sofi-acta.jpg?v=5',
+                t: 'El acta se escribe en cinco segundos',
+                d: 'La reunión se resume sola y se asigna al caso.',
+              },
+              {
+                img: '/sofi-facturas.jpg?v=5',
+                t: 'La factura sale sola',
+                d: 'Cuando el cliente paga, la factura ya está emitida.',
+              },
+              {
+                img: '/sofi-contenido.jpg?v=5',
+                t: 'La IA escribe y te posiciona',
+                d: 'Contenido propuesto, puntuado y aprobado antes de publicar.',
+              },
+            ].map((item) => (
+              <figure
+                key={item.t}
+                className="rounded-2xl border border-white/10 bg-slate-900/40 overflow-hidden"
+              >
+                <div className="bg-white">
+                  <img src={item.img} alt={item.t} className="w-full" />
+                </div>
+                <figcaption className="p-5">
+                  <h4 className="font-bold text-white mb-1">{item.t}</h4>
+                  <p className="text-sm text-gray-400">{item.d}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
+        <p className="text-center text-white text-lg md:text-xl font-medium mt-14 mb-10 max-w-2xl mx-auto leading-relaxed">
+          Eso es un negocio predecible: la IA escribe, revisa y persigue.
+          <br className="hidden md:block" />
+          <span className="text-cyan-400">Tú te dedicas a hacerlo crecer.</span>
+        </p>
+
+        <div className="max-w-3xl mx-auto rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-8">
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-3">
+                Implantación
+              </h3>
+              <div className="text-4xl font-bold text-white">3.000–6.000 €</div>
+              <p className="text-xs text-gray-500 mt-2">
+                Configuración, migración, formación y 30 días de soporte.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-3">
+                Mensual
+              </h3>
+              <div className="text-4xl font-bold text-white">300–800 €</div>
+              <p className="text-xs text-gray-500 mt-2">
+                Alojamiento, soporte y cambios de configuración.
+              </p>
+            </div>
+          </div>
+          <p className="mt-6 pt-6 border-t border-white/10 text-sm text-gray-400">
+            SOFI no se vende suelto. Se implanta cuando el negocio ya está ordenado — si no, es otra
+            herramienta que se abandona en tres semanas.
+          </p>
+        </div>
+      </Section>
+
+      {/* TEST */}
+      <Section id="test" className="bg-slate-900 border-y border-white/5">
+        <div className="grid lg:grid-cols-2 gap-14 items-start">
+          <div>
+            <Eyebrow>Empieza aquí</Eyebrow>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+              ¿Tu despacho funciona sin ti?
+            </h2>
+            <p className="text-gray-300 leading-relaxed mb-5">
+              12 preguntas. 3 minutos. Te decimos en qué punto está tu negocio y qué lo frena
+              exactamente. Sin registro, sin llamada obligatoria.
+            </p>
+            <p className="text-gray-400 leading-relaxed mb-8">
+              Al terminar verás tu puntuación sobre 24 y qué significa. Si sales bajo, te diré
+              exactamente qué haría yo. Si sales alto, te diré que no me necesitas para ordenar.
+            </p>
+            <div className="space-y-3">
+              {[
+                ['0–6', 'El negocio eres tú'],
+                ['7–13', 'Tienes un sistema a medias'],
+                ['14–19', 'Ordenado, pero frágil'],
+                ['20–24', 'Negocio predecible'],
+              ].map(([range, title]) => (
+                <div key={range} className="flex items-center gap-4 text-sm">
+                  <span className="w-14 text-right font-bold text-cyan-400">{range}</span>
+                  <span className="text-gray-400">{title}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-xs text-gray-500">
+              Sin registro. Al terminar puedes enviarte el resultado por WhatsApp y te digo qué
+              haría yo.
+            </p>
+          </div>
+
+          <TestDespacho />
+        </div>
+      </Section>
+
+      {/* OFERTA */}
+      <Section id="oferta">
+        <div className="max-w-3xl mx-auto text-center mb-12">
+          <Eyebrow>La oferta</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Estructura</h2>
+          <p className="text-gray-400">
+            6–8 semanas. Tres plazas por trimestre. Lo hago yo, no un equipo.
+          </p>
+        </div>
+
+        <div className="max-w-3xl mx-auto rounded-2xl border border-cyan-500/25 bg-slate-900/60 overflow-hidden">
+          <div className="p-8 border-b border-white/10 text-center">
+            <div className="flex items-end justify-center gap-2">
+              <span className="text-6xl font-bold text-white">6.000 €</span>
+            </div>
+            <p className="text-sm text-gray-500 mt-2">50% al firmar · 50% a mitad del proyecto</p>
+          </div>
+
+          <div className="p-8">
+            <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-5">
+              Qué incluye
+            </h3>
+            <ul className="space-y-3">
+              {[
+                'Diagnóstico de Orden completo (si ya lo pagaste, se descuenta)',
+                'Mapa del negocio: flujo de valor, decisiones, datos y cuellos de botella',
+                'Rediseño de los procesos críticos y criterios de decisión por rol',
+                'Tecnología a medida para sostener el orden (paneles, formularios, base de datos, flujos)',
+                'IA básica entrenada con el contexto del negocio',
+                'Documentación del sistema para que no dependa de mí',
+                '30 días de soporte tras la entrega',
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-3 text-gray-300">
+                  <CheckCircle2 size={18} className="text-cyan-500 shrink-0 mt-0.5" />
+                  <span className="text-sm">{t}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 p-5 rounded-xl bg-slate-950 border border-white/10">
+              <h4 className="text-sm font-bold text-white mb-3">Qué no incluye</h4>
+              <p className="text-xs text-gray-500">
+                Ejecución operativa diaria, gestión de anuncios o redes, ni un equipo de personas.
+              </p>
+            </div>
+
+            <div className="mt-8 text-center">
+              <PrimaryCTA href={DIAGNOSTIC_URL} label="Solicitar el Diagnóstico de Orden" />
+              <p className="mt-4 text-xs text-gray-500">
+                Entrada: Diagnóstico de Orden, 750 €, descontable al 100%.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* GARANTÍA */}
+      <Section className="bg-slate-900 border-y border-white/5">
+        <div className="max-w-3xl mx-auto text-center">
+          <Eyebrow>Mi única garantía</Eyebrow>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 leading-snug">
+            Si en el diagnóstico veo que Estructura no te sirve, te lo digo y no te vendo nada.
+          </h2>
+          <p className="text-lg text-gray-400 mb-6">
+            Prefiero tres clientes bien hechos que diez a medias.
+          </p>
+          <p className="text-sm text-gray-500 italic">
+            No garantizo facturación: nadie honesto puede. Garantizo diagnóstico, criterio y que el
+            sistema quede documentado y sea tuyo.
+          </p>
+        </div>
+      </Section>
+
+      {/* FAQ */}
+      <Section>
+        <div className="max-w-3xl mx-auto">
+          <Eyebrow>Preguntas</Eyebrow>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">Lo que suelen preguntar</h2>
+          <div>
+            {[
+              {
+                q: '¿Esto es otra consultoría de IA?',
+                a: 'No. Es una consultoría de negocio que usa tecnología, y que solo pone IA cuando el negocio ya está ordenado.',
+              },
+              {
+                q: '¿Tengo que saber de IA?',
+                a: 'Al contrario. Cuanto menos tengas que saber, mejor señal es de que el sistema está bien construido.',
+              },
+              {
+                q: '¿Cuánto tiempo me va a llevar a mí?',
+                a: 'Dos sesiones de diagnóstico y unas cuatro horas repartidas durante el proyecto. El resto lo hago yo.',
+              },
+              {
+                q: '¿Qué pasa después de Estructura?',
+                a: 'Dos caminos: implantar SOFI si tu operación lo necesita, o entrenar la IA a fondo para análisis, estrategia y planificación.',
+              },
+              {
+                q: '¿Por qué solo tres plazas?',
+                a: 'Porque cada proyecto lo hago yo. No tengo un equipo detrás al que delegar tu negocio.',
+              },
+              {
+                q: '¿Trabajas en remoto?',
+                a: 'Sí. Trabajo en remoto con clientes de cualquier país. Todo en español.',
+              },
+            ].map((f) => (
+              <Faq key={f.q} q={f.q} a={f.a} />
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* CTA FINAL */}
+      <Section className="relative overflow-hidden border-t border-white/5">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-cyan-500/5 blur-3xl -z-10" />
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            Si tu negocio se para cuando tú no estás, el problema no es la IA
+          </h2>
+          <p className="text-xl text-gray-400 mb-10">
+            Es el orden. Y el orden tiene fecha de inicio.
+          </p>
+          <PrimaryCTA
+            href="#test"
+            onClick={(e) => scrollToSection(e, 'test')}
+            label="Hacer el test (3 minutos)"
+            dark
+          />
+          <p className="mt-6 text-sm text-gray-500">
+            12 preguntas. Resultado inmediato. Si no encajas, te lo digo en la primera llamada.
+          </p>
+        </div>
+      </Section>
+
+      {/* FOOTER */}
+      <footer className="bg-slate-950 border-t border-white/5 py-10">
+        <div className="container mx-auto px-6 max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
+          <p>© 2026 ALEJO MORENO.ai · Negocios Predecibles</p>
+          <div className="flex items-center gap-6">
+            <a href={WHATSAPP_URL} className="hover:text-cyan-400 flex items-center gap-2">
+              <MessageCircle size={16} /> WhatsApp
+            </a>
+            <a href="mailto:alejo@alejomoreno.ai" className="hover:text-cyan-400">
+              alejo@alejomoreno.ai
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
