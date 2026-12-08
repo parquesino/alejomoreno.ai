@@ -545,15 +545,25 @@ export default function NegociosPredecibles() {
       {/* SOFI */}
       <Section id="sofi">
         <div className="max-w-3xl mb-12">
-          <Eyebrow>Etapa 2 · Sistema</Eyebrow>
+          <Eyebrow>Etapa 2 · Sistema · por dentro</Eyebrow>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">
             SOFI: el software donde vive el orden
           </h2>
-          <p className="text-lg text-gray-400 leading-relaxed">
+          <p className="text-lg text-gray-400 leading-relaxed mb-6">
             SOFI no es un CRM. Es el sitio donde el negocio deja de depender de la memoria de su
             fundador. Los leads se contestan, los clientes se crean con sus datos, los briefs, las
             actas y el As-is de cada servicio se escriben en segundos, las facturas salen solas y cada
             servicio avanza con su flujo. La IA hace lo repetible. Tú haces lo que no se puede repetir.
+          </p>
+          <p className="text-lg text-gray-300 leading-relaxed mb-6">
+            Es la única etapa que abro por dentro en esta página, porque es donde el orden se vuelve
+            tangible. Las otras tres están resumidas arriba.
+          </p>
+          <p className="text-lg text-gray-300 leading-relaxed">
+            Y <strong className="text-white">no siempre se construye</strong>. Si tu negocio ya tiene
+            un sistema que funciona —un CRM, un ERP, una herramienta de tu sector—, no lo tiramos:
+            ordenamos lo que ya tienes y lo conectamos. SOFI entra cuando la operación vive en Excels,
+            en WhatsApps y en la cabeza de tres personas.
           </p>
         </div>
 
