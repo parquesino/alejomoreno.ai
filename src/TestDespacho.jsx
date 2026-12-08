@@ -22,7 +22,7 @@ const SCALE = [
 const QUESTIONS = [
   {
     block: 0,
-    q: 'Cuando entra un cliente nuevo o un caso complejo, ¿tienes que intervenir tú para definir cómo se va a abordar?',
+    q: 'Cuando entra un cliente nuevo o un servicio complejo, ¿tienes que intervenir tú para definir cómo se va a abordar?',
   },
   {
     block: 0,

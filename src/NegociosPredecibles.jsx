@@ -284,7 +284,7 @@ export default function NegociosPredecibles() {
               {
                 icon: FileText,
                 t: 'El proceso está escrito',
-                d: 'Cada caso del mismo tipo se ejecuta igual. No depende de quién lo lleve ni del día que tenga.',
+                d: 'Cada servicio del mismo tipo se ejecuta igual. No depende de quién lo lleve ni del día que tenga.',
               },
               {
                 icon: Database,
@@ -511,7 +511,7 @@ export default function NegociosPredecibles() {
 
       {/* QUIÉN SOY */}
       <Section className="border-t border-white/5">
-        <div className="grid lg:grid-cols-[1fr,auto] gap-10 items-center">
+        <div className="grid lg:grid-cols-[1fr,320px] gap-10 lg:gap-14 items-center">
           <div className="max-w-2xl">
             <Eyebrow>Quién soy</Eyebrow>
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-5 leading-snug">
@@ -522,12 +522,10 @@ export default function NegociosPredecibles() {
               áreas comerciales, abrí mercados para multinacionales y llegué a dirigir la región
               Andina de un grupo de comunicación, con la cuenta de PepsiCo Foods en tres países.
             </p>
-            <p className="text-gray-400 leading-relaxed">
+            <p className="text-gray-400 leading-relaxed mb-7">
               En 2024 lo dejé para construir el sistema de Colombian Passport. Ahí confirmé lo que
               ahora vendo.
             </p>
-          </div>
-          <div>
             <Link
               to="/quien-soy"
               className="inline-flex items-center gap-2 text-cyan-400 font-semibold hover:text-cyan-300 transition-colors"
@@ -535,6 +533,17 @@ export default function NegociosPredecibles() {
               Leer la historia completa <ArrowRight size={18} />
             </Link>
           </div>
+          <figure className="w-full max-w-[320px] mx-auto lg:mx-0">
+            <img
+              src="/alejo-google.jpg"
+              alt="Alejandro Moreno en Google Search Central Live, Madrid 2025"
+              className="w-full rounded-2xl border border-white/10"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-xs text-gray-500 text-center lg:text-left">
+              Google Search Central Live · Madrid, 2025
+            </figcaption>
+          </figure>
         </div>
       </Section>
 
@@ -548,8 +557,8 @@ export default function NegociosPredecibles() {
           <p className="text-lg text-gray-400 leading-relaxed">
             SOFI no es un CRM. Es el sitio donde el negocio deja de depender de la memoria de su
             fundador. Los leads se contestan, los clientes se crean con sus datos, las actas y las
-            propuestas se escriben en segundos, las facturas salen solas y cada caso avanza con su
-            flujo. La IA hace lo repetible. Tú haces lo que no se puede repetir.
+            propuestas se escriben en segundos, las facturas salen solas y cada servicio avanza con
+            su flujo. La IA hace lo repetible. Tú haces lo que no se puede repetir.
           </p>
         </div>
 
@@ -639,7 +648,7 @@ export default function NegociosPredecibles() {
             <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">03</span>
             <h3 className="text-2xl font-bold text-white mt-2 mb-3">Nada avanza de memoria.</h3>
             <p className="text-gray-400 leading-relaxed max-w-3xl mb-6">
-              Cada caso entra con su flujo, sus inputs y sus outputs. El tablero dice en qué etapa
+              Cada servicio entra con su flujo, sus inputs y sus outputs. El tablero dice en qué etapa
               está, qué falta y cuántos días lleva de retraso. Lo que se va a romper se ve antes de
               que se rompa.
             </p>
@@ -696,7 +705,7 @@ export default function NegociosPredecibles() {
             <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">06</span>
             <h3 className="text-2xl font-bold text-white mt-2 mb-3">El día empieza resuelto.</h3>
             <p className="text-gray-400 leading-relaxed max-w-3xl mb-6">
-              Tareas del día, casos desviados, documentos pendientes y acciones del copiloto en una
+              Tareas del día, servicios desviados, documentos pendientes y acciones del copiloto en una
               sola pantalla. No hay que decidir por dónde empezar: ya está decidido.
             </p>
             <SofiShot
@@ -727,7 +736,7 @@ export default function NegociosPredecibles() {
               {
                 img: '/sofi-acta.jpg?v=5',
                 t: 'El acta se escribe en cinco segundos',
-                d: 'La reunión se resume sola y se asigna al caso.',
+                d: 'La reunión se resume sola y se asigna al servicio.',
               },
               {
                 img: '/sofi-facturas.jpg?v=5',

@@ -195,7 +195,7 @@ export default function Manifiesto() {
             <ol className="mt-8 space-y-4">
               {[
                 'Puedes explicar en cinco pasos cómo va un cliente desde que pregunta hasta que paga.',
-                'Todos los casos del mismo tipo se ejecutan igual.',
+                'Todos los servicios del mismo tipo se ejecutan igual.',
                 'Hay una única fuente de verdad.',
                 'Cada rol sabe qué decide y hasta dónde llega.',
                 'Puedes estar un mes fuera y el negocio sigue facturando.',
