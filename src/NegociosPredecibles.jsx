@@ -446,7 +446,7 @@ export default function NegociosPredecibles() {
                 'Si tu operación ya tiene un sistema que funciona, no lo tiramos. Ordenamos lo que ya tienes y lo conectamos. SOFI entra cuando el negocio vive en Excels, en WhatsApps y en la cabeza de tres personas.',
               ],
               out: 'El sistema documentado y funcionando.',
-              when: 'Después del Diagnóstico. Es donde se construye el negocio predecible. Soporte de SOFI: US$500/mes.',
+              when: 'Después del Diagnóstico. Es donde se construye el negocio predecible.',
             },
             {
               n: '3',
@@ -457,7 +457,7 @@ export default function NegociosPredecibles() {
                 'La IA entra con contexto, criterios, límites y evaluación. Analiza, investiga, redacta, planifica y ejecuta. La decisión crítica sigue siendo tuya.',
                 'Nunca antes que la etapa 2. Sin criterio escrito, el agente improvisa, y un agente que improvisa es un becario brillante sin memoria.',
               ],
-              out: 'Tu negocio predecible, con la IA dentro.',
+              out: 'Agentes y skills funcionando, con sus system prompts, una biblioteca de prompts por rol y la documentación para que cualquiera del equipo los use sin ti.',
               when: 'Después de Sistema. Si alguien te la vende suelta, está repitiendo el error que te trajo aquí.',
             },
             {
