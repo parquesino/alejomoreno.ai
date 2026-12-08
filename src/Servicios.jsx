@@ -111,11 +111,12 @@ export default function Servicios() {
             Lo que convierte un negocio en predecible
           </h2>
           <p className="text-gray-400 leading-relaxed">
-            Dos piezas que van juntas: el orden primero, el sistema que lo sostiene después.
+            Tres piezas que van juntas: el orden, el software que lo sostiene y la IA que piensa
+            encima.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <ServiceCard
             icon={Compass}
             name="Sistema"
@@ -136,32 +137,33 @@ export default function Servicios() {
             when="Cuando el negocio ya está ordenado y la operación necesita un sitio donde vivir. Soporte: 500 €/mes."
             core
           />
+          <ServiceCard
+            icon={BrainCircuit}
+            name="IA"
+            tag="La etapa"
+            price="4.500 €"
+            pain="Probé ChatGPT y no me sirvió para nada serio"
+            what="Entrenamos la IA con el contexto real de tu negocio: criterios, límites, datos y evaluación. Agentes para análisis, redacción, investigación y seguimiento."
+            when="Después de Sistema. Nunca antes: sin contexto, un agente es un becario brillante sin memoria."
+            core
+          />
         </div>
       </Section>
 
       {/* INSTRUMENTOS */}
       <Section id="instrumentos" className="bg-slate-900 border-y border-white/5">
         <div className="mb-12 max-w-3xl">
-          <Eyebrow>Los instrumentos</Eyebrow>
+          <Eyebrow>Crecimiento · opcional</Eyebrow>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Las piezas que aceleran lo que ya existe
+            Los módulos que aceleran lo que ya funciona
           </h2>
           <p className="text-gray-400 leading-relaxed">
-            No son el sistema. Son lo que pones encima cuando el sistema ya funciona. Por eso
+            No son el sistema. Son lo que pones encima cuando el negocio ya funciona sin ti. Por eso
             también se venden solos — pero nunca antes de tiempo.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <ServiceCard
-            icon={BrainCircuit}
-            name="IA y agentes"
-            tag="Acelera el criterio"
-            price="4.500 €"
-            pain="Probé ChatGPT y no me sirvió para nada serio"
-            what="Entrenamos la IA con el contexto real de tu negocio: criterios, límites, datos y evaluación. Agentes para análisis, redacción, investigación y seguimiento."
-            when="Después de Sistema. Nunca antes: sin contexto, un agente es un becario brillante sin memoria."
-          />
           <ServiceCard
             icon={TrendingUp}
             name="Planificación estratégica"
