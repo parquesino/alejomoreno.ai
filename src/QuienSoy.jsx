@@ -207,7 +207,6 @@ export default function QuienSoy() {
             </span>
             <ul className="mt-8 space-y-4">
               {[
-                'Tres clientes a la vez. No más.',
                 'No vendo horas: vendo sistemas que se quedan.',
                 'Si en el diagnóstico veo que no te sirve, te lo digo.',
                 'El sistema se documenta y queda en tus manos.',

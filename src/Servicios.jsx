@@ -118,7 +118,7 @@ export default function Servicios() {
             icon={Database}
             name="SOFI"
             tag="El sistema"
-            price="3.000–6.000 € + 300–800 €/mes"
+            price="4.500 € + 500 €/mes"
             pain="El orden existe, pero vive en mi cabeza y en tres Excels"
             what="El sistema operativo del despacho: propuesta, firma, cobro, documentos, auditoría con IA, ejecución por etapas, portal del cliente y entrega. Todo en un solo lugar."
             when="Cuando el negocio ya está ordenado y la operación necesita un sitio donde vivir."
@@ -163,7 +163,7 @@ export default function Servicios() {
             icon={Globe}
             name="Desarrollo web"
             tag="Entrada"
-            price="1.500–3.500 €"
+            price="2.500 €"
             pain="Mi web no vende, solo existe"
             what="Sitios y landings construidas para convertir: arquitectura, copy, velocidad y medición. No plantillas disfrazadas."
             when="Cuando la web es parte del cuello de botella comercial. Siempre con auditoría previa."
@@ -172,7 +172,7 @@ export default function Servicios() {
             icon={Search}
             name="SEO + AIO"
             tag="Recurrente"
-            price="900–2.500 €/mes"
+            price="1.500 €/mes"
             pain="No aparezco en Google ni me mencionan las IA"
             what="Posicionamiento en Google y en respuestas de IA: arquitectura de contenidos, datos estructurados y autoridad semántica."
             when="Cuando ya sabes qué vendes y a quién. El SEO amplifica un negocio claro; no arregla uno confuso."
@@ -181,7 +181,7 @@ export default function Servicios() {
             icon={Megaphone}
             name="Gestión SEM"
             tag="Recurrente"
-            price="600–1.500 €/mes + inversión"
+            price="900 €/mes + inversión"
             pain="Pago anuncios y no sé qué funciona"
             what="Campañas con medición real: qué anuncio trae qué cliente y a qué coste. Sin métricas de vanidad."
             when="Cuando hay una oferta que ya convierte y solo falta volumen."
@@ -190,7 +190,7 @@ export default function Servicios() {
             icon={GraduationCap}
             name="Formación"
             tag="Entrada"
-            price="500–1.500 €"
+            price="900 €"
             pain="Mi equipo no sabe vender ni medir lo que hace"
             what="Formación práctica en marketing digital y uso estratégico de IA, adaptada a tu sector. Con casos, no con teoría."
             when="Cuando el equipo es el cuello de botella. También es la mejor forma de conocernos."

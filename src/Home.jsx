@@ -485,15 +485,15 @@ export default function Home() {
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">¿Listo para dominar el nuevo territorio?</h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-12">
-            Como solopreneur, mi capacidad es limitada. Solo trabajo con <span className="text-white font-bold underline decoration-cyan-500 underline-offset-4">3 clientes estratégicos</span> a la vez para garantizar resultados.
+            Como solopreneur, mi capacidad es limitada. Trabajo con <span className="text-white font-bold underline decoration-cyan-500 underline-offset-4">pocos clientes estratégicos</span> a la vez para garantizar resultados.
           </p>
           <a 
-            href="https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20solicitar%20una%20de%20las%203%20plazas%20estrat%C3%A9gicas%20disponibles" 
+            href="https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20solicitar%20una%20plaza%20estrat%C3%A9gica%20disponible" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-block w-full md:w-auto bg-white text-slate-950 px-10 py-5 rounded-full font-bold text-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:scale-105 hover:bg-cyan-50"
           >
-            Solicitar una de las 3 plazas disponibles
+            Solicitar una plaza disponible
           </a>
         </div>
       </section>

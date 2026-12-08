@@ -682,7 +682,7 @@ export default function NegociosPredecibles() {
               <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-3">
                 Implantación
               </h3>
-              <div className="text-4xl font-bold text-white">3.000–6.000 €</div>
+              <div className="text-4xl font-bold text-white">4.500 €</div>
               <p className="text-xs text-gray-500 mt-2">
                 Configuración, migración, formación y 30 días de soporte.
               </p>
@@ -691,7 +691,7 @@ export default function NegociosPredecibles() {
               <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-3">
                 Mensual
               </h3>
-              <div className="text-4xl font-bold text-white">300–800 €</div>
+              <div className="text-4xl font-bold text-white">500 €</div>
               <p className="text-xs text-gray-500 mt-2">
                 Alojamiento, soporte y cambios de configuración.
               </p>
@@ -749,7 +749,7 @@ export default function NegociosPredecibles() {
           <Eyebrow>La oferta</Eyebrow>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Estructura</h2>
           <p className="text-gray-400">
-            6–8 semanas. Tres plazas por trimestre. Lo hago yo, no un equipo.
+            6–8 semanas. Lo hago yo, no un equipo.
           </p>
         </div>
 
@@ -807,7 +807,7 @@ export default function NegociosPredecibles() {
             Si en el diagnóstico veo que Estructura no te sirve, te lo digo y no te vendo nada.
           </h2>
           <p className="text-lg text-gray-400 mb-6">
-            Prefiero tres clientes bien hechos que diez a medias.
+            Prefiero pocos clientes bien hechos que muchos a medias.
           </p>
           <p className="text-sm text-gray-500 italic">
             No garantizo facturación: nadie honesto puede. Garantizo diagnóstico, criterio y que el
@@ -838,10 +838,6 @@ export default function NegociosPredecibles() {
               {
                 q: '¿Qué pasa después de Estructura?',
                 a: 'Dos caminos: implantar SOFI si tu operación lo necesita, o entrenar la IA a fondo para análisis, estrategia y planificación.',
-              },
-              {
-                q: '¿Por qué solo tres plazas?',
-                a: 'Porque cada proyecto lo hago yo. No tengo un equipo detrás al que delegar tu negocio.',
               },
               {
                 q: '¿Trabajas en remoto?',
