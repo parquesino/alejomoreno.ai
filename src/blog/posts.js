@@ -11,7 +11,7 @@ export const posts = [
     blocks: [
       {
         t: 'p',
-        text: 'Hace unas semanas grabé un podcast con NotebookLM en el que discutía conmigo mismo. Una voz era la mía de hace veinte años: la del SEO que construía autopistas perfectas. La otra era la que llevo dentro desde que la IA generativa empezó a responder preguntas antes de que nadie hiciera clic.',
+        text: 'Hoy grabé un podcast con NotebookLM en el que discutía conmigo mismo. Una voz era la mía de hace veinte años: la del SEO que construía autopistas perfectas. La otra era la que llevo dentro desde que la IA generativa empezó a responder preguntas antes de que nadie hiciera clic.',
       },
       {
         t: 'p',
