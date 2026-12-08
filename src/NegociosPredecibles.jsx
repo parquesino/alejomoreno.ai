@@ -504,8 +504,10 @@ export default function NegociosPredecibles() {
               </div>
             ))}
           </div>
-          <p className="text-xs text-gray-500 mt-4">
-            Cada paso deja un dato. Ese dato es lo que después usa la IA.
+          <p className="text-sm text-gray-400 mt-5 leading-relaxed max-w-3xl">
+            Cada paso define qué se hace, cómo se hace, quién lo hace y qué debe estar resuelto antes
+            de pasar al siguiente. Todo con el criterio del experto. Ese es el material que después
+            usa la IA.
           </p>
 
           <div className="mt-6 pt-6 border-t border-white/10">
