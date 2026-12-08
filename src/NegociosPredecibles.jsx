@@ -167,7 +167,7 @@ export default function NegociosPredecibles() {
             <PrimaryCTA
               href="#test"
               onClick={(e) => scrollToSection(e, 'test')}
-              label="Hacer el test (3 minutos)"
+              label="Hacer el test (1 minuto)"
             />
             <Link
               to="/agenda"
@@ -748,19 +748,19 @@ export default function NegociosPredecibles() {
               ¿Tu despacho funciona sin ti?
             </h2>
             <p className="text-gray-300 leading-relaxed mb-5">
-              12 preguntas. 3 minutos. Te decimos en qué punto está tu negocio y qué lo frena
+              4 preguntas. 1 minuto. Te decimos en qué punto está tu negocio y qué lo frena
               exactamente. Sin registro, sin llamada obligatoria.
             </p>
             <p className="text-gray-400 leading-relaxed mb-8">
-              Al terminar verás tu puntuación sobre 24 y qué significa. Si sales bajo, te diré
+              Al terminar verás tu puntuación sobre 8 y qué significa. Si sales bajo, te diré
               exactamente qué haría yo. Si sales alto, te diré que no me necesitas para ordenar.
             </p>
             <div className="space-y-3">
               {[
-                ['0–6', 'El negocio eres tú'],
-                ['7–13', 'Tienes un sistema a medias'],
-                ['14–19', 'Ordenado, pero frágil'],
-                ['20–24', 'Negocio predecible'],
+                ['0–2', 'El negocio eres tú'],
+                ['3–4', 'Tienes un sistema a medias'],
+                ['5–6', 'Ordenado, pero frágil'],
+                ['7–8', 'Negocio predecible'],
               ].map(([range, title]) => (
                 <div key={range} className="flex items-center gap-4 text-sm">
                   <span className="w-14 text-right font-bold text-cyan-400">{range}</span>
@@ -923,11 +923,11 @@ export default function NegociosPredecibles() {
           <PrimaryCTA
             href="#test"
             onClick={(e) => scrollToSection(e, 'test')}
-            label="Hacer el test (3 minutos)"
+            label="Hacer el test (1 minuto)"
             dark
           />
           <p className="mt-6 text-sm text-gray-500">
-            12 preguntas. Resultado inmediato. Si no encajas, te lo digo en la primera llamada.
+            4 preguntas. Resultado inmediato. Si no encajas, te lo digo en la primera llamada.
           </p>
         </div>
       </Section>

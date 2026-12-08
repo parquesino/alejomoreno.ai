@@ -277,7 +277,7 @@ export default function QuienSoy() {
             >
               Hacer el test <ArrowRight size={20} />
             </Link>
-            <p className="mt-6 text-sm text-gray-500">12 preguntas. 3 minutos. Sin registro.</p>
+            <p className="mt-6 text-sm text-gray-500">4 preguntas. 1 minuto. Sin registro.</p>
           </div>
         </div>
       </article>

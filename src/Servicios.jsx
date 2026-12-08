@@ -272,7 +272,7 @@ export default function Servicios() {
               to="/"
               className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
             >
-              Hacer el test (3 minutos) <ArrowRight size={20} />
+              Hacer el test (1 minuto) <ArrowRight size={20} />
             </Link>
             <a
               href={WHATSAPP_URL}
