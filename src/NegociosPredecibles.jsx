@@ -253,9 +253,9 @@ export default function NegociosPredecibles() {
           <div>
             <Eyebrow>La categoría</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
-              Un Negocio Predecible produce
+              Un negocio predecible produce el mismo resultado
               <br />
-              <span className="text-cyan-400">el mismo resultado sin importar quién esté delante.</span>
+              <span className="text-cyan-400">sin importar quién esté delante. Y crece.</span>
             </h2>
             <div className="space-y-5 text-gray-300 leading-relaxed">
               <p>
