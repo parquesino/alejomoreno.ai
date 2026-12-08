@@ -209,40 +209,33 @@ export default function NegociosPredecibles() {
               en el fondo, si no pasa todo por tus manos, sientes que pierdes el control.
             </p>
             <p>
-              Haz esta prueba mental: mañana te roban el móvil y pasas quince días sin abrir WhatsApp
-              ni el correo. Las ventas se frenan. Las entregas se atrasan. Los clientes empiezan a
-              reclamar.
+              Haz esta prueba mental: mañana te roban el teléfono y pasas quince días sin abrir
+              WhatsApp ni el correo.
             </p>
+            <p>Las ventas se frenan. Las entregas se atrasan. Los clientes empiezan a reclamar.</p>
             <p>
               Eso no es dirigir un negocio. Es ser el cuello de botella de tu propia operación.
             </p>
             <p>
-              Y cuando alguien saca el tema de la IA, asientes, dices que lo estás mirando, y
-              cambias de conversación.
-            </p>
-            <p>Porque dentro se queda una pregunta que no le has hecho a nadie:</p>
-          </div>
-
-          <p className="my-9 pl-5 border-l-2 border-cyan-500/50 text-xl md:text-2xl text-white font-semibold leading-snug">
-            ¿Y si el problema es mi negocio?
-          </p>
-
-          <div className="space-y-5 text-lg text-gray-300 leading-relaxed">
-            <p>No. O no del todo.</p>
-            <p>
-              Si lo intentaste, delegaste en Claude, en OpenClaw, en Muse o en Gemini. O pagaste a
-              alguien para que te lo montara. Pero el negocio siguió igual.
+              Y si ya intentaste automatizar —con n8n, Make, Claude, Gemini o pagándole a alguien
+              para que te montara un flujo— y todo siguió igual, no fue porque la herramienta
+              fallara.
             </p>
             <p>
-              No porque la IA fuera mala, ni porque tu negocio lo sea. Es que ninguno sabía cómo
-              piensas: no tenían tus criterios, tus datos ni tus reglas.
+              El problema es que ninguna sabía cómo decides: no tenían tus reglas, tus excepciones ni
+              tu criterio real.
             </p>
             <p>
-              No le faltaba inteligencia. Le faltaba contexto. Y el contexto no lo da un prompt: lo da
-              un negocio ordenado.
+              ¿Cómo puedes esperar que la IA te entregue resultados consistentes si tú no pides las
+              cosas igual, ni piensas hoy lo mismo que pensabas ayer?
             </p>
             <p>
-              Si todavía no has empezado, estás en el mejor punto: no tienes nada que desmontar.
+              A la IA no le faltaba inteligencia, ni siquiera información. Le faltaba estructura. Y
+              la estructura no sale de un prompt: sale de una operación ordenada.
+            </p>
+            <p className="text-base text-gray-500">
+              (Si todavía no has empezado, estás en el mejor punto: no tienes ningún desastre que
+              desmontar.)
             </p>
           </div>
 
