@@ -245,83 +245,11 @@ export default function NegociosPredecibles() {
         </div>
       </Section>
 
-      {/* CATEGORÍA */}
-      <Section id="categoria" className="border-t border-white/5">
-        <div className="grid lg:grid-cols-2 gap-14 items-start">
-          <div>
-            <Eyebrow>La categoría</Eyebrow>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
-              Un negocio predecible produce el mismo resultado
-              <br />
-              <span className="text-cyan-400">sin importar quién esté delante. Y crece.</span>
-            </h2>
-            <div className="space-y-5 text-gray-300 leading-relaxed">
-              <p>
-                No es un negocio que "va bien". Es un negocio que{' '}
-                <strong className="text-white">no se rompe</strong> cuando tú no estás, cuando entra
-                alguien nuevo o cuando llega un mes complicado.
-              </p>
-              <p>
-                Y no basta con que no se rompa: tiene que{' '}
-                <strong className="text-white">crecer</strong> aunque tengas la agenda llena.
-              </p>
-              <p>
-                La mayoría de empresas pequeñas no son empresas: son el trabajo de una persona con
-                clientes alrededor. Funcionan por memoria, por costumbre y por presencia. Y eso
-                tiene un techo muy bajo.
-              </p>
-              <p>
-                La IA no cambia ese techo. Lo único que hace es <strong className="text-white">llegar
-                antes</strong> al techo.
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            {[
-              {
-                icon: FileText,
-                t: 'El proceso está escrito',
-                d: 'Cada servicio del mismo tipo se ejecuta igual. No depende de quién lo lleve ni del día que tenga.',
-              },
-              {
-                icon: Database,
-                t: 'Los datos están en un solo sitio',
-                d: 'Una única fuente de verdad. No hay tres Excels, dos WhatsApps y una carpeta en Drive.',
-              },
-              {
-                icon: Users,
-                t: 'Cada rol sabe qué decide',
-                d: 'El equipo no te consulta todo. Sabe hasta dónde llega y cuándo tiene que escalar.',
-              },
-              {
-                icon: Clock,
-                t: 'El negocio no depende de tus horas',
-                d: 'Puedes estar una semana fuera y nada se para. Eso es un negocio; lo demás es un empleo.',
-              },
-            ].map((item) => (
-              <div
-                key={item.t}
-                className="flex items-start gap-4 p-5 rounded-xl border border-white/10 bg-slate-900/50"
-              >
-                <div className="w-10 h-10 rounded-lg bg-slate-800 border border-white/5 flex items-center justify-center text-cyan-400 shrink-0">
-                  <item.icon size={20} />
-                </div>
-                <div>
-                  <h4 className="font-bold text-white text-sm mb-1">{item.t}</h4>
-                  <p className="text-sm text-gray-400 leading-relaxed">{item.d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Section>
-
       {/* CASO */}
       <Section id="caso" className="bg-slate-900 border-y border-white/5">
         <div className="grid lg:grid-cols-2 gap-14 items-start">
           <div>
-            <Eyebrow>Caso real</Eyebrow>
+            <Eyebrow>Caso real de un Negocio Predecible</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
               De US$493 al mes a US$14.000.
               <br />
@@ -400,6 +328,78 @@ export default function NegociosPredecibles() {
                 juzgues tú, no mi apellido.
               </p>
             </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* CATEGORÍA */}
+      <Section id="categoria" className="border-t border-white/5">
+        <div className="grid lg:grid-cols-2 gap-14 items-start">
+          <div>
+            <Eyebrow>La categoría</Eyebrow>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
+              Un negocio predecible produce el mismo resultado
+              <br />
+              <span className="text-cyan-400">sin importar quién esté delante. Y crece.</span>
+            </h2>
+            <div className="space-y-5 text-gray-300 leading-relaxed">
+              <p>
+                No es un negocio que "va bien". Es un negocio que{' '}
+                <strong className="text-white">no se rompe</strong> cuando tú no estás, cuando entra
+                alguien nuevo o cuando llega un mes complicado.
+              </p>
+              <p>
+                Y no basta con que no se rompa: tiene que{' '}
+                <strong className="text-white">crecer</strong> aunque tengas la agenda llena.
+              </p>
+              <p>
+                La mayoría de empresas pequeñas no son empresas: son el trabajo de una persona con
+                clientes alrededor. Funcionan por memoria, por costumbre y por presencia. Y eso
+                tiene un techo muy bajo.
+              </p>
+              <p>
+                La IA no cambia ese techo. Lo único que hace es <strong className="text-white">llegar
+                antes</strong> al techo.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              {
+                icon: FileText,
+                t: 'El proceso está escrito',
+                d: 'Cada servicio del mismo tipo se ejecuta igual. No depende de quién lo lleve ni del día que tenga.',
+              },
+              {
+                icon: Database,
+                t: 'Los datos están en un solo sitio',
+                d: 'Una única fuente de verdad. No hay tres Excels, dos WhatsApps y una carpeta en Drive.',
+              },
+              {
+                icon: Users,
+                t: 'Cada rol sabe qué decide',
+                d: 'El equipo no te consulta todo. Sabe hasta dónde llega y cuándo tiene que escalar.',
+              },
+              {
+                icon: Clock,
+                t: 'El negocio no depende de tus horas',
+                d: 'Puedes estar una semana fuera y nada se para. Eso es un negocio; lo demás es un empleo.',
+              },
+            ].map((item) => (
+              <div
+                key={item.t}
+                className="flex items-start gap-4 p-5 rounded-xl border border-white/10 bg-slate-900/50"
+              >
+                <div className="w-10 h-10 rounded-lg bg-slate-800 border border-white/5 flex items-center justify-center text-cyan-400 shrink-0">
+                  <item.icon size={20} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white text-sm mb-1">{item.t}</h4>
+                  <p className="text-sm text-gray-400 leading-relaxed">{item.d}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </Section>
