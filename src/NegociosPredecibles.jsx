@@ -381,7 +381,7 @@ export default function NegociosPredecibles() {
             number="1"
             icon={Compass}
             title="Diagnóstico"
-            subtitle="El mapa del negocio · 750 €"
+            subtitle="El mapa del negocio · US$750"
             body="Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta de IA."
             note="Entregable: el mapa. Un documento de 6–8 páginas con prioridades a 90 días."
           />
@@ -389,15 +389,15 @@ export default function NegociosPredecibles() {
             number="2"
             icon={Database}
             title="Sistema"
-            subtitle="Orden + tecnología a medida · 6.000 €"
+            subtitle="Orden + tecnología a medida · US$6.000"
             body="Procesos, criterios de decisión, datos y roles. Y la tecnología que sostiene ese orden: paneles, formularios, base de datos, flujos. Todo lo que se puede resolver con una regla, se resuelve con una regla."
-            note="Entregable: el sistema documentado y funcionando. Aquí entra SOFI si la operación lo necesita. Soporte: 500 €/mes."
+            note="Entregable: el sistema documentado y funcionando. Aquí entra SOFI si la operación lo necesita. Soporte: US$500/mes."
           />
           <Layer
             number="3"
             icon={BrainCircuit}
             title="IA"
-            subtitle="Los agentes entrenados · 4.500 €"
+            subtitle="Los agentes entrenados · US$4.500"
             body="Contexto, criterios, límites y evaluación. La IA entra donde aporta de verdad: analizar, investigar, redactar, planificar y ejecutar. La decisión crítica sigue siendo tuya."
             note="Entregable: tu negocio predecible, con la IA dentro. No se vende suelta: sin la anterior, repite el error que te trajo aquí."
           />
@@ -405,7 +405,7 @@ export default function NegociosPredecibles() {
             number="4"
             icon={TrendingUp}
             title="Crecimiento"
-            subtitle="Opcional · desde 900 €/mes"
+            subtitle="Opcional · desde US$900/mes"
             body="Web, SEO, SEM y estrategia, cuando el negocio ya funciona sin ti. Aquí sí hay algo que escalar, porque el sistema sostiene el volumen."
             note="No forma parte del método: acelera un negocio que ya es predecible."
           />
@@ -864,7 +864,7 @@ export default function NegociosPredecibles() {
           </ul>
 
           <p className="mt-6 pt-5 border-t border-white/10 text-sm text-gray-500">
-            Después de los cinco, el Diagnóstico vuelve a 750 € y se descuenta al 100% si sigues con
+            Después de los cinco, el Diagnóstico vuelve a US$750 y se descuenta al 100% si sigues con
             Sistema.
           </p>
 

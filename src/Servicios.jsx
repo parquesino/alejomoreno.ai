@@ -121,7 +121,7 @@ export default function Servicios() {
             icon={Compass}
             name="Diagnóstico"
             tag="La entrada"
-            price="750 €"
+            price="US$750"
             pain="No sé por dónde empezar y todo el mundo me vende herramientas"
             what="Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué debe existir antes de tocar la IA. Se descuenta si sigues."
             when="Siempre. Es el punto de partida, y por eso los cinco primeros son gratuitos."
@@ -131,17 +131,17 @@ export default function Servicios() {
             icon={Database}
             name="Sistema"
             tag="La etapa"
-            price="6.000 €"
+            price="US$6.000"
             pain="El negocio depende de mí y no hay un sistema que lo sostenga"
             what="Rediseño de procesos, criterios de decisión por rol, datos y la tecnología a medida que sostiene el orden, incluido SOFI cuando la operación lo necesita. Seis a ocho semanas. Documentado para que no dependa de mí."
-            when="Cuando el diagnóstico confirma que el problema es de estructura. Si entra SOFI, su soporte son 500 €/mes."
+            when="Cuando el diagnóstico confirma que el problema es de estructura. Si entra SOFI, su soporte son US$500/mes."
             core
           />
           <ServiceCard
             icon={BrainCircuit}
             name="IA"
             tag="La etapa"
-            price="4.500 €"
+            price="US$4.500"
             pain="Probé ChatGPT y no me sirvió para nada serio"
             what="Entrenamos la IA con el contexto real de tu negocio: criterios, límites, datos y evaluación. Agentes para análisis, redacción, investigación y seguimiento."
             when="Después de Sistema. Nunca antes: sin contexto, un agente es un becario brillante sin memoria."
@@ -168,7 +168,7 @@ export default function Servicios() {
             icon={TrendingUp}
             name="Planificación estratégica"
             tag="Recurrente"
-            price="2.500 €/mes"
+            price="US$2.500/mes"
             pain="Tomo las decisiones importantes con la sensación del momento"
             what="Acompañamiento mensual para análisis, estrategia y planificación de crecimiento, con la IA como motor de análisis y no como oráculo."
             when="Cuando el negocio ya funciona sin ti en la operación y toca decidir hacia dónde crecer."
@@ -177,7 +177,7 @@ export default function Servicios() {
             icon={Globe}
             name="Desarrollo web"
             tag="Entrada"
-            price="2.500 €"
+            price="US$2.500"
             pain="Mi web no vende, solo existe"
             what="Sitios y landings construidas para convertir: arquitectura, copy, velocidad y medición. No plantillas disfrazadas."
             when="Cuando la web es parte del cuello de botella comercial. Siempre con auditoría previa."
@@ -186,7 +186,7 @@ export default function Servicios() {
             icon={Search}
             name="SEO + AIO"
             tag="Recurrente"
-            price="1.500 €/mes"
+            price="US$1.500/mes"
             pain="No aparezco en Google ni me mencionan las IA"
             what="Posicionamiento en Google y en respuestas de IA: arquitectura de contenidos, datos estructurados y autoridad semántica."
             when="Cuando ya sabes qué vendes y a quién. El SEO amplifica un negocio claro; no arregla uno confuso."
@@ -195,7 +195,7 @@ export default function Servicios() {
             icon={Megaphone}
             name="Gestión SEM"
             tag="Recurrente"
-            price="900 €/mes + inversión"
+            price="US$900/mes + inversión"
             pain="Pago anuncios y no sé qué funciona"
             what="Campañas con medición real: qué anuncio trae qué cliente y a qué coste. Sin métricas de vanidad."
             when="Cuando hay una oferta que ya convierte y solo falta volumen."
@@ -204,7 +204,7 @@ export default function Servicios() {
             icon={GraduationCap}
             name="Formación"
             tag="Entrada"
-            price="900 €"
+            price="US$900"
             pain="Mi equipo no sabe vender ni medir lo que hace"
             what="Formación práctica en marketing digital y uso estratégico de IA, adaptada a tu sector. Con casos, no con teoría."
             when="Cuando el equipo es el cuello de botella. También es la mejor forma de conocernos."

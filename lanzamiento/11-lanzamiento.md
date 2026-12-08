@@ -106,7 +106,7 @@ Si haces el test hoy, cuéntame en comentarios qué resultado te salió. 👇
 
 ## Post 5 · Cierre de carrito — últimos 2 cupos
 
-De los 5 cupos que abrí hace dos días para regalar el Diagnóstico (valorado en 750 €), ya se asignaron 3.
+De los 5 cupos que abrí hace dos días para regalar el Diagnóstico (valorado en US$750), ya se asignaron 3.
 Quedan exactamente 2 cupos disponibles y hoy a las 8:00 PM (hora de España) cierro la agenda.
 En estas últimas horas mucha gente me escribió por privado con la misma duda:
 "Alejo, me interesa, pero ahora mismo estoy hasta el cuello de trabajo y siento que no tengo tiempo ni para sentarme a ordenar la casa."
@@ -116,7 +116,7 @@ El objetivo de esta sesión gratuita no es darte más trabajo. Es entregarte una
 → Qué tareas operativas te están robando más horas y dinero hoy.
 → Dónde estás perdiendo clientes por falta de seguimiento automático.
 → Qué piezas exactas de IA y sistemas puedes instalar para recuperar tu tiempo.
-Si te quedas con uno de estos últimos 2 cupos, te llevas el mapa completo gratis (algo por lo que normalmente cobro 750 €). Y si después quieres que lo implementemos contigo, lo hablamos; y si no, te quedas con el diagnóstico y seguimos siendo amigos.
+Si te quedas con uno de estos últimos 2 cupos, te llevas el mapa completo gratis (algo por lo que normalmente cobro US$750). Y si después quieres que lo implementemos contigo, lo hablamos; y si no, te quedas con el diagnóstico y seguimos siendo amigos.
 Para reclamar uno de los 2 últimos cupos:
 1. Entra a alejomoreno.ai (enlace en el primer comentario).
 2. Haz el test rápido de 3 minutos para que tengamos tus números base.
@@ -129,7 +129,7 @@ Si tienes alguna duda antes de entrar, escríbeme un mensaje directo o déjala a
 ## Decisiones cerradas
 
 - **5 cupos** gratis. La web ya está cambiada de 3 a 5 en home, servicios y agenda.
-- **750 €**, no dólares.
+- **US$750**, en dólares. Toda la web y los mensajes usan la misma moneda y los mismos valores: US$750, US$6.000, US$4.500 y desde US$900/mes.
 - **Diagnóstico**, un solo nombre. Fuera "Auditoría Operativa" y "Diagnóstico Operativo".
 
 ## Pendiente en el Post 5
@@ -138,17 +138,17 @@ Si tienes alguna duda antes de entrar, escríbeme un mensaje directo o déjala a
 
 **2. "Mi equipo y yo."** La web dice, literalmente, "6–8 semanas. Lo hago yo, no un equipo." Lo he dejado en impersonal ("lo implementemos") para no contradecirte. Si ahora sí hay equipo, hay que cambiarlo en los dos sitios.
 
-**3. Precio en euros para una audiencia en pesos.** Si te escriben colombianos, "750 €" no les dice nada. Puedes añadir una equivalencia aproximada en pesos en el primer comentario, sin tocar el precio real.
+**3. Moneda.** Resuelto: todo pasa a dólares para que la web, los posts y los mensajes hablen igual. Se usan los mismos valores, no una conversión, así que los precios redondos se mantienen.
 
 ---
 
 ## Llamada de 30 minutos · asignar el Diagnóstico, no vender
 
-En esa llamada no vendes Sistema (6.000 €). Calificas al negocio para regalarle el Diagnóstico (750 €), porque vas a invertir tres horas de tu tiempo y un documento de 6–8 páginas, y no puedes regalarlo a cualquiera.
+En esa llamada no vendes Sistema (US$6.000). Calificas al negocio para regalarle el Diagnóstico (US$750), porque vas a invertir tres horas de tu tiempo y un documento de 6–8 páginas, y no puedes regalarlo a cualquiera.
 
 **Minutos 0–5 · Encuadre**
 
-"Gracias por hacer el test. Esta llamada de 30 minutos es para ver si tu negocio encaja para llevarte uno de los 5 Diagnósticos gratuitos, que normalmente cuesta 750 €. No te voy a vender nada hoy; solo quiero entender cómo operas para saber si te puedo aportar valor real."
+"Gracias por hacer el test. Esta llamada de 30 minutos es para ver si tu negocio encaja para llevarte uno de los 5 Diagnósticos gratuitos, que normalmente cuesta US$750. No te voy a vender nada hoy; solo quiero entender cómo operas para saber si te puedo aportar valor real."
 
 **Minutos 5–20 · Filtro de dolor y volumen**
 
@@ -168,7 +168,7 @@ Si no encaja:
 |---|---|
 | 3 Diagnósticos | 5 |
 | Diagnóstico de Orden | Diagnóstico |
-| Estructura (6.000 €) | Sistema (6.000 €) |
+| Estructura (US$6.000) | Sistema (US$6.000) |
 | Método Cimiento | Método del Negocio Predecible |
 | Puntuación sobre 8 | sobre 24, con la escala invertida: más puntos = más dependencia |
 | Documento de 8 páginas | 6–8 páginas |
@@ -176,7 +176,7 @@ Si no encaja:
 
 ### Lo que faltaba
 
-El guion no decía **por qué es gratis**. La web sí: a cambio de documentar el caso. Regalar 750 € sin explicar la contrapartida suena a oferta comercial encubierta. Añadido en el minuto 20.
+El guion no decía **por qué es gratis**. La web sí: a cambio de documentar el caso. Regalar US$750 sin explicar la contrapartida suena a oferta comercial encubierta. Añadido en el minuto 20.
 
 ---
 
@@ -190,7 +190,7 @@ Objetivo: invitarlos a aplicar a uno de los Diagnósticos sin presionarlos.
 >
 > Oye, te escribo directo porque estoy arrancando una etapa nueva con mi negocio (alejomoreno.ai), ayudando a dueños de despachos, firmas, consultoras y agencias a quitarse la carga operativa de encima: monto sistemas donde la IA piensa y ejecuta con tus criterios, y el sistema hace que eso pase todas las semanas y no solo la primera.
 >
-> Como estoy documentando los primeros 5 casos reales de esta etapa, voy a regalar 5 Diagnósticos completos (normalmente lo cobro a 750 €; son dos sesiones de 90 min + un mapa escrito de prioridades a 90 días) a cambio de poder documentar el caso.
+> Como estoy documentando los primeros 5 casos reales de esta etapa, voy a regalar 5 Diagnósticos completos (normalmente lo cobro a US$750; son dos sesiones de 90 min + un mapa escrito de prioridades a 90 días) a cambio de poder documentar el caso.
 >
 > Pensé en ti porque sé que estás metido hasta el cuello en la operación. Si te interesa aplicar a uno de los 5 cupos, haz el test rápido de 2 minutos en alejomoreno.ai y al final agendamos 30 min para mirar si encaja. Si no es para ti ahora, cero lío, ¡un abrazo!
 
@@ -202,7 +202,7 @@ Objetivo: activar el boca a boca para que te presenten a dueños de consultoras,
 >
 > Te cuento rápido en qué ando: acabo de lanzar alejomoreno.ai. Me dedico a ordenar la operación de negocios de servicios profesionales (despachos, firmas, consultoras y agencias) para que el socio deje de ser el cuello de botella y el negocio funcione con sistemas e IA sin depender de él 24/7.
 >
-> Esta semana abrí 5 cupos gratuitos para hacer el Diagnóstico completo (que normalmente cuesta 750 €) con el fin de documentar los primeros casos de éxito.
+> Esta semana abrí 5 cupos gratuitos para hacer el Diagnóstico completo (que normalmente cuesta US$750) con el fin de documentar los primeros casos de éxito.
 >
 > Si conoces a algún dueño de un negocio de servicios que viva apagando incendios y sin tiempo para nada, pásale este link (alejomoreno.ai) o preséntamelo por aquí; le va a caer de perlas y a mí me ayudas un montón en este arranque. ¡Gracias!
 
@@ -214,7 +214,7 @@ Objetivo: llevar la interacción pública del lanzamiento a una conversación pr
 >
 > Viendo lo que pusiste sobre [mencionar su comentario, ej. el tiempo que se va haciendo propuestas], es exactamente el tipo de cuello de botella que resolvemos en el Diagnóstico.
 >
-> Esta semana estoy regalando los 5 primeros diagnósticos completos (normalmente 750 €) para documentar casos reales. Si quieres ver si tu negocio aplica para uno de los cupos, haz el test de 2 minutos en alejomoreno.ai y agendamos una charla de 30 min para revisarlo.
+> Esta semana estoy regalando los 5 primeros diagnósticos completos (normalmente US$750) para documentar casos reales. Si quieres ver si tu negocio aplica para uno de los cupos, haz el test de 2 minutos en alejomoreno.ai y agendamos una charla de 30 min para revisarlo.
 
 ### Lo que había que corregir
 
