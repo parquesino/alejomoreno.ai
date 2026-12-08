@@ -269,9 +269,13 @@ export default function NegociosPredecibles() {
             </h2>
             <div className="space-y-5 text-gray-300 leading-relaxed">
               <p>
-                No es un negocio que "va bien". Es un negocio que <strong className="text-white">no
-                se rompe</strong> cuando tú no estás, cuando entra alguien nuevo o cuando llega un
-                mes complicado.
+                No es un negocio que "va bien". Es un negocio que{' '}
+                <strong className="text-white">no se rompe</strong> cuando tú no estás, cuando entra
+                alguien nuevo o cuando llega un mes complicado.
+              </p>
+              <p>
+                Y no basta con que no se rompa: tiene que{' '}
+                <strong className="text-white">crecer</strong> aunque tengas la agenda llena.
               </p>
               <p>
                 La mayoría de empresas pequeñas no son empresas: son el trabajo de una persona con
