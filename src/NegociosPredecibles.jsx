@@ -786,38 +786,11 @@ export default function NegociosPredecibles() {
           </div>
         </div>
 
-        <p className="text-center text-white text-lg md:text-xl font-medium mt-14 mb-10 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-center text-white text-lg md:text-xl font-medium mt-14 max-w-2xl mx-auto leading-relaxed">
           Eso es un negocio predecible: la IA escribe, revisa y persigue.
           <br className="hidden md:block" />
           <span className="text-cyan-400">Tú te dedicas a hacerlo crecer.</span>
         </p>
-
-        <div className="max-w-3xl mx-auto rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-8">
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-3">
-                Incluido en Sistema
-              </h3>
-              <div className="text-4xl font-bold text-white">6.000 €</div>
-              <p className="text-xs text-gray-500 mt-2">
-                La implantación de SOFI va dentro de la etapa Sistema.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-3">
-                Soporte
-              </h3>
-              <div className="text-4xl font-bold text-white">500 €/mes</div>
-              <p className="text-xs text-gray-500 mt-2">
-                Alojamiento, soporte y cambios de configuración.
-              </p>
-            </div>
-          </div>
-          <p className="mt-6 pt-6 border-t border-white/10 text-sm text-gray-400">
-            SOFI no se vende suelto. Se implanta cuando el negocio ya está ordenado. Si tu negocio ya
-            lo está y solo necesitas el software, se cotiza aparte.
-          </p>
-        </div>
       </Section>
 
       {/* TEST */}
