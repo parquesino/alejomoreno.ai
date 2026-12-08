@@ -649,7 +649,7 @@ export default function NegociosPredecibles() {
               src="/sofi-caso.jpg?v=3"
               alt="Expediente y documentos aprobados en SOFI"
               url="expediente"
-              badge="Revisa como tú"
+              badge="Con su criterio"
             />
           </div>
 
