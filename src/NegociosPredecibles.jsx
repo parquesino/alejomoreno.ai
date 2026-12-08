@@ -230,14 +230,17 @@ export default function NegociosPredecibles() {
           <div className="space-y-5 text-lg text-gray-300 leading-relaxed">
             <p>No. O no del todo.</p>
             <p>
-              Y si lo intentaste —con una agencia, con Claude o con OpenClaw—, la IA falló. No te lo
-              estás inventando. Pero no porque fuera mala, ni porque tu negocio lo sea.
+              Si lo intentaste, delegaste en Claude, en OpenClaw, en Muse o en Gemini. O pagaste a
+              alguien para que te lo montara. Pero el negocio siguió igual.
             </p>
             <p>
-              Le pediste que pensara como tú sin haberle escrito nunca cómo piensas. No le faltaba
-              inteligencia. Le faltaba contexto.
+              No porque la IA fuera mala, ni porque tu negocio lo sea. Es que ninguno sabía cómo
+              piensas: no tenían tus criterios, tus datos ni tus reglas.
             </p>
-            <p>Y el contexto no lo da un prompt: lo da un negocio ordenado.</p>
+            <p>
+              No le faltaba inteligencia. Le faltaba contexto. Y el contexto no lo da un prompt: lo da
+              un negocio ordenado.
+            </p>
             <p>
               Si todavía no has empezado, estás en el mejor punto: no tienes nada que desmontar.
             </p>
