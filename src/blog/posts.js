@@ -103,11 +103,7 @@ export const posts = [
       },
       {
         t: 'p',
-        text: 'Si no los cumple, no sale. Y también ignora lo que Google dice explícitamente que ignora: archivos llms.txt, fragmentación artificial del contenido y reescrituras para coincidencia exacta de palabras clave.',
-      },
-      {
-        t: 'p',
-        text: 'Después, el resultado se mide donde toca: en los informes de rendimiento de IA generativa de Search Console, que separan impresiones y clics en Modo IA y en las vistas creadas con IA.',
+        text: 'El generador no parte de cero. Escribe con un agente entrenado en la forma de escribir del experto —cómo explica, cómo argumenta, qué palabras usa y cuáles evita— y se apoya en la misma base de conocimiento que hace de SOFI un sistema experto: el catálogo, los criterios, los casos y la documentación del negocio. No es un modelo genérico escribiendo sobre un tema: es el criterio del experto, con su voz, sobre su propio conocimiento.',
       },
       {
         t: 'p',
