@@ -4,59 +4,102 @@ import { ArrowRight, ArrowLeft, RotateCcw, MessageCircle } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '34655328878';
 
-const BLOCKS = ['Proceso', 'Datos', 'Decisión', 'Dependencia'];
+const BLOCKS = [
+  'Dependencia del socio',
+  'Cómo entra el dinero',
+  'Cómo se ejecuta el trabajo',
+  'Uso real de la IA',
+];
+
+// 0 = casi nunca · 1 = a veces · 2 = casi siempre
+// Más puntos = más dependencia del dueño.
+const SCALE = [
+  { value: 0, label: 'Casi nunca', hint: 'Esto ya corre solo sin mí' },
+  { value: 1, label: 'A veces', hint: 'Depende de la semana' },
+  { value: 2, label: 'Casi siempre', hint: 'Es mi día a día' },
+];
 
 const QUESTIONS = [
   {
     block: 0,
-    q: '¿Todos los casos del mismo tipo se ejecutan igual?',
-    options: [
-      'No, depende de quién los lleve',
-      'Hay una costumbre, pero cada uno lo hace a su manera',
-      'Sí, hay un proceso definido y se respeta',
-    ],
+    q: 'Cuando entra un cliente nuevo o un caso complejo, ¿tienes que intervenir tú para definir cómo se va a abordar?',
+  },
+  {
+    block: 0,
+    q: 'Si te vas 15 días sin abrir el correo ni WhatsApp, ¿se frenan las aprobaciones, las propuestas o las entregas importantes?',
+  },
+  {
+    block: 0,
+    q: '¿Tu equipo te interrumpe varias veces al día para preguntarte "cómo hacemos esto" o "qué le respondo a este cliente"?',
   },
   {
     block: 1,
-    q: '¿Hay un único lugar donde vive la verdad del negocio: clientes, precios, estados?',
-    options: ['No, está repartido', 'Hay un Excel que casi todos usan', 'Sí, una única fuente de verdad'],
+    q: '¿Hacer una propuesta o cotización te toma horas porque cada vez empiezas casi desde cero, buscando documentos viejos en tu computador?',
+  },
+  {
+    block: 1,
+    q: '¿Se te han enfriado o perdido clientes potenciales porque te demoraste en responder o se te olvidó el seguimiento?',
+  },
+  {
+    block: 1,
+    q: '¿Tus ingresos del mes dependen más de tu esfuerzo personal que de un sistema de captación y cierre que funcione solo?',
   },
   {
     block: 2,
-    q: '¿Tu equipo te consulta todo o cada rol sabe hasta dónde decide?',
-    options: [
-      'Todo me lo consultan a mí',
-      'Más o menos',
-      'Sí, cada rol sabe hasta dónde decide',
-    ],
+    q: '¿Sientes que cada proyecto se resuelve de forma artesanal, según el criterio y la memoria de quien lo atiende?',
+  },
+  {
+    block: 2,
+    q: '¿Tienes que revisar casi todo antes de que salga al cliente porque, si no lo miras tú, no sale con tu estándar?',
+  },
+  {
+    block: 2,
+    q: 'Cuando alguien del equipo falta o se va, ¿se pierde conocimiento crítico porque estaba en su cabeza y no en un sistema?',
   },
   {
     block: 3,
-    q: '¿Podrías desaparecer 30 días y el negocio seguiría facturando?',
-    options: ['No, se para', 'Bajaría mucho', 'Sí, seguiría funcionando'],
+    q: '¿Usan ChatGPT o herramientas de IA solo para tareas sueltas (redactar correos, resumir textos), pero el flujo de trabajo sigue siendo 100 % manual?',
+  },
+  {
+    block: 3,
+    q: '¿Han comprado herramientas o probado automatizaciones que terminaron abandonadas porque nadie las integró a la operación real?',
+  },
+  {
+    block: 3,
+    q: '¿Sientes que trabajas más horas que hace dos años, pero tu margen o tu tiempo libre no han crecido al mismo ritmo?',
   },
 ];
 
 const BANDS = [
   {
-    max: 2,
-    title: 'El negocio eres tú',
-    desc: 'Todo pasa por ti porque nada está escrito. No se arregla con más herramientas: se arregla con orden.',
+    max: 7,
+    level: 'Nivel verde',
+    title: 'Operación estructurada',
+    desc: 'Tienes una base sólida. Tu negocio ya tiene reglas claras y no depende de tu presencia constante para respirar.',
+    cta: 'Si quieres el siguiente salto, para que la IA ejecute partes clave de la operación y escalar sin contratar más gente, agenda una charla de 30 minutos y revisamos si aplicas a uno de los 5 Diagnósticos gratuitos.',
+    text: 'text-emerald-400',
+    bar: 'bg-emerald-400',
+    chip: 'bg-emerald-500/10 border-emerald-500/30',
   },
   {
-    max: 4,
-    title: 'Tienes un sistema a medias',
-    desc: 'Hay intuición de orden, y en parte lo hay. Pero no sostiene el peso: funciona porque tú empujas.',
+    max: 15,
+    level: 'Nivel amarillo',
+    title: 'Autoempleo sofisticado',
+    desc: 'Facturas y tienes clientes, pero tú sigues siendo el pegamento que mantiene todo unido. Estás perdiendo entre 10 y 15 horas a la semana en decisiones repetitivas y propuestas artesanales.',
+    cta: 'Estás en el punto exacto para instalar arquitectura operativa antes de quemarte. Aplicas a uno de los 5 Diagnósticos gratuitos (750 €). Reserva tu llamada de encaje de 30 minutos.',
+    text: 'text-amber-400',
+    bar: 'bg-amber-400',
+    chip: 'bg-amber-500/10 border-amber-500/30',
   },
   {
-    max: 6,
-    title: 'Ordenado, pero frágil',
-    desc: 'Tienes más orden del que la mayoría. Se rompe justo cuando creces: un caso grande, una persona nueva o unas vacaciones.',
-  },
-  {
-    max: 8,
-    title: 'Negocio predecible',
-    desc: 'Tu negocio funciona sin ti en la operación. Eso es raro. Lo que falta no es orden, es apalancamiento.',
+    max: 24,
+    level: 'Nivel rojo',
+    title: 'Alerta de cuello de botella',
+    desc: 'Hoy no tienes un despacho escalable: tienes una cárcel de alta exigencia donde todo pasa por tu cabeza, tu memoria y tu horario. Meter más clientes o más herramientas de IA ahora mismo solo va a multiplicar el caos.',
+    cta: 'Necesitas ordenar la casa con urgencia. Tienes prioridad para aplicar a uno de los 5 Diagnósticos gratuitos (750 €). Reserva tu llamada de 30 minutos antes de que se llenen los 5 cupos.',
+    text: 'text-rose-400',
+    bar: 'bg-rose-500',
+    chip: 'bg-rose-500/10 border-rose-500/30',
   },
 ];
 
@@ -93,18 +136,25 @@ export default function TestDespacho() {
   }));
 
   const band = BANDS.find((b) => score <= b.max) || BANDS[BANDS.length - 1];
-  const weakest = blockScores.reduce((a, b) => (b.total < a.total ? b : a), blockScores[0]);
+  const maxBlock = Math.max(...blockScores.map((b) => b.total));
+  const worstBlocks = blockScores.filter((b) => b.total === maxBlock);
+  const focusLabel =
+    maxBlock === 0
+      ? 'ninguna: no hay un área crítica'
+      : worstBlocks.length === 1
+        ? worstBlocks[0].name
+        : `varias áreas a la vez (${worstBlocks.map((b) => b.name).join(', ')})`;
 
   const whatsappUrl = () => {
     const lines = [
-      'Hola Alejo, he hecho el test "¿Tu negocio funciona sin ti?".',
+      'Hola Alejo, he hecho el test "¿Eres dueño de un despacho o empleado de tu propia cabeza?".',
       '',
       `Resultado: ${score}/${max} — ${band.title}`,
-      blockScores.map((b) => `${b.name}: ${b.total}/2`).join(' · '),
+      blockScores.map((b) => `${b.name}: ${b.total}/6`).join(' · '),
       '',
-      `Mi punto más débil: ${weakest.name}.`,
+      `Donde más duele: ${focus.name}.`,
       '',
-      'Quiero saber qué harías en mi caso.',
+      'Quiero aplicar a uno de los Diagnósticos gratuitos.',
     ];
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
@@ -113,11 +163,11 @@ export default function TestDespacho() {
     <div className="rounded-2xl border border-cyan-500/25 bg-slate-950/70 p-6 md:p-8">
       {!done ? (
         <>
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center justify-between mb-2 gap-4">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
-              Pregunta {step + 1} de {total}
+              Afirmación {step + 1} de {total}
             </span>
-            <span className="text-xs text-gray-500">{BLOCKS[QUESTIONS[step].block]}</span>
+            <span className="text-xs text-gray-500 text-right">{BLOCKS[QUESTIONS[step].block]}</span>
           </div>
           <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden mb-8">
             <div
@@ -126,18 +176,23 @@ export default function TestDespacho() {
             />
           </div>
 
-          <h3 className="text-xl md:text-2xl font-bold text-white mb-7 leading-snug">
+          <h3 className="text-lg md:text-xl font-bold text-white mb-7 leading-snug">
             {QUESTIONS[step].q}
           </h3>
 
           <div className="space-y-3">
-            {QUESTIONS[step].options.map((opt, i) => (
+            {SCALE.map((opt) => (
               <button
-                key={opt}
-                onClick={() => choose(i)}
-                className="w-full text-left px-5 py-4 rounded-xl border border-white/10 bg-slate-900/60 hover:border-cyan-500/50 hover:bg-slate-900 text-gray-300 hover:text-white transition-all text-sm md:text-base"
+                key={opt.value}
+                onClick={() => choose(opt.value)}
+                className="w-full text-left px-5 py-4 rounded-xl border border-white/10 bg-slate-900/60 hover:border-cyan-500/50 hover:bg-slate-900 transition-all group"
               >
-                {opt}
+                <span className="block text-white font-semibold text-sm md:text-base">
+                  {opt.label}
+                </span>
+                <span className="block text-xs text-gray-500 group-hover:text-gray-400 mt-0.5">
+                  {opt.hint}
+                </span>
               </button>
             ))}
           </div>
@@ -152,48 +207,66 @@ export default function TestDespacho() {
             >
               <ArrowLeft size={16} /> Atrás
             </button>
-            <span className="text-xs text-gray-600">1 minuto en total</span>
+            <span className="text-xs text-gray-600">2 minutos en total</span>
           </div>
         </>
       ) : (
         <>
-          <div className="text-center mb-8">
+          <div className="text-center mb-6">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
               Tu resultado
             </span>
             <div className="flex items-end justify-center gap-2 mt-3">
-              <span className="text-6xl font-bold text-white">{score}</span>
+              <span className={`text-6xl font-bold ${band.text}`}>{score}</span>
               <span className="text-2xl text-gray-500 mb-2">/{max}</span>
             </div>
-            <h3 className="text-2xl font-bold text-cyan-400 mt-2">{band.title}</h3>
+            <div
+              className={`inline-block mt-3 px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-widest ${band.chip} ${band.text}`}
+            >
+              {band.level}
+            </div>
+            <h3 className="text-2xl font-bold text-white mt-3">{band.title}</h3>
           </div>
 
-          <p className="text-sm text-gray-400 leading-relaxed mb-7">{band.desc}</p>
+          <p className="text-sm text-gray-400 leading-relaxed mb-6">{band.desc}</p>
 
-          <div className="space-y-3 mb-8">
+          <div className="space-y-3 mb-6">
             {blockScores.map((b) => (
               <div key={b.name}>
                 <div className="flex justify-between text-xs mb-1">
                   <span className="text-gray-400">{b.name}</span>
-                  <span className="text-gray-500">{b.total}/2</span>
+                  <span className="text-gray-500">{b.total}/6</span>
                 </div>
                 <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${
-                      b.total === 0 ? 'bg-red-500/70' : b.total === 1 ? 'bg-amber-400/80' : 'bg-cyan-400'
+                      b.total >= 5 ? 'bg-rose-500' : b.total >= 3 ? 'bg-amber-400' : 'bg-emerald-400'
                     }`}
-                    style={{ width: `${(b.total / 2) * 100}%` }}
+                    style={{ width: `${(b.total / 6) * 100}%` }}
                   />
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="p-4 rounded-xl border border-white/10 bg-slate-900/60 mb-7">
+          <div className="p-4 rounded-xl border border-white/10 bg-slate-900/60 mb-6">
             <p className="text-sm text-gray-300">
-              <strong className="text-white">Tu punto más débil:</strong> {weakest.name}. Ahí es
-              donde empezaría.
+              {maxBlock === 0 ? (
+                <>
+                  <strong className="text-white">No hay un área crítica.</strong> Ese no es tu
+                  problema.
+                </>
+              ) : (
+                <>
+                  <strong className="text-white">Donde más duele:</strong> {focusLabel}. Ahí
+                  empezaría.
+                </>
+              )}
             </p>
+          </div>
+
+          <div className="p-4 rounded-xl border border-cyan-500/20 bg-cyan-500/5 mb-6">
+            <p className="text-sm text-gray-300 leading-relaxed">{band.cta}</p>
           </div>
 
           <a

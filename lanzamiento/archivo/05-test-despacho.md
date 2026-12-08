@@ -1,3 +1,7 @@
+> ⚠️ **Documento histórico.** Vocabulario obsoleto (Cimiento, Estructura, Diagnóstico de Orden, 3 cupos, test de 4 preguntas). No usar para copy nuevo.
+>
+> La fuente vigente es [11-lanzamiento.md](../11-lanzamiento.md).
+
 # Test "¿Tu despacho funciona sin ti?"
 
 > Lead magnet principal. 12 preguntas · 3 minutos · resultado inmediato.

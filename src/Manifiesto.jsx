@@ -229,7 +229,7 @@ export default function Manifiesto() {
               Hacer el test: ¿tu despacho funciona sin ti? <ArrowRight size={20} />
             </Link>
             <p className="mt-6 text-sm text-gray-500">
-              4 preguntas. 1 minuto. Resultado inmediato.
+              12 afirmaciones. 2 minutos. Resultado inmediato.
             </p>
           </div>
         </div>

@@ -134,3 +134,41 @@ Si tienes alguna duda antes de entrar, escríbeme un mensaje directo o déjala a
 
 **3. Precio en euros para una audiencia en pesos.** Si te escriben colombianos, "750 €" no les dice nada. Puedes añadir una equivalencia aproximada en pesos en el primer comentario, sin tocar el precio real.
 
+---
+
+## Llamada de 30 minutos · asignar el Diagnóstico, no vender
+
+En esa llamada no vendes Sistema (6.000 €). Calificas al despacho para regalarle el Diagnóstico (750 €), porque vas a invertir tres horas de tu tiempo y un documento de 6–8 páginas, y no puedes regalarlo a cualquiera.
+
+**Minutos 0–5 · Encuadre**
+
+"Gracias por hacer el test. Esta llamada de 30 minutos es para ver si tu despacho encaja para llevarte uno de los 5 Diagnósticos gratuitos, que normalmente cuesta 750 €. No te voy a vender nada hoy; solo quiero entender cómo operas para saber si te puedo aportar valor real."
+
+**Minutos 5–20 · Filtro de dolor y volumen**
+
+Revisas su puntuación sobre 24: cuanto más alta, más depende el despacho de su dueño. Validas si es un despacho donde: (a) ya tienen clientes y facturación, pero (b) todo pasa por la cabeza del socio fundador y cada caso se hace de forma artesanal.
+
+**Minutos 20–30 · Asignación**
+
+Si encaja:
+"Perfecto, tienes exactamente el perfil para el que diseñé el Método del Negocio Predecible. Te asigno uno de los 5 Diagnósticos gratuitos, a cambio de que me dejes documentar el resultado como caso. Agendemos ya la primera sesión de 90 minutos para empezar a mapear cómo entra el dinero y dónde se está rompiendo el flujo."
+
+Si no encaja:
+"Siendo 100 % honesto contigo, hoy todavía no estás en el punto para aprovechar este sistema. Te recomiendo enfocarte primero en [X] y volver cuando [Y]."
+
+### Lo que había que corregir en el guion
+
+| Antes | Ahora |
+|---|---|
+| 3 Diagnósticos | 5 |
+| Diagnóstico de Orden | Diagnóstico |
+| Estructura (6.000 €) | Sistema (6.000 €) |
+| Método Cimiento | Método del Negocio Predecible |
+| Puntuación sobre 8 | sobre 24, con la escala invertida: más puntos = más dependencia |
+| Documento de 8 páginas | 6–8 páginas |
+| "cómo operan / te asigno" | todo en tú |
+
+### Lo que faltaba
+
+El guion no decía **por qué es gratis**. La web sí: a cambio de documentar el caso. Regalar 750 € sin explicar la contrapartida suena a oferta comercial encubierta. Añadido en el minuto 20.
+

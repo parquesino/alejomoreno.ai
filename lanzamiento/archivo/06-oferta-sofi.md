@@ -1,3 +1,7 @@
+> ⚠️ **Documento histórico.** Vocabulario obsoleto (Cimiento, Estructura, Diagnóstico de Orden, 3 cupos, test de 4 preguntas). No usar para copy nuevo.
+>
+> La fuente vigente es [11-lanzamiento.md](../11-lanzamiento.md).
+
 # SOFI — la fase 2, como producto
 
 > SOFI deja de ser un entregable y pasa a ser una línea de negocio.

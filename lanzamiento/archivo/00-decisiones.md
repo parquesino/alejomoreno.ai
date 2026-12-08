@@ -1,3 +1,7 @@
+> ⚠️ **Documento histórico.** Vocabulario obsoleto (Cimiento, Estructura, Diagnóstico de Orden, 3 cupos, test de 4 preguntas). No usar para copy nuevo.
+>
+> La fuente vigente es [11-lanzamiento.md](../11-lanzamiento.md).
+
 # Lanzamiento "Cimiento" — Documento de decisiones
 
 > Versión 1 · Diciembre 2026
