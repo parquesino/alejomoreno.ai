@@ -399,7 +399,7 @@ export default function NegociosPredecibles() {
             title="Sistema"
             subtitle="Orden + tecnología a medida · 6.000 €"
             body="Procesos, criterios de decisión, datos y roles. Y la tecnología que sostiene ese orden: paneles, formularios, base de datos, flujos. Todo lo que se puede resolver con una regla, se resuelve con una regla."
-            note="Entregable: el sistema documentado y funcionando. Aquí entra SOFI si la operación lo necesita."
+            note="Entregable: el sistema documentado y funcionando. Aquí entra SOFI si la operación lo necesita. Soporte: 500 €/mes."
           />
           <Layer
             number="3"
@@ -833,77 +833,54 @@ export default function NegociosPredecibles() {
 
       {/* OFERTA */}
       <Section id="oferta">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <Eyebrow>La oferta</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Sistema</h2>
+        <div className="max-w-3xl mx-auto text-center mb-10">
+          <Eyebrow>La entrada</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
+            Cinco Diagnósticos
+            <br />
+            <span className="text-cyan-400">gratuitos.</span>
+          </h2>
           <p className="text-gray-400">
-            6–8 semanas. Lo hago yo, no un equipo.
+            Estoy construyendo los primeros casos de Negocios Predecibles.
           </p>
-          <div className="mt-8 p-5 rounded-xl border border-white/10 bg-slate-950/60 text-left">
-            <p className="text-white font-semibold leading-snug">
-              Primero se ordena. Después se prepara para la IA. Después se acelera.
-            </p>
-            <p className="mt-3 text-sm text-gray-400 leading-relaxed">
-              El camino completo: <strong className="text-white">Diagnóstico</strong> 750 € (gratis
-              los cinco primeros) · <strong className="text-white">Sistema</strong> 6.000 € ·{' '}
-              <strong className="text-white">IA</strong> 4.500 € ·{' '}
-              <span className="whitespace-nowrap">
-                <strong className="text-white">Crecimiento</strong> desde 900 €/mes
-              </span>
-              .
-            </p>
-          </div>
         </div>
 
-        <div className="max-w-3xl mx-auto rounded-2xl border border-cyan-500/25 bg-slate-900/60 overflow-hidden">
-          <div className="p-8 border-b border-white/10 text-center">
-            <div className="flex items-end justify-center gap-2">
-              <span className="text-6xl font-bold text-white">6.000 €</span>
-            </div>
-            <p className="text-sm text-gray-500 mt-2">50% al firmar · 50% a mitad del proyecto</p>
-          </div>
+        <div className="max-w-3xl mx-auto rounded-2xl border border-cyan-500/25 bg-slate-900/60 p-8">
+          <p className="text-gray-300 leading-relaxed mb-6">
+            A los cinco primeros negocios les hago el Diagnóstico sin coste: dos sesiones de 90
+            minutos y un documento de 6–8 páginas con el mapa de tu negocio y las prioridades a 90
+            días. A cambio, te pido que me dejes documentar el resultado como caso.
+          </p>
 
-          <div className="p-8">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-5">
-              Qué incluye
-            </h3>
-            <ul className="space-y-3">
-              {[
-                'Diagnóstico completo (si ya lo pagaste, se descuenta)',
-                'Mapa del negocio: flujo de valor, decisiones, datos y cuellos de botella',
-                'Rediseño de los procesos críticos y criterios de decisión por rol',
-                'Tecnología a medida para sostener el orden (paneles, formularios, base de datos, flujos)',
-                'IA básica entrenada con el contexto del negocio',
-                'Documentación del sistema para que no dependa de mí',
-                '30 días de soporte tras la entrega',
-              ].map((t) => (
-                <li key={t} className="flex items-start gap-3 text-gray-300">
-                  <CheckCircle2 size={18} className="text-cyan-500 shrink-0 mt-0.5" />
-                  <span className="text-sm">{t}</span>
-                </li>
-              ))}
-            </ul>
+          <ul className="space-y-3">
+            {[
+              'Dos sesiones de 90 minutos',
+              'Mapa del negocio: flujo de valor, decisiones y datos',
+              'Documento de 6–8 páginas con prioridades a 90 días',
+            ].map((t) => (
+              <li key={t} className="flex items-start gap-3 text-gray-300">
+                <CheckCircle2 size={18} className="text-cyan-500 shrink-0 mt-0.5" />
+                <span className="text-sm">{t}</span>
+              </li>
+            ))}
+          </ul>
 
-            <div className="mt-8 p-5 rounded-xl bg-slate-950 border border-white/10">
-              <h4 className="text-sm font-bold text-white mb-3">Qué no incluye</h4>
-              <p className="text-xs text-gray-500">
-                Ejecución operativa diaria, gestión de anuncios o redes, ni un equipo de personas.
-              </p>
-            </div>
+          <p className="mt-6 pt-5 border-t border-white/10 text-sm text-gray-500">
+            Después de los cinco, el Diagnóstico vuelve a 750 € y se descuenta al 100% si sigues con
+            Sistema.
+          </p>
 
-            <div className="mt-8 text-center">
-              <PrimaryCTA href={DIAGNOSTIC_URL} label="Solicitar el Diagnóstico" />
-              <p className="mt-4 text-xs text-gray-500 max-w-xl mx-auto">
-                Los 5 primeros son gratuitos a cambio de dejarme documentar el resultado como caso.
-                Después, 750 € descontables al 100%.
-              </p>
-              <Link
-                to="/agenda"
-                className="inline-flex items-center gap-2 mt-6 text-sm text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                O reserva 30 minutos sin compromiso <ArrowRight size={16} />
-              </Link>
-            </div>
+          <div className="mt-8 text-center">
+            <Link
+              to="/agenda"
+              className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold text-lg transition-all shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:shadow-[0_0_40px_rgba(34,211,238,0.5)]"
+            >
+              Reservar 30 minutos <ArrowRight size={20} />
+            </Link>
+            <p className="mt-4 text-xs text-gray-500 max-w-xl mx-auto">
+              Es una llamada de 30 minutos. No te vendo nada: veo si encajas para uno de los cinco
+              Diagnósticos.
+            </p>
           </div>
         </div>
       </Section>
