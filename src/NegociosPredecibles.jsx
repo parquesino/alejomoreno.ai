@@ -197,9 +197,12 @@ export default function NegociosPredecibles() {
       <Section className="border-t border-white/5">
         <div className="max-w-3xl mx-auto">
           <Eyebrow>Antes de nada</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 leading-tight">
-            Casi nadie lo dice en voz alta.
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-5 leading-tight">
+            No estás cansado de trabajar.
+            <br />
+            <span className="text-cyan-400">Estás cansado de que todo dependa de ti.</span>
           </h2>
+          <p className="text-lg text-gray-500 mb-8">Casi nadie lo dice en voz alta.</p>
 
           <div className="space-y-5 text-lg text-gray-300 leading-relaxed">
             <p>
