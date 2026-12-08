@@ -8,6 +8,12 @@ Reemplaza a `00-decisiones.md` y `01-copy-landing.md` como fuente del lanzamient
 - **Español neutro**: sin modismos que un español o un colombiano no entiendan al instante.
 - Frases cortas. Sin adornos. Un golpe por línea.
 
+## A quién le hablamos
+
+Dueños de **despachos, firmas, consultoras y agencias** de servicios profesionales. Abogados, sí, pero no solo: también consultoras, estudios, agencias y cualquier negocio que venda horas de criterio.
+
+**Regla:** si una frase solo funciona cuando el lector es abogado, está mal escrita. "Caso", "acta", "expediente" y "despacho" son señales de alarma. La palabra genérica es **servicio**.
+
 ---
 
 ## Post 1 · Pre-prelanzamiento
@@ -138,15 +144,15 @@ Si tienes alguna duda antes de entrar, escríbeme un mensaje directo o déjala a
 
 ## Llamada de 30 minutos · asignar el Diagnóstico, no vender
 
-En esa llamada no vendes Sistema (6.000 €). Calificas al despacho para regalarle el Diagnóstico (750 €), porque vas a invertir tres horas de tu tiempo y un documento de 6–8 páginas, y no puedes regalarlo a cualquiera.
+En esa llamada no vendes Sistema (6.000 €). Calificas al negocio para regalarle el Diagnóstico (750 €), porque vas a invertir tres horas de tu tiempo y un documento de 6–8 páginas, y no puedes regalarlo a cualquiera.
 
 **Minutos 0–5 · Encuadre**
 
-"Gracias por hacer el test. Esta llamada de 30 minutos es para ver si tu despacho encaja para llevarte uno de los 5 Diagnósticos gratuitos, que normalmente cuesta 750 €. No te voy a vender nada hoy; solo quiero entender cómo operas para saber si te puedo aportar valor real."
+"Gracias por hacer el test. Esta llamada de 30 minutos es para ver si tu negocio encaja para llevarte uno de los 5 Diagnósticos gratuitos, que normalmente cuesta 750 €. No te voy a vender nada hoy; solo quiero entender cómo operas para saber si te puedo aportar valor real."
 
 **Minutos 5–20 · Filtro de dolor y volumen**
 
-Revisas su puntuación sobre 24: cuanto más alta, más depende el despacho de su dueño. Validas si es un despacho donde: (a) ya tienen clientes y facturación, pero (b) todo pasa por la cabeza del socio fundador y cada caso se hace de forma artesanal.
+Revisas su puntuación sobre 24: cuanto más alta, más depende el negocio de su dueño. Validas si es un negocio de servicios profesionales donde: (a) ya tienen clientes y facturación, pero (b) todo pasa por la cabeza del socio fundador y cada servicio se hace de forma artesanal.
 
 **Minutos 20–30 · Asignación**
 
@@ -176,13 +182,13 @@ El guion no decía **por qué es gratis**. La web sí: a cambio de documentar el
 
 ## Mensajes de contacto directo
 
-### Opción 1 · Amigos o conocidos que tienen despacho, firma o agencia
+### Opción 1 · Amigos o conocidos que tienen un negocio de servicios
 
 Objetivo: invitarlos a aplicar a uno de los Diagnósticos sin presionarlos.
 
 > Hola [Nombre], ¿cómo vas?
 >
-> Oye, te escribo directo porque estoy arrancando una etapa nueva con mi negocio (alejomoreno.ai), ayudando a dueños de despachos y firmas de servicios a quitarse la carga operativa de encima: monto sistemas donde la IA piensa y ejecuta con tus criterios, y el sistema hace que eso pase todas las semanas y no solo la primera.
+> Oye, te escribo directo porque estoy arrancando una etapa nueva con mi negocio (alejomoreno.ai), ayudando a dueños de despachos, firmas, consultoras y agencias a quitarse la carga operativa de encima: monto sistemas donde la IA piensa y ejecuta con tus criterios, y el sistema hace que eso pase todas las semanas y no solo la primera.
 >
 > Como estoy documentando los primeros 5 casos reales de esta etapa, voy a regalar 5 Diagnósticos completos (normalmente lo cobro a 750 €; son dos sesiones de 90 min + un mapa escrito de prioridades a 90 días) a cambio de poder documentar el caso.
 >
@@ -190,15 +196,15 @@ Objetivo: invitarlos a aplicar a uno de los Diagnósticos sin presionarlos.
 
 ### Opción 2 · Amigos o familiares que no son el cliente ideal, pero tienen contactos
 
-Objetivo: activar el boca a boca para que te presenten a socios de despachos o consultoras.
+Objetivo: activar el boca a boca para que te presenten a dueños de consultoras, estudios o agencias.
 
 > Hola [Nombre], ¿todo bien?
 >
-> Te cuento rápido en qué ando: acabo de lanzar alejomoreno.ai. Me dedico a ordenar la operación de despachos y firmas de servicios (abogados, consultores, agencias) para que el socio deje de ser el cuello de botella y el negocio funcione con sistemas e IA sin depender de él 24/7.
+> Te cuento rápido en qué ando: acabo de lanzar alejomoreno.ai. Me dedico a ordenar la operación de negocios de servicios profesionales (despachos, firmas, consultoras y agencias) para que el socio deje de ser el cuello de botella y el negocio funcione con sistemas e IA sin depender de él 24/7.
 >
 > Esta semana abrí 5 cupos gratuitos para hacer el Diagnóstico completo (que normalmente cuesta 750 €) con el fin de documentar los primeros casos de éxito.
 >
-> Si conoces a algún dueño de despacho o firma que viva apagando incendios y sin tiempo para nada, pásale este link (alejomoreno.ai) o preséntamelo por aquí; le va a caer de perlas y a mí me ayudas un montón en este arranque. ¡Gracias!
+> Si conoces a algún dueño de un negocio de servicios que viva apagando incendios y sin tiempo para nada, pásale este link (alejomoreno.ai) o preséntamelo por aquí; le va a caer de perlas y a mí me ayudas un montón en este arranque. ¡Gracias!
 
 ### Opción 3 · Los que dan like o comentan en LinkedIn
 
@@ -208,7 +214,7 @@ Objetivo: llevar la interacción pública del lanzamiento a una conversación pr
 >
 > Viendo lo que pusiste sobre [mencionar su comentario, ej. el tiempo que se va haciendo propuestas], es exactamente el tipo de cuello de botella que resolvemos en el Diagnóstico.
 >
-> Esta semana estoy regalando los 5 primeros diagnósticos completos (normalmente 750 €) para documentar casos reales. Si quieres ver si tu firma aplica para uno de los cupos, haz el test de 2 minutos en alejomoreno.ai y agendamos una charla de 30 min para revisarlo.
+> Esta semana estoy regalando los 5 primeros diagnósticos completos (normalmente 750 €) para documentar casos reales. Si quieres ver si tu negocio aplica para uno de los cupos, haz el test de 2 minutos en alejomoreno.ai y agendamos una charla de 30 min para revisarlo.
 
 ### Lo que había que corregir
 
