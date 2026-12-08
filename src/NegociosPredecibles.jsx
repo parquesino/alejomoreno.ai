@@ -535,14 +535,11 @@ export default function NegociosPredecibles() {
           </div>
           <figure className="w-full max-w-[320px] mx-auto lg:mx-0">
             <img
-              src="/alejo-google.jpg"
-              alt="Alejandro Moreno en Google Search Central Live, Madrid 2025"
+              src="/alejo-retrato.jpg"
+              alt="Alejandro Moreno"
               className="w-full rounded-2xl border border-white/10"
               loading="lazy"
             />
-            <figcaption className="mt-3 text-xs text-gray-500 text-center lg:text-left">
-              Google Search Central Live · Madrid, 2025
-            </figcaption>
           </figure>
         </div>
       </Section>
