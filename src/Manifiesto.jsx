@@ -226,7 +226,7 @@ export default function Manifiesto() {
               to="/"
               className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
             >
-              Hacer el test: ¿tu despacho funciona sin ti? <ArrowRight size={20} />
+              Hacer el test: ¿tu negocio funciona sin ti? <ArrowRight size={20} />
             </Link>
             <p className="mt-6 text-sm text-gray-500">
               12 afirmaciones. 2 minutos. Resultado inmediato.

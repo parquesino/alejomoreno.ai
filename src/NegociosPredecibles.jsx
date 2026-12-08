@@ -22,10 +22,10 @@ import Nav from './Nav';
 import Footer from './Footer';
 
 const WHATSAPP_URL =
-  'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20hacer%20el%20test%20%22%C2%BFTu%20despacho%20funciona%20sin%20ti%3F%22';
+  'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20hacer%20el%20test%20%22%C2%BFTu%20negocio%20funciona%20sin%20ti%3F%22';
 
 const DIAGNOSTIC_URL =
-  'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20el%20Diagn%C3%B3stico%20de%20Orden';
+  'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20el%20Diagn%C3%B3stico';
 
 const Section = ({ id, children, className = '' }) => (
   <section id={id} className={`py-20 md:py-28 scroll-mt-24 ${className}`}>
@@ -142,7 +142,7 @@ export default function NegociosPredecibles() {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
             <span className="text-xs font-medium tracking-wide uppercase text-cyan-400">
-              Para despachos y firmas de servicios profesionales
+              Para negocios de servicios profesionales
             </span>
           </div>
 
@@ -564,7 +564,7 @@ export default function NegociosPredecibles() {
             Etapa 2 · Sistema
           </span>
           <h3 className="text-xl md:text-2xl font-bold text-white mt-2 mb-3">
-            Antes de configurar SOFI, rediseñamos cómo trabaja tu despacho.
+            Antes de configurar SOFI, rediseñamos cómo funciona tu negocio.
           </h3>
           <p className="text-gray-400 leading-relaxed max-w-3xl">
             Cómo entra un cliente, quién decide qué, dónde vive cada dato y qué pasa cuando alguien
@@ -799,7 +799,7 @@ export default function NegociosPredecibles() {
           <div>
             <Eyebrow>Empieza aquí</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              ¿Tu despacho funciona sin ti?
+              ¿Tu negocio funciona sin ti?
             </h2>
             <p className="text-gray-300 leading-relaxed mb-5">
               12 afirmaciones. 2 minutos. Te decimos cuánto depende tu negocio de ti. Sin registro,

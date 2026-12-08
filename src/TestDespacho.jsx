@@ -95,7 +95,7 @@ const BANDS = [
     max: 24,
     level: 'Nivel rojo',
     title: 'Alerta de cuello de botella',
-    desc: 'Hoy no tienes un despacho escalable: tienes una cárcel de alta exigencia donde todo pasa por tu cabeza, tu memoria y tu horario. Meter más clientes o más herramientas de IA ahora mismo solo va a multiplicar el caos.',
+    desc: 'Hoy no tienes un negocio escalable: tienes una cárcel de alta exigencia donde todo pasa por tu cabeza, tu memoria y tu horario. Meter más clientes o más herramientas de IA ahora mismo solo va a multiplicar el caos.',
     cta: 'Necesitas ordenar la casa con urgencia. Tienes prioridad para aplicar a uno de los 5 Diagnósticos gratuitos (750 €). Reserva tu llamada de 30 minutos antes de que se llenen los 5 cupos.',
     text: 'text-rose-400',
     bar: 'bg-rose-500',
@@ -147,7 +147,7 @@ export default function TestDespacho() {
 
   const whatsappUrl = () => {
     const lines = [
-      'Hola Alejo, he hecho el test "¿Eres dueño de un despacho o empleado de tu propia cabeza?".',
+      'Hola Alejo, he hecho el test "¿Eres dueño de tu negocio o empleado de tu propia cabeza?".',
       '',
       `Resultado: ${score}/${max} — ${band.title}`,
       blockScores.map((b) => `${b.name}: ${b.total}/6`).join(' · '),
