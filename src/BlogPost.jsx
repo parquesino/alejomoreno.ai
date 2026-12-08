@@ -133,9 +133,11 @@ export default function BlogPost() {
                   href="https://x.com/alejomoreno"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+                  aria-label="X de Alejandro Moreno"
+                  title="X"
+                  className="inline-flex items-center hover:text-cyan-300 transition-colors"
                 >
-                  <XLogo size={12} /> X
+                  <XLogo size={15} />
                 </a>
               </div>
             </div>
