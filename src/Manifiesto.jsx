@@ -47,15 +47,6 @@ const THESES = [
   },
 ];
 
-const REJECT = [
-  ['El prompt como estrategia', 'Saber hablarle a un modelo no es saber cómo funciona un negocio.'],
-  ['El agente suelto', 'Un empleado brillante sin contexto, al que además nadie supervisa.'],
-  ['La consultoría que entrega un PDF', 'Un diagnóstico sin construcción es una factura con buena letra.'],
-  ['Automatizar el caos', 'Si el proceso está mal, automatizarlo solo lo hace más rápido de empeorar.'],
-  ['El proveedor que te hace dependiente', 'Si no puedes prescindir de él, no te vendió un sistema: te vendió una suscripción a su criterio.'],
-  ['La palabra "transformación digital"', 'Nadie sabe qué significa y todos la usan para no comprometerse a nada.'],
-];
-
 export default function Manifiesto() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
@@ -124,26 +115,6 @@ export default function Manifiesto() {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="my-16 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
-
-          {/* RECHAZAMOS */}
-          <div>
-            <span className="text-xs font-bold tracking-[0.25em] uppercase text-cyan-400">
-              Lo que rechazamos
-            </span>
-            <div className="mt-8 space-y-6">
-              {REJECT.map(([t, d]) => (
-                <div key={t} className="flex items-start gap-4">
-                  <XCircle size={20} className="text-gray-600 shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold text-white mb-1">{t}</h3>
-                    <p className="text-gray-400 leading-relaxed text-sm">{d}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
           <div className="my-16 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
