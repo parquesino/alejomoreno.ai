@@ -421,7 +421,7 @@ export default function NegociosPredecibles() {
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Por eso lo construí: para que el dueño y la IA se repartan el trabajo en vez de
-            estorbarse. Tú aportas el criterio. El sistema lo ejecuta.
+            estorbarse. Tú aportas el criterio. La IA piensa y ejecuta. El sistema lo hace repetible.
           </p>
           <p className="mt-5 text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
             Y se llama como lo que te llevas: <strong className="text-white">un negocio predecible</strong>.
