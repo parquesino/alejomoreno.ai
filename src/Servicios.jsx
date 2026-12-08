@@ -10,13 +10,14 @@ import {
   Globe,
   Search,
   Megaphone,
+  Share2,
   GraduationCap,
   TrendingUp,
   MessageCircle,
 } from 'lucide-react';
 
 const WHATSAPP_URL =
-  'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20el%20Diagn%C3%B3stico%20de%20Orden';
+  'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20el%20Diagn%C3%B3stico';
 
 const Section = ({ id, children, className = '' }) => (
   <section id={id} className={`py-20 md:py-24 ${className}`}>
@@ -199,6 +200,15 @@ export default function Servicios() {
             pain="Pago anuncios y no sé qué funciona"
             what="Campañas con medición real: qué anuncio trae qué cliente y a qué coste. Sin métricas de vanidad."
             when="Cuando hay una oferta que ya convierte y solo falta volumen."
+          />
+          <ServiceCard
+            icon={Share2}
+            name="Social Media Ads"
+            tag="Recurrente"
+            price="US$900/mes + inversión"
+            pain="Publico en redes y no sé si alguien compra"
+            what="Anuncios en Meta, Instagram y TikTok con medición real: qué creatividad trae qué cliente y a qué coste."
+            when="Cuando tu cliente ya está en redes y la oferta convierte. No antes."
           />
           <ServiceCard
             icon={GraduationCap}
