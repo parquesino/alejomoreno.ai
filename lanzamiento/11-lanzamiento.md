@@ -172,3 +172,51 @@ Si no encaja:
 
 El guion no decía **por qué es gratis**. La web sí: a cambio de documentar el caso. Regalar 750 € sin explicar la contrapartida suena a oferta comercial encubierta. Añadido en el minuto 20.
 
+---
+
+## Mensajes de contacto directo
+
+### Opción 1 · Amigos o conocidos que tienen despacho, firma o agencia
+
+Objetivo: invitarlos a aplicar a uno de los Diagnósticos sin presionarlos.
+
+> Hola [Nombre], ¿cómo vas?
+>
+> Oye, te escribo directo porque estoy arrancando una etapa nueva con mi negocio (alejomoreno.ai), ayudando a dueños de despachos y firmas de servicios a quitarse la carga operativa de encima: monto sistemas donde la IA piensa y ejecuta con tus criterios, y el sistema hace que eso pase todas las semanas y no solo la primera.
+>
+> Como estoy documentando los primeros 5 casos reales de esta etapa, voy a regalar 5 Diagnósticos completos (normalmente lo cobro a 750 €; son dos sesiones de 90 min + un mapa escrito de prioridades a 90 días) a cambio de poder documentar el caso.
+>
+> Pensé en ti porque sé que estás metido hasta el cuello en la operación. Si te interesa aplicar a uno de los 5 cupos, haz el test rápido de 2 minutos en alejomoreno.ai y al final agendamos 30 min para mirar si encaja. Si no es para ti ahora, cero lío, ¡un abrazo!
+
+### Opción 2 · Amigos o familiares que no son el cliente ideal, pero tienen contactos
+
+Objetivo: activar el boca a boca para que te presenten a socios de despachos o consultoras.
+
+> Hola [Nombre], ¿todo bien?
+>
+> Te cuento rápido en qué ando: acabo de lanzar alejomoreno.ai. Me dedico a ordenar la operación de despachos y firmas de servicios (abogados, consultores, agencias) para que el socio deje de ser el cuello de botella y el negocio funcione con sistemas e IA sin depender de él 24/7.
+>
+> Esta semana abrí 5 cupos gratuitos para hacer el Diagnóstico completo (que normalmente cuesta 750 €) con el fin de documentar los primeros casos de éxito.
+>
+> Si conoces a algún dueño de despacho o firma que viva apagando incendios y sin tiempo para nada, pásale este link (alejomoreno.ai) o preséntamelo por aquí; le va a caer de perlas y a mí me ayudas un montón en este arranque. ¡Gracias!
+
+### Opción 3 · Los que dan like o comentan en LinkedIn
+
+Objetivo: llevar la interacción pública del lanzamiento a una conversación privada.
+
+> Hola [Nombre], gracias por pasarte y comentar en el post de hoy.
+>
+> Viendo lo que pusiste sobre [mencionar su comentario, ej. el tiempo que se va haciendo propuestas], es exactamente el tipo de cuello de botella que resolvemos en el Diagnóstico.
+>
+> Esta semana estoy regalando los 5 primeros diagnósticos completos (normalmente 750 €) para documentar casos reales. Si quieres ver si tu firma aplica para uno de los cupos, haz el test de 2 minutos en alejomoreno.ai y agendamos una charla de 30 min para revisarlo.
+
+### Lo que había que corregir
+
+| Antes | Ahora |
+|---|---|
+| "3 Diagnósticos de Orden" | 5 Diagnósticos |
+| "3 cupos" | 5 cupos |
+| "test rápido de 3 minutos" | test de 2 minutos (12 afirmaciones) |
+| "la IA piensa con sus criterios y los procesos ejecutan solos" | "la IA piensa y ejecuta con tus criterios, y el sistema hace que eso pase todas las semanas" |
+
+
