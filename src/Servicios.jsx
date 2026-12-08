@@ -91,7 +91,7 @@ export default function Servicios() {
           </p>
           <div className="mt-8 inline-flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-cyan-500/25 bg-cyan-500/5 px-5 py-4">
             <p className="text-sm text-cyan-200">
-              <strong>Lanzamiento:</strong> los 3 primeros diagnósticos de esta etapa son gratuitos.
+              <strong>Lanzamiento:</strong> los 5 primeros diagnósticos de esta etapa son gratuitos.
             </p>
             <Link
               to="/agenda"
@@ -124,7 +124,7 @@ export default function Servicios() {
             price="750 €"
             pain="No sé por dónde empezar y todo el mundo me vende herramientas"
             what="Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué debe existir antes de tocar la IA. Se descuenta si sigues."
-            when="Siempre. Es el punto de partida, y por eso los tres primeros son gratuitos."
+            when="Siempre. Es el punto de partida, y por eso los cinco primeros son gratuitos."
             core
           />
           <ServiceCard

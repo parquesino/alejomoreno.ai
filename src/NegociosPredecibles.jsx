@@ -203,18 +203,20 @@ export default function NegociosPredecibles() {
 
           <div className="space-y-5 text-lg text-gray-300 leading-relaxed">
             <p>
-              Pagaste a una agencia. O lo montaste tú: un Claude, un OpenClaw y un fin de semana. O
-              lo probaste dos tardes y lo dejaste estar.
+              Te quejas de que tu equipo no resuelve nada y de que trabajas doce horas al día. Pero
+              en el fondo, si no pasa todo por tus manos, sientes que pierdes el control.
             </p>
             <p>
-              O no has hecho nada, porque cada vez que lo piensas te abruma un poco más.
+              Haz esta prueba mental: mañana te roban el móvil y pasas quince días sin abrir WhatsApp
+              ni el correo. Las ventas se frenan. Las entregas se atrasan. Los clientes empiezan a
+              reclamar.
             </p>
             <p>
-              En todos los casos es lo mismo: la IA está en todas tus conversaciones y en ninguna
-              parte de tu negocio.
+              Eso no es dirigir un negocio. Es ser el cuello de botella de tu propia operación.
             </p>
             <p>
-              Y cuando sale el tema, asientes, dices que lo estás mirando, y cambias de conversación.
+              Y cuando alguien saca el tema de la IA, asientes, dices que lo estás mirando, y
+              cambias de conversación.
             </p>
             <p>Porque dentro se queda una pregunta que no le has hecho a nadie:</p>
           </div>
@@ -226,8 +228,8 @@ export default function NegociosPredecibles() {
           <div className="space-y-5 text-lg text-gray-300 leading-relaxed">
             <p>No. O no del todo.</p>
             <p>
-              Y si lo intentaste, la IA falló. No te lo estás inventando. Pero no porque fuera mala,
-              ni porque tu negocio lo sea.
+              Y si lo intentaste —con una agencia, con Claude o con OpenClaw—, la IA falló. No te lo
+              estás inventando. Pero no porque fuera mala, ni porque tu negocio lo sea.
             </p>
             <p>
               Le pediste que pensara como tú sin haberle escrito nunca cómo piensas. No le faltaba
@@ -871,7 +873,7 @@ export default function NegociosPredecibles() {
             </p>
             <p className="mt-3 text-sm text-gray-400 leading-relaxed">
               El camino completo: <strong className="text-white">Diagnóstico</strong> 750 € (gratis
-              los tres primeros) · <strong className="text-white">Sistema</strong> 6.000 € ·{' '}
+              los cinco primeros) · <strong className="text-white">Sistema</strong> 6.000 € ·{' '}
               <strong className="text-white">IA</strong> 4.500 € ·{' '}
               <span className="whitespace-nowrap">
                 <strong className="text-white">Crecimiento</strong> desde 900 €/mes
@@ -920,7 +922,7 @@ export default function NegociosPredecibles() {
             <div className="mt-8 text-center">
               <PrimaryCTA href={DIAGNOSTIC_URL} label="Solicitar el Diagnóstico" />
               <p className="mt-4 text-xs text-gray-500 max-w-xl mx-auto">
-                Los 3 primeros son gratuitos a cambio de dejarme documentar el resultado como caso.
+                Los 5 primeros son gratuitos a cambio de dejarme documentar el resultado como caso.
                 Después, 750 € descontables al 100%.
               </p>
               <Link

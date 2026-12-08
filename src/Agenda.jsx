@@ -80,7 +80,7 @@ export default function Agenda() {
 
           <div className="mt-8 rounded-2xl border border-cyan-500/25 bg-cyan-500/5 p-6 text-center">
             <p className="text-white font-semibold mb-2">
-              Los 3 primeros diagnósticos de esta etapa son gratuitos.
+              Los 5 primeros diagnósticos de esta etapa son gratuitos.
             </p>
             <p className="text-sm text-gray-400">
               Si después de la llamada encajamos, el siguiente paso es el Diagnóstico de Orden. A
