@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import XLogo from './XLogo';
 
 export default function Footer() {
   return (
@@ -47,6 +48,17 @@ export default function Footer() {
                   className="hover:text-cyan-400 transition-colors"
                 >
                   linkedin.com/in/alejomoreno
+                </a>
+              </li>
+              <li className="flex items-start gap-2">
+                <XLogo size={13} className="mt-0.5 shrink-0 text-cyan-400" />
+                <a
+                  href="https://x.com/alejomoreno"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cyan-400 transition-colors"
+                >
+                  x.com/alejomoreno
                 </a>
               </li>
             </ul>

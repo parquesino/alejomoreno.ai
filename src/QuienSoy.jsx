@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Linkedin } from 'lucide-react';
+import XLogo from './XLogo';
 import Nav from './Nav';
 import Footer from './Footer';
 
@@ -40,14 +41,24 @@ export default function QuienSoy() {
                 Soy un tecnólogo que construyó para el Estado, dirigió multinacionales y después lo
                 aplicó a un negocio de dos personas.
               </p>
-              <a
-                href="https://www.linkedin.com/in/alejomoreno/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-7 text-sm text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                <Linkedin size={16} /> linkedin.com/in/alejomoreno
-              </a>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-7">
+                <a
+                  href="https://www.linkedin.com/in/alejomoreno/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-cyan-400 transition-colors"
+                >
+                  <Linkedin size={16} /> linkedin.com/in/alejomoreno
+                </a>
+                <a
+                  href="https://x.com/alejomoreno"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-cyan-400 transition-colors"
+                >
+                  <XLogo size={14} /> x.com/alejomoreno
+                </a>
+              </div>
             </div>
 
             <div className="relative max-w-sm mx-auto lg:max-w-none w-full">

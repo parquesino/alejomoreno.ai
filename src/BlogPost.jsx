@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Headphones } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Headphones, Linkedin } from 'lucide-react';
 import Nav from './Nav';
 import Footer from './Footer';
+import XLogo from './XLogo';
 import { getPost } from './blog/posts';
 
 const formatDate = (iso) =>
@@ -104,6 +105,40 @@ export default function BlogPost() {
             {post.blocks.map((block, i) => (
               <Block key={i} block={block} />
             ))}
+          </div>
+
+          <div className="mt-14 flex items-start gap-4 rounded-2xl border border-white/10 bg-slate-900/40 p-5 max-w-2xl">
+            <img
+              src="/alejo-retrato.jpg"
+              alt="Alejandro Moreno Azcárate"
+              className="w-14 h-14 rounded-full object-cover object-top border border-white/10"
+            />
+            <div>
+              <p className="font-bold text-white">Alejandro Moreno Azcárate</p>
+              <p className="text-xs text-gray-500 mb-2">Arquitecto de Negocios Predecibles</p>
+              <p className="text-sm text-gray-400 mb-3">
+                Veinte años construyendo y dirigiendo negocios. Hoy diseño sistemas que funcionan
+                sin su fundador.
+              </p>
+              <div className="flex items-center gap-5 text-xs font-semibold text-cyan-400">
+                <a
+                  href="https://www.linkedin.com/in/alejomoreno/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+                >
+                  <Linkedin size={13} /> LinkedIn
+                </a>
+                <a
+                  href="https://x.com/alejomoreno"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+                >
+                  <XLogo size={12} /> X
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="mt-16 pt-10 border-t border-white/10 text-center">
