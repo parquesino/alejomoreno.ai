@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -103,21 +103,77 @@ const Stat = ({ value, label, sub }) => (
   </div>
 );
 
+const Zoom = ({ src, alt, children }) => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="group relative block w-full cursor-zoom-in text-left"
+        aria-label={`Ampliar: ${alt}`}
+      >
+        {children}
+        <span className="absolute inset-0 flex items-center justify-center bg-slate-950/0 group-hover:bg-slate-950/35 transition-colors">
+          <span className="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-950/90 border border-white/20 text-[11px] font-bold text-white">
+            Ampliar
+          </span>
+        </span>
+      </button>
+
+      {open && (
+        <div
+          className="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-sm p-4 md:p-8 flex items-center justify-center"
+          onClick={() => setOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <img
+            src={src}
+            alt={alt}
+            className="max-h-[92vh] max-w-full object-contain rounded-lg shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <span className="absolute top-4 right-4 md:top-6 md:right-6 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-white">
+            Cerrar ✕
+          </span>
+        </div>
+      )}
+    </>
+  );
+};
+
 const SofiShot = ({ src, alt, url, badge, className = '' }) => (
   <figure className={`relative ${className}`}>
-    <div className="rounded-2xl border border-white/10 overflow-hidden shadow-2xl bg-white">
-      <div className="h-8 bg-slate-950 border-b border-white/5 flex items-center gap-2 px-4">
-        <span className="w-2.5 h-2.5 rounded-full bg-red-500/40" />
-        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/40" />
-        <span className="w-2.5 h-2.5 rounded-full bg-green-500/40" />
-        <span className="ml-3 px-3 py-1 rounded-md bg-slate-900 border border-white/5 text-[10px] text-gray-500">
-          {url}
-        </span>
+    <Zoom src={src} alt={alt}>
+      <div className="rounded-2xl border border-white/10 overflow-hidden shadow-2xl bg-white">
+        <div className="h-8 bg-slate-950 border-b border-white/5 flex items-center gap-2 px-4">
+          <span className="w-2.5 h-2.5 rounded-full bg-red-500/40" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/40" />
+          <span className="w-2.5 h-2.5 rounded-full bg-green-500/40" />
+          <span className="ml-3 px-3 py-1 rounded-md bg-slate-900 border border-white/5 text-[10px] text-gray-500">
+            {url}
+          </span>
+        </div>
+        <img src={src} alt={alt} className="w-full" loading="lazy" />
       </div>
-      <img src={src} alt={alt} className="w-full" />
-    </div>
+    </Zoom>
     {badge && (
-      <div className="absolute -top-3 right-3 px-3 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold shadow-lg">
+      <div className="absolute -top-3 right-3 px-3 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold shadow-lg pointer-events-none">
         {badge}
       </div>
     )}
@@ -598,8 +654,8 @@ export default function NegociosPredecibles() {
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <SofiShot
-              src="/sofi-propuestas.jpg?v=3"
-              alt="Propuestas en SOFI con precio y estado"
+              src="/sofi2-propuesta-header.png"
+              alt="Propuesta de SOFI preparada para Olivia Ficticio"
               url="propuestas"
               badge="Cinco segundos"
               className="lg:order-1"
@@ -626,8 +682,8 @@ export default function NegociosPredecibles() {
               que se va a romper se ve antes de que se rompa.
             </p>
             <SofiShot
-              src="/sofi-kanban.jpg?v=3"
-              alt="Tablero de etapas de SOFI"
+              src="/sofi2-workflow.png"
+              alt="Tablero de etapas del workflow Colombian Visas"
               url="workflows"
               badge="Todo en su etapa"
             />
@@ -646,8 +702,8 @@ export default function NegociosPredecibles() {
               </p>
             </div>
             <SofiShot
-              src="/sofi-caso.jpg?v=3"
-              alt="Expediente y documentos aprobados en SOFI"
+              src="/sofi2-caso.png"
+              alt="Servicio con los documentos pendientes y aprobados por la IA"
               url="expediente"
               badge="Con su criterio"
             />
@@ -655,7 +711,7 @@ export default function NegociosPredecibles() {
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <SofiShot
-              src="/sofi-copilot.jpg?v=3"
+              src="/sofi2-copilot.png"
               alt="Copiloto de SOFI redactando un seguimiento"
               url="copiloto"
               badge="Escribe solo"
@@ -682,11 +738,31 @@ export default function NegociosPredecibles() {
               sola pantalla. No hay que decidir por dónde empezar: ya está decidido.
             </p>
             <SofiShot
-              src="/sofi-dia.jpg?v=3"
-              alt="Panel del día en SOFI"
+              src="/sofi2-dashboard.png"
+              alt="Panel del día en SOFI con tareas, desviaciones y seguimientos"
               url="panel del día"
               badge="Todo resuelto"
             />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+            <SofiShot
+              src="/sofi2-agente.png"
+              alt="Memoria del agente con el perfil de voz y los criterios aprobados"
+              url="memory"
+              badge="Aprobado por ella"
+              className="lg:order-1"
+            />
+            <div className="lg:order-2">
+              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">07</span>
+              <h3 className="text-2xl font-bold text-white mt-2 mb-3">
+                La IA no adivina cómo hablas. Lo tiene aprobado.
+              </h3>
+              <p className="text-gray-400 leading-relaxed">
+                Su perfil de voz, sus criterios y sus ejemplos están versionados y aprobados por ella.
+                El agente solo usa conocimiento aprobado: nada entra sin su visto bueno.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -702,33 +778,35 @@ export default function NegociosPredecibles() {
           <div className="grid md:grid-cols-2 gap-6">
             {[
               {
-                img: '/sofi-clientes.jpg?v=5',
+                img: '/sofi2-cliente.png',
                 t: 'SOFI le crea el cliente',
                 d: 'Sus datos entran una vez y ya están en la ficha, en la propuesta y en la factura.',
               },
               {
-                img: '/sofi-acta.jpg?v=5',
-                t: 'SOFI le escribe el acta en cinco segundos',
-                d: 'La reunión se resume sola y el resumen cae en el servicio que toca.',
+                img: '/sofi2-propuesta-firmar.png',
+                t: 'SOFI le cierra la propuesta',
+                d: 'El cliente firma y paga en la misma pantalla, sin correos de ida y vuelta.',
               },
               {
-                img: '/sofi-facturas.jpg?v=5',
+                img: '/sofi2-factura.png',
                 t: 'SOFI le emite la factura',
-                d: 'Cuando el cliente paga, la factura ya está emitida.',
+                d: 'Con los honorarios y las tasas oficiales separadas. Cuando el cliente paga, la factura ya está emitida.',
               },
               {
-                img: '/sofi-contenido.jpg?v=5',
-                t: 'SOFI le prepara el contenido',
-                d: 'Propuesto, puntuado y aprobado antes de publicar. Ella solo decide.',
+                img: '/sofi2-automatizaciones.png',
+                t: 'SOFI le reparte el trabajo',
+                d: 'Cuando un servicio cambia de etapa, la tarea aparece asignada a quien toca. Sin que nadie la cree.',
               },
             ].map((item) => (
               <figure
                 key={item.t}
                 className="rounded-2xl border border-white/10 bg-slate-900/40 overflow-hidden"
               >
-                <div className="bg-white">
-                  <img src={item.img} alt={item.t} className="w-full" />
-                </div>
+                <Zoom src={item.img} alt={item.t}>
+                  <div className="bg-white">
+                    <img src={item.img} alt={item.t} className="w-full" loading="lazy" />
+                  </div>
+                </Zoom>
                 <figcaption className="p-5">
                   <h4 className="font-bold text-white mb-1">{item.t}</h4>
                   <p className="text-sm text-gray-400">{item.d}</p>
