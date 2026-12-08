@@ -336,7 +336,7 @@ export default function NegociosPredecibles() {
       <Section id="categoria" className="border-t border-white/5">
         <div className="grid lg:grid-cols-2 gap-14 items-start">
           <div>
-            <Eyebrow>La categoría</Eyebrow>
+            <Eyebrow>Qué es un Negocio Predecible</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
               Un negocio predecible produce el mismo resultado
               <br />
@@ -412,7 +412,7 @@ export default function NegociosPredecibles() {
             Método del Negocio Predecible
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Por eso lo construí: para que el dueño y la IA se repartan el trabajo en vez de
+            Construí un método para que el dueño y la IA se repartan el trabajo en vez de
             estorbarse. Tú aportas el criterio. La IA piensa y ejecuta. El sistema lo hace repetible.
           </p>
           <p className="mt-5 text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
