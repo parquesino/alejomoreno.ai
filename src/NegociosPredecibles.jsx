@@ -571,15 +571,6 @@ export default function NegociosPredecibles() {
             de pasar al siguiente. Todo con el criterio del experto. Ese es el material que después
             usa la IA.
           </p>
-
-          <div className="mt-6 pt-6 border-t border-white/10">
-            <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">
-              Etapa 3 · IA
-            </span>
-            <p className="text-gray-400 leading-relaxed mt-2">
-              Sobre ese orden, la IA contesta, revisa, escribe y persigue. No al revés.
-            </p>
-          </div>
         </div>
 
         <p className="text-lg text-gray-300 leading-relaxed max-w-3xl mb-8">
@@ -705,30 +696,30 @@ export default function NegociosPredecibles() {
               Y además
             </span>
             <h3 className="text-2xl md:text-3xl font-bold text-white mt-3">
-              Lo que pasa antes de que lo veas.
+              SOFI también le ayuda a Camila con esto.
             </h3>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             {[
               {
                 img: '/sofi-clientes.jpg?v=5',
-                t: 'El cliente se crea solo',
-                d: 'Todos sus datos, sin volver a teclearlos.',
+                t: 'El cliente se le crea solo',
+                d: 'Sus datos entran una vez y ya están en la ficha, en la propuesta y en la factura.',
               },
               {
                 img: '/sofi-acta.jpg?v=5',
-                t: 'Actas, briefs y As-is en cinco segundos',
-                d: 'La reunión se resume sola y se asigna al servicio.',
+                t: 'El acta se le escribe en cinco segundos',
+                d: 'La reunión se resume sola y el resumen cae en el servicio que toca.',
               },
               {
                 img: '/sofi-facturas.jpg?v=5',
-                t: 'La factura sale sola',
+                t: 'La factura se le emite sola',
                 d: 'Cuando el cliente paga, la factura ya está emitida.',
               },
               {
                 img: '/sofi-contenido.jpg?v=5',
-                t: 'La IA escribe y te posiciona',
-                d: 'Contenido propuesto, puntuado y aprobado antes de publicar.',
+                t: 'El contenido se le prepara solo',
+                d: 'Propuesto, puntuado y aprobado antes de publicar. Ella solo decide.',
               },
             ].map((item) => (
               <figure
