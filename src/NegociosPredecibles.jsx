@@ -160,8 +160,8 @@ export default function NegociosPredecibles() {
 
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
             Diseño el sistema que hace que tu empresa deje de depender de tu memoria, tu presencia
-            y tu humor. Y después pongo la IA donde de verdad sirve: a pensar y a ejecutar, con tus
-            criterios dentro.
+            y tu humor. Y después pongo la IA donde de verdad sirve: a pensar con tus criterios y a
+            ejecutar con tus reglas.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
