@@ -257,9 +257,9 @@ export default function NegociosPredecibles() {
             </h2>
             <div className="space-y-5 text-gray-300 leading-relaxed">
               <p>
-                En octubre de 2024 cada caso era artesanal: documentos por correo, propuestas
-                reescritas, precios decididos bajo presión y todo el conocimiento en la cabeza de una
-                persona.
+                Camila Ocampo es abogada de inmigración. Montó Colombian Passport, su propio despacho,
+                y en octubre de 2024 cada caso era artesanal: documentos por correo, propuestas
+                reescritas, precios decididos bajo presión y todo el conocimiento en su cabeza.
               </p>
               <p>
                 Durante los primeros meses <strong className="text-white">no tocamos la IA</strong>.
