@@ -160,7 +160,8 @@ export default function NegociosPredecibles() {
 
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
             Diseño el sistema que hace que tu empresa deje de depender de tu memoria, tu presencia
-            y tu humor. Y después pongo la IA donde de verdad sirve: a pensar, no a improvisar.
+            y tu humor. Y después pongo la IA donde de verdad sirve: a pensar y a ejecutar, con tus
+            criterios dentro.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
@@ -186,9 +187,73 @@ export default function NegociosPredecibles() {
             <ArrowRight size={16} />
           </a>
 
-          <p className="mt-8 text-sm text-gray-500">La IA piensa. El sistema ejecuta.</p>
+          <p className="mt-8 text-sm text-gray-500">
+            El sistema ordena. La IA piensa y ejecuta. Tú decides.
+          </p>
         </div>
       </header>
+
+      {/* RECONOCIMIENTO */}
+      <Section className="border-t border-white/5">
+        <div className="max-w-3xl mx-auto">
+          <Eyebrow>Antes de nada</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 leading-tight">
+            Casi nadie lo dice en voz alta.
+          </h2>
+
+          <div className="space-y-5 text-lg text-gray-300 leading-relaxed">
+            <p>
+              Pagaste a una agencia. O lo montaste tú: un Claude, un OpenClaw y un fin de semana. O
+              lo probaste dos tardes y lo dejaste estar.
+            </p>
+            <p>
+              O no has hecho nada, porque cada vez que lo piensas te abruma un poco más.
+            </p>
+            <p>
+              En todos los casos es lo mismo: la IA está en todas tus conversaciones y en ninguna
+              parte de tu negocio.
+            </p>
+            <p>
+              Y cuando sale el tema, asientes, dices que lo estás mirando, y cambias de conversación.
+            </p>
+            <p>Porque dentro se queda una pregunta que no le has hecho a nadie:</p>
+          </div>
+
+          <p className="my-9 pl-5 border-l-2 border-cyan-500/50 text-xl md:text-2xl text-white font-semibold leading-snug">
+            ¿Y si el problema es mi negocio?
+          </p>
+
+          <div className="space-y-5 text-lg text-gray-300 leading-relaxed">
+            <p>No. O no del todo.</p>
+            <p>
+              Y si lo intentaste, la IA falló. No te lo estás inventando. Pero no porque fuera mala,
+              ni porque tu negocio lo sea.
+            </p>
+            <p>
+              Le pediste que pensara como tú sin haberle escrito nunca cómo piensas. No le faltaba
+              inteligencia. Le faltaba contexto.
+            </p>
+            <p>Y el contexto no lo da un prompt: lo da un negocio ordenado.</p>
+            <p>
+              Si todavía no has empezado, estás en el mejor punto: no tienes nada que desmontar.
+            </p>
+          </div>
+
+          <div className="mt-9">
+            <p className="text-xl md:text-2xl font-bold text-white leading-snug">
+              No te faltaba IA. Te falta un{' '}
+              <span className="text-cyan-400">negocio predecible</span>.
+            </p>
+            <a
+              href="#categoria"
+              onClick={(e) => scrollToSection(e, 'categoria')}
+              className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+            >
+              Qué es un negocio predecible <ArrowRight size={16} />
+            </a>
+          </div>
+        </div>
+      </Section>
 
       {/* CATEGORÍA */}
       <Section id="categoria" className="border-t border-white/5">
@@ -261,32 +326,39 @@ export default function NegociosPredecibles() {
       {/* ENEMIGO */}
       <Section className="bg-slate-900 border-y border-white/5">
         <div className="max-w-3xl mx-auto">
-          <Eyebrow>El error que casi todos cometen</Eyebrow>
+          <Eyebrow>El error de todos</Eyebrow>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
-            Te vendieron la IA como si fuera un empleado
+            Creíste que la IA bastaba para tener un negocio predecible.
           </h2>
           <div className="space-y-6 text-lg text-gray-300 leading-relaxed">
             <p>
-              Llegó un proveedor, te montó un agente, te enseñó cuarenta prompts, cobró y se fue.
+              Y empezaste por ella. Da igual quién te la montara: una agencia, un domingo con un
+              vídeo de YouTube o tú a las once de la noche. El orden fue el mismo: primero la
+              herramienta.
             </p>
             <p>
-              Pero la IA no conoce tu negocio. No sabe qué decides tú y qué decide un comercial. No
-              sabe qué es un cliente bueno, qué margen necesitas ni qué no se puede tocar. No sabe
-              tus reglas, porque nadie se las escribió.
+              Y una herramienta sin criterio no acelera el negocio. Acelera lo que ya hacías.
+            </p>
+            <p>
+              La IA no sabe qué decides tú y qué decide un comercial. No sabe qué es un cliente
+              bueno, qué margen necesitas ni qué no se puede tocar. Nadie se lo escribió.
             </p>
             <p>
               Así que hace lo que haría cualquier empleado brillante sin contexto:{' '}
-              <strong className="text-white">improvisa</strong>.
+              <strong className="text-white">improvisa</strong>. Y una empresa no puede improvisar.
             </p>
-            <p>Y una empresa no puede improvisar.</p>
+            <p>
+              El problema nunca fue la IA. Fue que llegó{' '}
+              <strong className="text-white">antes que el orden</strong>.
+            </p>
           </div>
 
           <div className="mt-10 p-8 rounded-2xl bg-slate-950 border border-cyan-500/20">
             <p className="text-xl md:text-2xl text-white font-semibold leading-snug">
-              La IA no arregla un negocio desordenado. Lo acelera.
+              La IA, sola, no hace predecible tu negocio.
               <br />
               <span className="text-cyan-400">
-                Y si tu negocio está desordenado, lo que acelera es el desorden.
+                Primero se construye el negocio predecible. Después, la IA lo potencia y lo acelera.
               </span>
             </p>
           </div>
@@ -296,10 +368,17 @@ export default function NegociosPredecibles() {
       {/* MÉTODO */}
       <Section id="metodo">
         <div className="text-center mb-14">
-          <Eyebrow>El método</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Método Cimiento</h2>
-          <p className="text-xl text-gray-400">
-            Cuatro etapas. En este orden. Sin saltarse ninguna.
+          <Eyebrow>Cómo se construye</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">
+            Método del Negocio Predecible
+          </h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            Por eso lo construí: para que el dueño y la IA se repartan el trabajo en vez de
+            estorbarse. Tú aportas el criterio. El sistema lo ejecuta.
+          </p>
+          <p className="mt-5 text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            Y se llama como lo que te llevas: <strong className="text-white">un negocio predecible</strong>.
+            Cuatro etapas, en este orden, sin saltarse ninguna.
           </p>
         </div>
 
@@ -310,7 +389,7 @@ export default function NegociosPredecibles() {
             title="Diagnóstico"
             subtitle="El mapa del negocio · 750 €"
             body="Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta de IA."
-            note="Entregable: documento de 6–8 páginas con prioridades a 90 días."
+            note="Entregable: el mapa. Un documento de 6–8 páginas con prioridades a 90 días."
           />
           <Layer
             number="2"
@@ -318,15 +397,15 @@ export default function NegociosPredecibles() {
             title="Sistema"
             subtitle="Orden + tecnología a medida · 6.000 €"
             body="Procesos, criterios de decisión, datos y roles. Y la tecnología que sostiene ese orden: paneles, formularios, base de datos, flujos. Todo lo que se puede resolver con una regla, se resuelve con una regla."
-            note="Aquí entra SOFI cuando el despacho lo necesita."
+            note="Entregable: el sistema documentado y funcionando. Aquí entra SOFI si la operación lo necesita."
           />
           <Layer
             number="3"
             icon={BrainCircuit}
             title="IA"
             subtitle="Los agentes entrenados · 4.500 €"
-            body="Contexto, criterios, límites y evaluación. La IA entra donde aporta de verdad: analizar, investigar, redactar, planificar. Y sale de la operación crítica."
-            note="No se vende sin la anterior. Si alguien te la vende suelta, está repitiendo el error que te trajo aquí."
+            body="Contexto, criterios, límites y evaluación. La IA entra donde aporta de verdad: analizar, investigar, redactar, planificar y ejecutar. La decisión crítica sigue siendo tuya."
+            note="Entregable: tu negocio predecible, con la IA dentro. No se vende suelta: sin la anterior, repite el error que te trajo aquí."
           />
           <Layer
             number="4"
@@ -334,7 +413,7 @@ export default function NegociosPredecibles() {
             title="Crecimiento"
             subtitle="Opcional · desde 900 €/mes"
             body="Web, SEO, SEM y estrategia, cuando el negocio ya funciona sin ti. Aquí sí hay algo que escalar, porque el sistema sostiene el volumen."
-            note="No forma parte del método. Se añade después, y solo si tiene sentido."
+            note="No forma parte del método: acelera un negocio que ya es predecible."
           />
         </div>
       </Section>
@@ -778,30 +857,6 @@ export default function NegociosPredecibles() {
         </div>
       </Section>
 
-      {/* LANZAMIENTO */}
-      <Section className="border-t border-white/5">
-        <div className="max-w-3xl mx-auto text-center">
-          <Eyebrow>Lanzamiento</Eyebrow>
-          <h2 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-snug">
-            Los 3 primeros diagnósticos de esta etapa son gratuitos.
-          </h2>
-          <p className="text-gray-400 leading-relaxed mb-8">
-            Estoy construyendo los primeros casos de Negocios Predecibles. A los tres primeros
-            negocios les hago el Diagnóstico sin coste: dos sesiones, mapa del negocio y
-            prioridades. A cambio, te pido que me dejes documentar el resultado como caso.
-          </p>
-          <Link
-            to="/agenda"
-            className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
-          >
-            Reservar llamada de 30 min <ArrowRight size={20} />
-          </Link>
-          <p className="mt-4 text-xs text-gray-500">
-            Después de los tres, el diagnóstico vuelve a 750 €, descontable al 100%.
-          </p>
-        </div>
-      </Section>
-
       {/* OFERTA */}
       <Section id="oferta">
         <div className="max-w-3xl mx-auto text-center mb-12">
@@ -810,6 +865,20 @@ export default function NegociosPredecibles() {
           <p className="text-gray-400">
             6–8 semanas. Lo hago yo, no un equipo.
           </p>
+          <div className="mt-8 p-5 rounded-xl border border-white/10 bg-slate-950/60 text-left">
+            <p className="text-white font-semibold leading-snug">
+              Primero se ordena. Después se prepara para la IA. Después se acelera.
+            </p>
+            <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+              El camino completo: <strong className="text-white">Diagnóstico</strong> 750 € (gratis
+              los tres primeros) · <strong className="text-white">Sistema</strong> 6.000 € ·{' '}
+              <strong className="text-white">IA</strong> 4.500 € ·{' '}
+              <span className="whitespace-nowrap">
+                <strong className="text-white">Crecimiento</strong> desde 900 €/mes
+              </span>
+              .
+            </p>
+          </div>
         </div>
 
         <div className="max-w-3xl mx-auto rounded-2xl border border-cyan-500/25 bg-slate-900/60 overflow-hidden">
@@ -850,10 +919,16 @@ export default function NegociosPredecibles() {
 
             <div className="mt-8 text-center">
               <PrimaryCTA href={DIAGNOSTIC_URL} label="Solicitar el Diagnóstico" />
-              <p className="mt-4 text-xs text-gray-500">
-                Entrada: el Diagnóstico. Los 3 primeros de esta etapa son gratuitos; después, 750 €
-                descontables al 100%.
+              <p className="mt-4 text-xs text-gray-500 max-w-xl mx-auto">
+                Los 3 primeros son gratuitos a cambio de dejarme documentar el resultado como caso.
+                Después, 750 € descontables al 100%.
               </p>
+              <Link
+                to="/agenda"
+                className="inline-flex items-center gap-2 mt-6 text-sm text-gray-400 hover:text-cyan-400 transition-colors"
+              >
+                O reserva 30 minutos sin compromiso <ArrowRight size={16} />
+              </Link>
             </div>
           </div>
         </div>
@@ -883,6 +958,10 @@ export default function NegociosPredecibles() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">Lo que suelen preguntar</h2>
           <div>
             {[
+              {
+                q: '¿Y no me lo monto yo con OpenClaw o similar?',
+                a: 'Puedes, y hay gente a la que le funciona. Pero el problema nunca fue la herramienta: si no hay criterio escrito, el agente improvisa igual. Lo único que cambia es que el mantenimiento lo pagas con tu tiempo en vez de con dinero. Si te gusta ese trabajo, es una opción honesta. Yo vengo a que no tengas que hacerlo.',
+              },
               {
                 q: '¿Esto es otra consultoría de IA?',
                 a: 'No. Es una consultoría de negocio que usa tecnología, y que solo pone IA cuando el negocio ya está ordenado.',
