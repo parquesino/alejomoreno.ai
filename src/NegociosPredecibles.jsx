@@ -522,21 +522,21 @@ export default function NegociosPredecibles() {
       {/* SOFI */}
       <Section id="sofi">
         <div className="max-w-3xl mb-12">
-          <Eyebrow>Etapa 2 · Sistema · por dentro</Eyebrow>
+          <Eyebrow>El caso, por dentro</Eyebrow>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">
-            SOFI: el software donde vive el orden
+            Así funciona por dentro el negocio de Camila
           </h2>
           <p className="text-lg text-gray-400 leading-relaxed mb-6">
-            SOFI no es un CRM. Es el sitio donde el negocio deja de depender de la memoria de su
-            fundador. Los leads se contestan, los clientes se crean con sus datos, los briefs, las
-            actas y el As-is de cada servicio se escriben en segundos, las facturas salen solas y cada
-            servicio avanza con su flujo. La IA hace lo repetible. Tú haces lo que no se puede repetir.
+            Esto es SOFI, el sistema que construimos dentro de Colombian Passport. No es un CRM: es
+            el sitio donde el negocio dejó de depender de la memoria de Camila. Los leads se
+            contestan, los clientes se crean con sus datos, los briefs, las actas y el As-is de cada
+            servicio se escriben en segundos, las facturas salen solas y cada servicio avanza con su
+            flujo. La IA hace lo repetible. Ella hace lo que no se puede repetir.
           </p>
           <p className="text-lg text-gray-300 leading-relaxed">
-            Y <strong className="text-white">no siempre se construye</strong>. Si tu negocio ya tiene
-            un sistema que funciona —un CRM, un ERP, una herramienta de tu sector—, no lo tiramos:
-            ordenamos lo que ya tienes y lo conectamos. SOFI entra cuando la operación vive en Excels,
-            en WhatsApps y en la cabeza de tres personas.
+            En su caso, todo vivía en Excels, en WhatsApps y en su cabeza. Por eso se construyó. En el
+            tuyo, si ya hay un sistema que funciona —un CRM, un ERP, una herramienta de tu sector—, no
+            lo tiramos: ordenamos lo que tienes y lo conectamos.
           </p>
         </div>
 
@@ -545,12 +545,12 @@ export default function NegociosPredecibles() {
             El orden primero
           </span>
           <h3 className="text-xl md:text-2xl font-bold text-white mt-2 mb-3">
-            Antes de configurar SOFI, rediseñamos cómo funciona tu negocio.
+            Antes de configurar SOFI, rediseñamos cómo funcionaba el negocio de Camila.
           </h3>
           <p className="text-gray-400 leading-relaxed max-w-3xl">
-            Cómo entra un cliente, quién decide qué, dónde vive cada dato y qué pasa cuando alguien
-            falta. Eso no lo resuelve un software: lo resuelve una decisión. SOFI es donde esa
-            decisión se queda.
+            Cómo entraba un cliente, quién decidía qué, dónde vivía cada dato y qué pasaba cuando
+            alguien faltaba. Eso no lo resuelve un software: lo resuelve una decisión. SOFI es donde
+            esa decisión se quedó.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 mt-8">
@@ -581,6 +581,10 @@ export default function NegociosPredecibles() {
             </p>
           </div>
         </div>
+
+        <p className="text-lg text-gray-300 leading-relaxed max-w-3xl mb-8">
+          Estos son los siete momentos del negocio de Camila, tal como quedaron dentro del sistema.
+        </p>
 
         <div className="space-y-16 mb-16">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
