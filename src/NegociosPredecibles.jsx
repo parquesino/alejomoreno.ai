@@ -553,9 +553,9 @@ export default function NegociosPredecibles() {
           </h2>
           <p className="text-lg text-gray-400 leading-relaxed">
             SOFI no es un CRM. Es el sitio donde el negocio deja de depender de la memoria de su
-            fundador. Los leads se contestan, los clientes se crean con sus datos, las actas y las
-            propuestas se escriben en segundos, las facturas salen solas y cada servicio avanza con
-            su flujo. La IA hace lo repetible. Tú haces lo que no se puede repetir.
+            fundador. Los leads se contestan, los clientes se crean con sus datos, los briefs, las
+            actas y el As-is de cada servicio se escriben en segundos, las facturas salen solas y cada
+            servicio avanza con su flujo. La IA hace lo repetible. Tú haces lo que no se puede repetir.
           </p>
         </div>
 
@@ -732,7 +732,7 @@ export default function NegociosPredecibles() {
               },
               {
                 img: '/sofi-acta.jpg?v=5',
-                t: 'El acta se escribe en cinco segundos',
+                t: 'Actas, briefs y As-is en cinco segundos',
                 d: 'La reunión se resume sola y se asigna al servicio.',
               },
               {

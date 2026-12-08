@@ -12,7 +12,7 @@ Reemplaza a `00-decisiones.md` y `01-copy-landing.md` como fuente del lanzamient
 
 Dueños de **despachos, firmas, consultoras y agencias** de servicios profesionales. Abogados, sí, pero no solo: también consultoras, estudios, agencias y cualquier negocio que venda horas de criterio.
 
-**Regla:** si una frase solo funciona cuando el lector es abogado, está mal escrita. "Caso", "acta", "expediente" y "despacho" son señales de alarma. La palabra genérica es **servicio**.
+**Regla:** si una frase solo funciona cuando el lector es abogado, está mal escrita. "Caso", "expediente" y "despacho" son señales de alarma. La palabra genérica es **servicio**. Y cuando haya que nombrar los documentos, van los tres: **actas, briefs y As-is**. Con uno solo, vuelves a hablarle a un sector.
 
 ---
 
