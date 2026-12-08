@@ -38,8 +38,8 @@ export default function QuienSoy() {
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-gray-400 leading-relaxed font-serif">
-                Soy un tecnólogo que construyó para el Estado, dirigió multinacionales y después lo
-                aplicó a un negocio de dos personas.
+                Soy fundador técnico: construí para el Estado, dirigí multinacionales y después lo
+                apliqué a un negocio de dos personas.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-7">
                 <a
