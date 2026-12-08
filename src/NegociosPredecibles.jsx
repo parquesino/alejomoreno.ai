@@ -241,19 +241,9 @@ export default function NegociosPredecibles() {
             </p>
           </div>
 
-          <div className="mt-9">
-            <p className="text-xl md:text-2xl font-bold text-white leading-snug">
-              No te faltaba IA. Te falta un{' '}
-              <span className="text-cyan-400">negocio predecible</span>.
-            </p>
-            <a
-              href="#categoria"
-              onClick={(e) => scrollToSection(e, 'categoria')}
-              className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
-            >
-              Qué es un negocio predecible <ArrowRight size={16} />
-            </a>
-          </div>
+          <p className="mt-9 text-xl md:text-2xl font-bold text-white leading-snug">
+            No te faltaba IA. Te falta un <span className="text-cyan-400">negocio predecible</span>.
+          </p>
         </div>
       </Section>
 
