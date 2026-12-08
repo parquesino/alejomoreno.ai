@@ -681,6 +681,30 @@ export default function NegociosPredecibles() {
           </div>
         </div>
 
+        <div className="mt-14 rounded-2xl border border-cyan-500/25 bg-cyan-500/5 p-6 md:p-8">
+          <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">
+            La siguiente puerta
+          </span>
+          <h3 className="text-2xl md:text-3xl font-bold text-white mt-2 mb-3">
+            El comprador agéntico no pasa por un lead.
+          </h3>
+          <p className="text-gray-300 leading-relaxed max-w-3xl">
+            El agente de un cliente consulta tu catálogo, verifica precios, plazos y condiciones por
+            MCP, y decide. No hay nurturing: hay verificación. SOFI ya guarda lo que ese agente
+            necesita.
+          </p>
+          <div className="flex flex-wrap items-center gap-2 mt-6 text-xs font-semibold">
+            {['Agente comprador', 'MCP', 'SOFI', 'Servicio contratado'].map((t, i) => (
+              <React.Fragment key={t}>
+                <span className="px-3 py-1.5 rounded-full border border-white/15 bg-slate-950/60 text-gray-300">
+                  {t}
+                </span>
+                {i < 3 && <span className="text-cyan-400">→</span>}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+
         <p className="text-center text-white text-lg md:text-xl font-medium mt-14 mb-10 max-w-2xl mx-auto leading-relaxed">
           Eso es un negocio predecible: la IA escribe, revisa y persigue.
           <br className="hidden md:block" />
