@@ -347,7 +347,7 @@ export default function NegociosPredecibles() {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
               De US$493 al mes a US$14.000.
               <br />
-              <span className="text-cyan-400">Una abogada, sin equipo, sin oficina.</span>
+              <span className="text-cyan-400">Empezó sola, sin equipo y sin oficina.</span>
             </h2>
             <div className="space-y-5 text-gray-300 leading-relaxed">
               <p>
@@ -368,9 +368,10 @@ export default function NegociosPredecibles() {
             </div>
             <div className="mt-8 p-5 rounded-xl border border-cyan-500/20 bg-cyan-500/5">
               <p className="text-sm text-cyan-200 leading-relaxed">
-                <strong>El cambio que casi nadie mide:</strong> hoy una abogada lleva la operación y
-                la fundadora se dedica a alianzas y contenido. El negocio ya no la necesita dentro
-                del día a día para funcionar.
+                <strong>El cambio que casi nadie mide:</strong> hoy hay una abogada en la dirección y
+                el servicio al cliente, y otra en la operación, mientras la fundadora se dedica a
+                alianzas y contenido. El negocio ya no la necesita dentro del día a día para
+                funcionar.
               </p>
             </div>
           </div>

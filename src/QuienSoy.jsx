@@ -146,7 +146,8 @@ export default function QuienSoy() {
             <Stage years="2024–hoy" title="Aplico">
               <p>
                 Construí el sistema de Colombian Passport: de US$500 al mes a US$14.000 en dos años,
-                con una sola abogada en la operación. Y fundé alejomoreno.ai para hacer lo mismo con
+                con dos abogadas: una en la dirección y el servicio al cliente, y otra en la
+                operación. Y fundé alejomoreno.ai para hacer lo mismo con
                 otros negocios.
               </p>
             </Stage>
@@ -173,7 +174,8 @@ export default function QuienSoy() {
               ))}
             </div>
             <p className="mt-6 text-sm text-gray-500">
-              Colombian Passport. Con una sola abogada en la operación.
+              Colombian Passport. Con dos abogadas: una en la dirección y el servicio al cliente, y
+              otra en la operación.
             </p>
           </section>
 

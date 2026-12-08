@@ -96,6 +96,15 @@ export const posts = [
         t: 'p',
         text: 'La salida no es elegir entre las dos. Es aceptar que el clic cambió de naturaleza: de mil visitantes superficiales a cien que llegan porque quieren profundizar. El trabajo deja de ser capturar clics y pasa a ser la fuente que la IA tiene que citar.',
       },
+      { t: 'h2', text: 'Lo que estoy construyendo en SOFI' },
+      {
+        t: 'p',
+        text: 'El generador de contenido de SOFI ya no se limita a escribir. Antes de publicar, verifica que la pieza cumpla los criterios que Google introdujo en su documentación de diciembre de 2026: experiencia de primera mano, originalidad y esfuerzo demostrable. Si no los cumple, no sale.',
+      },
+      {
+        t: 'p',
+        text: 'No es un filtro de estilo. Es el mismo filtro que aplica el helicóptero, pero antes de que el contenido llegue a la calle.',
+      },
       { t: 'h2', text: 'Dónde me quedo yo' },
       {
         t: 'p',
