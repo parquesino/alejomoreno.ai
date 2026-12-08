@@ -443,7 +443,7 @@ export default function NegociosPredecibles() {
               No soy un consultor que aprendió tecnología.
             </h2>
             <p className="text-gray-400 leading-relaxed mb-4">
-              Empecé en 2003 fundando una empresa de software en Cali. Pasé por el Estado, dirigí
+              Empecé en 2003 fundando una empresa de software en Colombia. Pasé por el Estado, dirigí
               áreas comerciales, abrí mercados para multinacionales y llegué a dirigir la región
               Andina de un grupo de comunicación, con la cuenta de PepsiCo Foods en tres países.
             </p>

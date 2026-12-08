@@ -95,7 +95,7 @@ export default function QuienSoy() {
           <section className="space-y-14">
             <Stage years="2003–2012" title="Construí">
               <p>
-                Fundé Laprog Software en Cali y dirigí la compañía durante siete años: productos
+                Fundé Laprog Software en Colombia y dirigí la compañía durante siete años: productos
                 propios, un carrito de compras y portales de Gobierno en Línea. Después creé Digital
                 Brand para resolver una necesidad de marketing digital que no encontrábamos fuera.
               </p>
@@ -108,11 +108,11 @@ export default function QuienSoy() {
               <figure className="pt-2">
                 <img
                   src="/alejo-laprog.jpg"
-                  alt="Primera oficina de Laprog Software en Cali"
+                  alt="Primera oficina de Laprog Software"
                   className="w-full rounded-xl border border-white/10 object-cover grayscale"
                 />
                 <figcaption className="mt-3 text-xs text-gray-500 not-italic font-sans">
-                  Laprog · Cali · 2003–2010
+                  Laprog · Colombia · 2003–2010
                 </figcaption>
               </figure>
             </Stage>
