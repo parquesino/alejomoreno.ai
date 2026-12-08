@@ -569,7 +569,7 @@ export default function NegociosPredecibles() {
 
         <div className="mb-14 rounded-2xl border border-white/10 bg-slate-900/40 p-6 md:p-8">
           <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">
-            Etapa 2 · Sistema
+            El orden primero
           </span>
           <h3 className="text-xl md:text-2xl font-bold text-white mt-2 mb-3">
             Antes de configurar SOFI, rediseñamos cómo funciona tu negocio.
