@@ -33,6 +33,7 @@ const LINKS = [
   { label: 'Inicio', to: '/' },
   { label: 'Quién soy', to: '/quien-soy' },
   { label: 'Servicios', to: '/servicios' },
+  { label: 'Blog', to: '/blog' },
   { label: 'Manifiesto', to: '/manifiesto' },
 ];
 
