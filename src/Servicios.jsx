@@ -118,8 +118,8 @@ export default function Servicios() {
         <div className="grid lg:grid-cols-2 gap-6">
           <ServiceCard
             icon={Compass}
-            name="Estructura"
-            tag="El programa"
+            name="Sistema"
+            tag="La etapa"
             price="6.000 €"
             pain="Todo depende de mí y no sé por dónde empezar"
             what="Diagnóstico completo, rediseño de procesos, criterios de decisión por rol, datos y la tecnología a medida que sostiene el orden. Seis a ocho semanas. Documentado para que no dependa de mí."
@@ -129,11 +129,11 @@ export default function Servicios() {
           <ServiceCard
             icon={Database}
             name="SOFI"
-            tag="El sistema"
-            price="4.500 € + 500 €/mes"
+            tag="El software"
+            price="Incluido en Sistema"
             pain="El orden existe, pero vive en mi cabeza y en tres Excels"
-            what="El sistema operativo del despacho: propuesta, firma, cobro, documentos, auditoría con IA, ejecución por etapas, portal del cliente y entrega. Todo en un solo lugar."
-            when="Cuando el negocio ya está ordenado y la operación necesita un sitio donde vivir."
+            what="El software que cubre la cadena completa del caso: propuesta, firma, cobro, documentos, auditoría con IA, ejecución por etapas, portal del cliente y entrega. Todo en un solo lugar."
+            when="Cuando el negocio ya está ordenado y la operación necesita un sitio donde vivir. Soporte: 500 €/mes."
             core
           />
         </div>
@@ -155,12 +155,12 @@ export default function Servicios() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <ServiceCard
             icon={BrainCircuit}
-            name="Inteligencia y agentes"
+            name="IA y agentes"
             tag="Acelera el criterio"
             price="4.500 €"
             pain="Probé ChatGPT y no me sirvió para nada serio"
             what="Entrenamos la IA con el contexto real de tu negocio: criterios, límites, datos y evaluación. Agentes para análisis, redacción, investigación y seguimiento."
-            when="Después de Estructura. Nunca antes: sin contexto, un agente es un becario brillante sin memoria."
+            when="Después de Sistema. Nunca antes: sin contexto, un agente es un becario brillante sin memoria."
           />
           <ServiceCard
             icon={TrendingUp}
@@ -233,9 +233,9 @@ export default function Servicios() {
 
           <div className="space-y-3">
             {[
-              { n: '1', t: 'Plano', d: 'El Diagnóstico de Orden. Qué se rompe y qué falta. Sin esto, todo lo demás es una apuesta.' },
-              { n: '2', t: 'Estructura', d: 'Procesos, datos, decisiones y tecnología propia. Aquí entra SOFI cuando la operación lo necesita.' },
-              { n: '3', t: 'Inteligencia', d: 'La IA entrenada, en los bordes, acelerando el criterio.' },
+              { n: '1', t: 'Diagnóstico', d: 'El mapa del negocio. Qué se rompe y qué falta. Sin esto, todo lo demás es una apuesta.' },
+              { n: '2', t: 'Sistema', d: 'Procesos, datos, decisiones y tecnología propia. Aquí entra SOFI cuando la operación lo necesita.' },
+              { n: '3', t: 'IA', d: 'Los agentes entrenados, en los bordes, acelerando el criterio.' },
               { n: '4', t: 'Crecimiento', d: 'Web, SEO, SEM y estrategia. Opcional. Ahora sí: hay algo que escalar.' },
             ].map((item) => (
               <div

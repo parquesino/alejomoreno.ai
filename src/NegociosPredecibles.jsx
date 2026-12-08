@@ -307,24 +307,24 @@ export default function NegociosPredecibles() {
           <Layer
             number="1"
             icon={Compass}
-            title="Plano"
-            subtitle="Diagnóstico de Orden"
+            title="Diagnóstico"
+            subtitle="El mapa del negocio · 750 €"
             body="Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta de IA."
             note="Entregable: documento de 6–8 páginas con prioridades a 90 días."
           />
           <Layer
             number="2"
             icon={Database}
-            title="Estructura"
-            subtitle="Orden + tecnología a medida"
+            title="Sistema"
+            subtitle="Orden + tecnología a medida · 6.000 €"
             body="Procesos, criterios de decisión, datos y roles. Y la tecnología que sostiene ese orden: paneles, formularios, base de datos, flujos. Todo lo que se puede resolver con una regla, se resuelve con una regla."
             note="Aquí entra SOFI cuando el despacho lo necesita."
           />
           <Layer
             number="3"
             icon={BrainCircuit}
-            title="Inteligencia"
-            subtitle="La IA entrenada con tu negocio"
+            title="IA"
+            subtitle="Los agentes entrenados · 4.500 €"
             body="Contexto, criterios, límites y evaluación. La IA entra donde aporta de verdad: analizar, investigar, redactar, planificar. Y sale de la operación crítica."
             note="No se vende sin la anterior. Si alguien te la vende suelta, está repitiendo el error que te trajo aquí."
           />
@@ -332,7 +332,7 @@ export default function NegociosPredecibles() {
             number="4"
             icon={TrendingUp}
             title="Crecimiento"
-            subtitle="Opcional"
+            subtitle="Opcional · desde 900 €/mes"
             body="Web, SEO, SEM y estrategia, cuando el negocio ya funciona sin ti. Aquí sí hay algo que escalar, porque el sistema sostiene el volumen."
             note="No forma parte del método. Se añade después, y solo si tiene sentido."
           />
@@ -466,9 +466,9 @@ export default function NegociosPredecibles() {
       {/* SOFI */}
       <Section id="sofi">
         <div className="max-w-3xl mb-12">
-          <Eyebrow>Fases 2 y 3</Eyebrow>
+          <Eyebrow>Etapa 2 · Sistema</Eyebrow>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">
-            SOFI: el sistema operativo del despacho
+            SOFI: el software donde vive el orden
           </h2>
           <p className="text-lg text-gray-400 leading-relaxed">
             SOFI no es un CRM. Es el sitio donde el negocio deja de depender de la memoria de su
@@ -480,7 +480,7 @@ export default function NegociosPredecibles() {
 
         <div className="mb-14 rounded-2xl border border-white/10 bg-slate-900/40 p-6 md:p-8">
           <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">
-            Fase 2 · el rediseño
+            Etapa 2 · Sistema
           </span>
           <h3 className="text-xl md:text-2xl font-bold text-white mt-2 mb-3">
             Antes de configurar SOFI, rediseñamos cómo trabaja tu despacho.
@@ -512,7 +512,7 @@ export default function NegociosPredecibles() {
 
           <div className="mt-6 pt-6 border-t border-white/10">
             <span className="text-xs font-bold tracking-[0.2em] uppercase text-cyan-400">
-              Fase 3 · la IA
+              Etapa 3 · IA
             </span>
             <p className="text-gray-400 leading-relaxed mt-2">
               Sobre ese orden, la IA contesta, revisa, escribe y persigue. No al revés.
@@ -715,26 +715,26 @@ export default function NegociosPredecibles() {
           <div className="grid md:grid-cols-2 gap-8">
             <div>
               <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-3">
-                Implantación
+                Incluido en Sistema
               </h3>
-              <div className="text-4xl font-bold text-white">4.500 €</div>
+              <div className="text-4xl font-bold text-white">6.000 €</div>
               <p className="text-xs text-gray-500 mt-2">
-                Configuración, migración, formación y 30 días de soporte.
+                La implantación de SOFI va dentro de la etapa Sistema.
               </p>
             </div>
             <div>
               <h3 className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-3">
-                Mensual
+                Soporte
               </h3>
-              <div className="text-4xl font-bold text-white">500 €</div>
+              <div className="text-4xl font-bold text-white">500 €/mes</div>
               <p className="text-xs text-gray-500 mt-2">
                 Alojamiento, soporte y cambios de configuración.
               </p>
             </div>
           </div>
           <p className="mt-6 pt-6 border-t border-white/10 text-sm text-gray-400">
-            SOFI no se vende suelto. Se implanta cuando el negocio ya está ordenado — si no, es otra
-            herramienta que se abandona en tres semanas.
+            SOFI no se vende suelto. Se implanta cuando el negocio ya está ordenado. Si tu negocio ya
+            lo está y solo necesitas el software, se cotiza aparte.
           </p>
         </div>
       </Section>
@@ -787,7 +787,7 @@ export default function NegociosPredecibles() {
           </h2>
           <p className="text-gray-400 leading-relaxed mb-8">
             Estoy construyendo los primeros casos de Negocios Predecibles. A los tres primeros
-            negocios les hago el Diagnóstico de Orden sin coste: dos sesiones, mapa del negocio y
+            negocios les hago el Diagnóstico sin coste: dos sesiones, mapa del negocio y
             prioridades. A cambio, te pido que me dejes documentar el resultado como caso.
           </p>
           <Link
@@ -806,7 +806,7 @@ export default function NegociosPredecibles() {
       <Section id="oferta">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <Eyebrow>La oferta</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Estructura</h2>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Sistema</h2>
           <p className="text-gray-400">
             6–8 semanas. Lo hago yo, no un equipo.
           </p>
@@ -826,7 +826,7 @@ export default function NegociosPredecibles() {
             </h3>
             <ul className="space-y-3">
               {[
-                'Diagnóstico de Orden completo (si ya lo pagaste, se descuenta)',
+                'Diagnóstico completo (si ya lo pagaste, se descuenta)',
                 'Mapa del negocio: flujo de valor, decisiones, datos y cuellos de botella',
                 'Rediseño de los procesos críticos y criterios de decisión por rol',
                 'Tecnología a medida para sostener el orden (paneles, formularios, base de datos, flujos)',
@@ -849,10 +849,10 @@ export default function NegociosPredecibles() {
             </div>
 
             <div className="mt-8 text-center">
-              <PrimaryCTA href={DIAGNOSTIC_URL} label="Solicitar el Diagnóstico de Orden" />
+              <PrimaryCTA href={DIAGNOSTIC_URL} label="Solicitar el Diagnóstico" />
               <p className="mt-4 text-xs text-gray-500">
-                Entrada: Diagnóstico de Orden. Los 3 primeros de esta etapa son gratuitos; después,
-                750 € descontables al 100%.
+                Entrada: el Diagnóstico. Los 3 primeros de esta etapa son gratuitos; después, 750 €
+                descontables al 100%.
               </p>
             </div>
           </div>
@@ -864,7 +864,7 @@ export default function NegociosPredecibles() {
         <div className="max-w-3xl mx-auto text-center">
           <Eyebrow>Mi única garantía</Eyebrow>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 leading-snug">
-            Si en el diagnóstico veo que Estructura no te sirve, te lo digo y no te vendo nada.
+            Si en el diagnóstico veo que Sistema no te sirve, te lo digo y no te vendo nada.
           </h2>
           <p className="text-lg text-gray-400 mb-6">
             Prefiero pocos clientes bien hechos que muchos a medias.
@@ -896,7 +896,7 @@ export default function NegociosPredecibles() {
                 a: 'Dos sesiones de diagnóstico y unas cuatro horas repartidas durante el proyecto. El resto lo hago yo.',
               },
               {
-                q: '¿Qué pasa después de Estructura?',
+                q: '¿Qué pasa después de Sistema?',
                 a: 'Dos caminos: implantar SOFI si tu operación lo necesita, o entrenar la IA a fondo para análisis, estrategia y planificación.',
               },
               {
