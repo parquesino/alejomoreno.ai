@@ -119,22 +119,22 @@ export default function Servicios() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <ServiceCard
             icon={Compass}
-            name="Sistema"
-            tag="La etapa"
-            price="6.000 €"
-            pain="Todo depende de mí y no sé por dónde empezar"
-            what="Diagnóstico completo, rediseño de procesos, criterios de decisión por rol, datos y la tecnología a medida que sostiene el orden. Seis a ocho semanas. Documentado para que no dependa de mí."
-            when="Siempre. Es el punto de partida de todo lo demás."
+            name="Diagnóstico"
+            tag="La entrada"
+            price="750 €"
+            pain="No sé por dónde empezar y todo el mundo me vende herramientas"
+            what="Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué debe existir antes de tocar la IA. Se descuenta si sigues."
+            when="Siempre. Es el punto de partida, y por eso los tres primeros son gratuitos."
             core
           />
           <ServiceCard
             icon={Database}
-            name="SOFI"
-            tag="El software"
-            price="Incluido en Sistema"
-            pain="El orden existe, pero vive en mi cabeza y en tres Excels"
-            what="El software que cubre la cadena completa del caso: propuesta, firma, cobro, documentos, auditoría con IA, ejecución por etapas, portal del cliente y entrega. Todo en un solo lugar."
-            when="Cuando el negocio ya está ordenado y la operación necesita un sitio donde vivir. Soporte: 500 €/mes."
+            name="Sistema"
+            tag="La etapa"
+            price="6.000 €"
+            pain="El negocio depende de mí y no hay un sistema que lo sostenga"
+            what="Rediseño de procesos, criterios de decisión por rol, datos y la tecnología a medida que sostiene el orden, incluido SOFI cuando la operación lo necesita. Seis a ocho semanas. Documentado para que no dependa de mí."
+            when="Cuando el diagnóstico confirma que el problema es de estructura."
             core
           />
           <ServiceCard
