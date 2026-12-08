@@ -344,14 +344,6 @@ export default function NegociosPredecibles() {
                 SEM, un copiloto y un agente de correo. Ninguno en el centro.
               </p>
             </div>
-            <div className="mt-8 p-5 rounded-xl border border-cyan-500/20 bg-cyan-500/5">
-              <p className="text-sm text-cyan-200 leading-relaxed">
-                <strong>El cambio que casi nadie mide:</strong> hoy hay una abogada en la dirección y
-                el servicio al cliente, y otra en la operación, mientras la fundadora se dedica a
-                alianzas y contenido. El negocio ya no la necesita dentro del día a día para
-                funcionar.
-              </p>
-            </div>
           </div>
 
           <div className="relative">
