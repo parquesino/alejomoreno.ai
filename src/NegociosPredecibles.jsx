@@ -19,6 +19,7 @@ import {
 
 import TestDespacho from './TestDespacho';
 import Nav from './Nav';
+import Footer from './Footer';
 
 const WHATSAPP_URL =
   'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20hacer%20el%20test%20%22%C2%BFTu%20despacho%20funciona%20sin%20ti%3F%22';
@@ -905,19 +906,7 @@ export default function NegociosPredecibles() {
       </Section>
 
       {/* FOOTER */}
-      <footer className="bg-slate-950 border-t border-white/5 py-10">
-        <div className="container mx-auto px-6 max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
-          <p>© 2026 ALEJO MORENO.ai · Negocios Predecibles</p>
-          <div className="flex items-center gap-6">
-            <a href={WHATSAPP_URL} className="hover:text-cyan-400 flex items-center gap-2">
-              <MessageCircle size={16} /> WhatsApp
-            </a>
-            <a href="mailto:alejo@alejomoreno.ai" className="hover:text-cyan-400">
-              alejo@alejomoreno.ai
-            </a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

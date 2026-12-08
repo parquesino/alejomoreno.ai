@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Nav from './Nav';
+import Footer from './Footer';
 import { posts } from './blog/posts';
 
 const formatDate = (iso) =>
@@ -61,18 +62,7 @@ export default function Blog() {
         </div>
       </section>
 
-      <footer className="border-t border-white/5 py-10">
-        <div className="container mx-auto px-6 max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
-          <p>© 2026 ALEJO MORENO.ai · Negocios Predecibles</p>
-          <div className="flex items-center gap-6">
-            <Link to="/" className="hover:text-cyan-400">Inicio</Link>
-            <Link to="/servicios" className="hover:text-cyan-400">Servicios</Link>
-            <a href="mailto:alejo@alejomoreno.ai" className="hover:text-cyan-400">
-              alejo@alejomoreno.ai
-            </a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

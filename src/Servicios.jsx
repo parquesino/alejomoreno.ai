@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Nav from './Nav';
+import Footer from './Footer';
 import {
   ArrowRight,
   Compass,
@@ -283,17 +284,7 @@ export default function Servicios() {
         </div>
       </Section>
 
-      <footer className="py-10">
-        <div className="container mx-auto px-6 max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
-          <p>© 2026 ALEJO MORENO.ai · Negocios Predecibles</p>
-          <div className="flex items-center gap-6">
-            <a href={WHATSAPP_URL} className="hover:text-cyan-400">WhatsApp</a>
-            <a href="mailto:alejo@alejomoreno.ai" className="hover:text-cyan-400">
-              alejo@alejomoreno.ai
-            </a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

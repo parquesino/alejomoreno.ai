@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Linkedin } from 'lucide-react';
 import Nav from './Nav';
+import Footer from './Footer';
 
 const Stage = ({ years, title, children }) => (
   <div className="grid md:grid-cols-[160px,1fr] gap-4 md:gap-10">
@@ -268,26 +269,7 @@ export default function QuienSoy() {
         </div>
       </article>
 
-      <footer className="border-t border-white/5 py-10">
-        <div className="container mx-auto px-6 max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
-          <p>© 2026 ALEJO MORENO.ai · Negocios Predecibles</p>
-          <div className="flex items-center gap-6">
-            <Link to="/servicios" className="hover:text-cyan-400">Servicios</Link>
-            <Link to="/manifiesto" className="hover:text-cyan-400">Manifiesto</Link>
-            <a
-              href="https://www.linkedin.com/in/alejomoreno/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-cyan-400 flex items-center gap-2"
-            >
-              <Linkedin size={15} /> LinkedIn
-            </a>
-            <a href="mailto:alejo@alejomoreno.ai" className="hover:text-cyan-400">
-              alejo@alejomoreno.ai
-            </a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
