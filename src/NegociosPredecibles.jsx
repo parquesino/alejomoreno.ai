@@ -432,7 +432,7 @@ export default function NegociosPredecibles() {
                 'Dos sesiones de 90 minutos para entender cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta.',
                 'No es una reunión para que me cuentes tu negocio. Es para encontrar los tres o cuatro puntos donde se atasca todo lo demás.',
               ],
-              out: 'Un documento de 6–8 páginas con el mapa del negocio y las prioridades a 90 días.',
+              out: 'El documento con los cuellos de botella reales y el Diseño Sistémico necesario para resolverlos y convertir el negocio en uno predecible.',
               when: 'Siempre. Es la entrada. Gratis para los cinco primeros.',
             },
             {
@@ -621,15 +621,15 @@ export default function NegociosPredecibles() {
             <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">03</span>
             <h3 className="text-2xl font-bold text-white mt-2 mb-3">Nada avanza de memoria.</h3>
             <p className="text-gray-400 leading-relaxed max-w-3xl mb-6">
-              Cada servicio entra con su flujo, sus inputs y sus outputs. El tablero dice en qué etapa
-              está, qué falta y cuántos días lleva de retraso. Lo que se va a romper se ve antes de
-              que se rompa.
+              Cada servicio entra con su flujo, lo que necesita al empezar y lo que debe entregar al
+              final. El tablero dice en qué etapa está, qué falta y cuántos días lleva de retraso. Lo
+              que se va a romper se ve antes de que se rompa.
             </p>
             <SofiShot
               src="/sofi-kanban.jpg?v=3"
               alt="Tablero de etapas de SOFI"
               url="workflows"
-              badge="Flujo, inputs, outputs"
+              badge="Todo en su etapa"
             />
           </div>
 
@@ -649,7 +649,7 @@ export default function NegociosPredecibles() {
               src="/sofi-caso.jpg?v=3"
               alt="Expediente y documentos aprobados en SOFI"
               url="expediente"
-              badge="Con tu criterio"
+              badge="Revisa como tú"
             />
           </div>
 
@@ -859,15 +859,16 @@ export default function NegociosPredecibles() {
         <div className="max-w-3xl mx-auto rounded-2xl border border-cyan-500/25 bg-slate-900/60 p-8">
           <p className="text-gray-300 leading-relaxed mb-6">
             A los cinco primeros negocios les hago el Diagnóstico sin coste: dos sesiones de 90
-            minutos y un documento de 6–8 páginas con el mapa de tu negocio y las prioridades a 90
-            días. A cambio, te pido que me dejes documentar el resultado como caso.
+            minutos y un documento con los cuellos de botella de tu negocio y el Diseño Sistémico
+            necesario para resolverlos. A cambio, te pido que me dejes documentar el resultado como
+            caso.
           </p>
 
           <ul className="space-y-3">
             {[
               'Dos sesiones de 90 minutos',
               'Mapa del negocio: flujo de valor, decisiones y datos',
-              'Documento de 6–8 páginas con prioridades a 90 días',
+              'El documento con los cuellos de botella y el Diseño Sistémico para resolverlos',
             ].map((t) => (
               <li key={t} className="flex items-start gap-3 text-gray-300">
                 <CheckCircle2 size={18} className="text-cyan-500 shrink-0 mt-0.5" />
