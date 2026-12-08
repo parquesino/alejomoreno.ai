@@ -317,101 +317,6 @@ export default function NegociosPredecibles() {
         </div>
       </Section>
 
-      {/* ENEMIGO */}
-      <Section className="bg-slate-900 border-y border-white/5">
-        <div className="max-w-3xl mx-auto">
-          <Eyebrow>El error de todos</Eyebrow>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
-            Creíste que la IA bastaba para tener un negocio predecible.
-          </h2>
-          <div className="space-y-6 text-lg text-gray-300 leading-relaxed">
-            <p>
-              Y empezaste por ella. Da igual quién te la montara: una agencia, un domingo con un
-              vídeo de YouTube o tú a las once de la noche. El orden fue el mismo: primero la
-              herramienta.
-            </p>
-            <p>
-              Y una herramienta sin criterio no acelera el negocio. Acelera lo que ya hacías.
-            </p>
-            <p>
-              La IA no sabe qué decides tú y qué decide un comercial. No sabe qué es un cliente
-              bueno, qué margen necesitas ni qué no se puede tocar. Nadie se lo escribió.
-            </p>
-            <p>
-              Así que hace lo que haría cualquier empleado brillante sin contexto:{' '}
-              <strong className="text-white">improvisa</strong>. Y una empresa no puede improvisar.
-            </p>
-            <p>
-              El problema nunca fue la IA. Fue que llegó{' '}
-              <strong className="text-white">antes que el orden</strong>.
-            </p>
-          </div>
-
-          <div className="mt-10 p-8 rounded-2xl bg-slate-950 border border-cyan-500/20">
-            <p className="text-xl md:text-2xl text-white font-semibold leading-snug">
-              La IA, sola, no hace predecible tu negocio.
-              <br />
-              <span className="text-cyan-400">
-                Primero se construye el negocio predecible. Después, la IA lo potencia y lo acelera.
-              </span>
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      {/* MÉTODO */}
-      <Section id="metodo">
-        <div className="text-center mb-14">
-          <Eyebrow>Cómo se construye</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">
-            Método del Negocio Predecible
-          </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Por eso lo construí: para que el dueño y la IA se repartan el trabajo en vez de
-            estorbarse. Tú aportas el criterio. El sistema lo ejecuta.
-          </p>
-          <p className="mt-5 text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Y se llama como lo que te llevas: <strong className="text-white">un negocio predecible</strong>.
-            Cuatro etapas, en este orden, sin saltarse ninguna.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          <Layer
-            number="1"
-            icon={Compass}
-            title="Diagnóstico"
-            subtitle="El mapa del negocio · US$750"
-            body="Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta de IA."
-            note="Entregable: el mapa. Un documento de 6–8 páginas con prioridades a 90 días."
-          />
-          <Layer
-            number="2"
-            icon={Database}
-            title="Sistema"
-            subtitle="Orden + tecnología a medida · US$6.000"
-            body="Procesos, criterios de decisión, datos y roles. Y la tecnología que sostiene ese orden: paneles, formularios, base de datos, flujos. Todo lo que se puede resolver con una regla, se resuelve con una regla."
-            note="Entregable: el sistema documentado y funcionando. Aquí entra SOFI si la operación lo necesita. Soporte: US$500/mes."
-          />
-          <Layer
-            number="3"
-            icon={BrainCircuit}
-            title="IA"
-            subtitle="Los agentes entrenados · US$4.500"
-            body="Contexto, criterios, límites y evaluación. La IA entra donde aporta de verdad: analizar, investigar, redactar, planificar y ejecutar. La decisión crítica sigue siendo tuya."
-            note="Entregable: tu negocio predecible, con la IA dentro. No se vende suelta: sin la anterior, repite el error que te trajo aquí."
-          />
-          <Layer
-            number="4"
-            icon={TrendingUp}
-            title="Crecimiento"
-            subtitle="Opcional · desde US$900/mes"
-            body="Web, SEO, SEM y estrategia, cuando el negocio ya funciona sin ti. Aquí sí hay algo que escalar, porque el sistema sostiene el volumen."
-            note="No forma parte del método: acelera un negocio que ya es predecible."
-          />
-        </div>
-      </Section>
-
       {/* CASO */}
       <Section id="caso" className="bg-slate-900 border-y border-white/5">
         <div className="grid lg:grid-cols-2 gap-14 items-start">
@@ -507,38 +412,118 @@ export default function NegociosPredecibles() {
         </div>
       </Section>
 
-      {/* QUIÉN SOY */}
-      <Section className="border-t border-white/5">
-        <div className="grid lg:grid-cols-[1fr,320px] gap-10 lg:gap-14 items-center">
-          <div className="max-w-2xl">
-            <Eyebrow>Quién soy</Eyebrow>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-5 leading-snug">
-              No soy un consultor que aprendió tecnología.
-            </h2>
-            <p className="text-gray-400 leading-relaxed mb-4">
-              Empecé en 2003 fundando una empresa de software en Colombia. Pasé por el Estado, dirigí
-              áreas comerciales, abrí mercados para multinacionales y llegué a dirigir la región
-              Andina de un grupo de comunicación, con la cuenta de PepsiCo Foods en tres países.
-            </p>
-            <p className="text-gray-400 leading-relaxed mb-7">
-              En 2024 lo dejé para construir el sistema de Colombian Passport. Ahí confirmé lo que
-              ahora vendo.
-            </p>
-            <Link
-              to="/quien-soy"
-              className="inline-flex items-center gap-2 text-cyan-400 font-semibold hover:text-cyan-300 transition-colors"
+      {/* MÉTODO */}
+      <Section id="metodo">
+        <div className="text-center mb-14">
+          <Eyebrow>Cómo se construye</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">
+            Método del Negocio Predecible
+          </h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            Por eso lo construí: para que el dueño y la IA se repartan el trabajo en vez de
+            estorbarse. Tú aportas el criterio. El sistema lo ejecuta.
+          </p>
+          <p className="mt-5 text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            Y se llama como lo que te llevas: <strong className="text-white">un negocio predecible</strong>.
+            Cuatro etapas, en este orden, sin saltarse ninguna.
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          {[
+            {
+              n: '1',
+              icon: Compass,
+              title: 'Diagnóstico',
+              price: 'US$750',
+              paras: [
+                'Dos sesiones de 90 minutos para entender cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta.',
+                'No es una reunión para que me cuentes tu negocio. Es para encontrar los tres o cuatro puntos donde se atasca todo lo demás.',
+              ],
+              out: 'Un documento de 6–8 páginas con el mapa del negocio y las prioridades a 90 días.',
+              when: 'Siempre. Es la entrada. Gratis para los cinco primeros.',
+            },
+            {
+              n: '2',
+              icon: Database,
+              title: 'Sistema',
+              price: 'US$6.000',
+              paras: [
+                'Procesos, criterios de decisión por rol, datos y la tecnología que sostiene el orden. Todo lo que se puede resolver con una regla, se resuelve con una regla.',
+                'Seis a ocho semanas. No te entrego un PDF: el sistema queda funcionando y documentado, para que no dependa de mí.',
+                'Si tu operación ya tiene un sistema que funciona, no lo tiramos. Ordenamos lo que ya tienes y lo conectamos. SOFI entra cuando el negocio vive en Excels, en WhatsApps y en la cabeza de tres personas.',
+              ],
+              out: 'El sistema documentado y funcionando.',
+              when: 'Después del Diagnóstico. Es donde se construye el negocio predecible. Soporte de SOFI: US$500/mes.',
+            },
+            {
+              n: '3',
+              icon: BrainCircuit,
+              title: 'IA',
+              price: 'US$4.500',
+              paras: [
+                'La IA entra con contexto, criterios, límites y evaluación. Analiza, investiga, redacta, planifica y ejecuta. La decisión crítica sigue siendo tuya.',
+                'Nunca antes que la etapa 2. Sin criterio escrito, el agente improvisa, y un agente que improvisa es un becario brillante sin memoria.',
+              ],
+              out: 'Tu negocio predecible, con la IA dentro.',
+              when: 'Después de Sistema. Si alguien te la vende suelta, está repitiendo el error que te trajo aquí.',
+            },
+            {
+              n: '4',
+              icon: TrendingUp,
+              title: 'Crecimiento',
+              price: 'desde US$900/mes',
+              paras: [
+                'Web, SEO, SEM, social ads y formación. Cuando el negocio ya funciona sin ti y hay algo que escalar.',
+                'No forma parte del método: lo acelera. Y se puede comprar suelto, pero nunca antes de tiempo.',
+              ],
+              out: 'Más clientes sin más caos.',
+              when: 'Opcional. Solo cuando el sistema sostiene el volumen.',
+            },
+          ].map((e) => (
+            <div
+              key={e.title}
+              className="rounded-2xl border border-white/10 bg-slate-900/40 p-7 md:p-9"
             >
-              Leer la historia completa <ArrowRight size={18} />
-            </Link>
-          </div>
-          <figure className="w-full max-w-[320px] mx-auto lg:mx-0">
-            <img
-              src="/alejo-retrato.jpg"
-              alt="Alejandro Moreno"
-              className="w-full rounded-2xl border border-white/10"
-              loading="lazy"
-            />
-          </figure>
+              <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-10">
+                <div className="md:w-60 shrink-0">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="w-10 h-10 rounded-xl bg-slate-800 border border-white/10 flex items-center justify-center text-cyan-400">
+                      <e.icon size={20} />
+                    </span>
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+                      Etapa {e.n}
+                    </span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-white">{e.title}</h3>
+                  <div className="text-cyan-400 font-bold mt-1">{e.price}</div>
+                </div>
+                <div className="flex-1">
+                  <div className="space-y-3 text-gray-300 leading-relaxed">
+                    {e.paras.map((t) => (
+                      <p key={t} className="text-[15px]">
+                        {t}
+                      </p>
+                    ))}
+                  </div>
+                  <div className="mt-5 pt-5 border-t border-white/10 grid md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">
+                        Entregable
+                      </div>
+                      <p className="text-gray-300 leading-relaxed">{e.out}</p>
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">
+                        Cuándo
+                      </div>
+                      <p className="text-gray-300 leading-relaxed">{e.when}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -554,10 +539,6 @@ export default function NegociosPredecibles() {
             fundador. Los leads se contestan, los clientes se crean con sus datos, los briefs, las
             actas y el As-is de cada servicio se escriben en segundos, las facturas salen solas y cada
             servicio avanza con su flujo. La IA hace lo repetible. Tú haces lo que no se puede repetir.
-          </p>
-          <p className="text-lg text-gray-300 leading-relaxed mb-6">
-            Es la única etapa que abro por dentro en esta página, porque es donde el orden se vuelve
-            tangible. Las otras tres están resumidas arriba.
           </p>
           <p className="text-lg text-gray-300 leading-relaxed">
             Y <strong className="text-white">no siempre se construye</strong>. Si tu negocio ya tiene
@@ -799,38 +780,40 @@ export default function NegociosPredecibles() {
           <br className="hidden md:block" />
           <span className="text-cyan-400">Tú te dedicas a hacerlo crecer.</span>
         </p>
+      </Section>
 
-        <div className="mt-14 pt-10 border-t border-white/10">
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 mb-6">
-            Las otras etapas, en una línea
-          </p>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                n: 'Etapa 1',
-                t: 'Diagnóstico',
-                d: 'El mapa. Dos sesiones y un documento con las prioridades a 90 días.',
-              },
-              {
-                n: 'Etapa 3',
-                t: 'IA',
-                d: 'Los agentes entrenados con tus criterios. Nunca antes que el orden.',
-              },
-              {
-                n: 'Etapa 4',
-                t: 'Crecimiento',
-                d: 'Web, SEO, SEM y formación. Opcional: acelera lo que ya funciona.',
-              },
-            ].map((e) => (
-              <div key={e.t}>
-                <div className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">
-                  {e.n}
-                </div>
-                <div className="font-bold text-white mb-1">{e.t}</div>
-                <p className="text-sm text-gray-400 leading-relaxed">{e.d}</p>
-              </div>
-            ))}
+      {/* QUIÉN SOY */}
+      <Section className="border-t border-white/5">
+        <div className="grid lg:grid-cols-[1fr,320px] gap-10 lg:gap-14 items-center">
+          <div className="max-w-2xl">
+            <Eyebrow>Quién soy</Eyebrow>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-5 leading-snug">
+              No soy un consultor que aprendió tecnología.
+            </h2>
+            <p className="text-gray-400 leading-relaxed mb-4">
+              Empecé en 2003 fundando una empresa de software en Colombia. Pasé por el Estado, dirigí
+              áreas comerciales, abrí mercados para multinacionales y llegué a dirigir la región
+              Andina de un grupo de comunicación, con la cuenta de PepsiCo Foods en tres países.
+            </p>
+            <p className="text-gray-400 leading-relaxed mb-7">
+              En 2024 lo dejé para construir el sistema de Colombian Passport. Ahí confirmé lo que
+              ahora vendo.
+            </p>
+            <Link
+              to="/quien-soy"
+              className="inline-flex items-center gap-2 text-cyan-400 font-semibold hover:text-cyan-300 transition-colors"
+            >
+              Leer la historia completa <ArrowRight size={18} />
+            </Link>
           </div>
+          <figure className="w-full max-w-[320px] mx-auto lg:mx-0">
+            <img
+              src="/alejo-retrato.jpg"
+              alt="Alejandro Moreno"
+              className="w-full rounded-2xl border border-white/10"
+              loading="lazy"
+            />
+          </figure>
         </div>
       </Section>
 
