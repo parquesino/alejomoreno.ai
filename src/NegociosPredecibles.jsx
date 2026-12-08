@@ -491,8 +491,8 @@ export default function NegociosPredecibles() {
             decisión se queda.
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-2 mt-8">
-            {['Entra', 'Acta', 'Propuesta', 'Pago', 'Caso', 'Cédula'].map((t, i) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 mt-8">
+            {['Entra', 'Acta', 'Propuesta', 'Pago', 'Servicio', 'Entregables', 'Fidelización'].map((t, i) => (
               <div
                 key={t}
                 className="relative rounded-xl border border-white/10 bg-slate-950/60 p-4 text-center"
