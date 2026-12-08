@@ -88,6 +88,17 @@ export default function Servicios() {
             saber qué le falta a tu negocio — porque vender una herramienta sin diagnóstico es
             exactamente cómo se rompen las empresas.
           </p>
+          <div className="mt-8 inline-flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-cyan-500/25 bg-cyan-500/5 px-5 py-4">
+            <p className="text-sm text-cyan-200">
+              <strong>Lanzamiento:</strong> los 3 primeros diagnósticos de esta etapa son gratuitos.
+            </p>
+            <Link
+              to="/agenda"
+              className="text-sm font-semibold text-cyan-400 hover:text-cyan-300 whitespace-nowrap"
+            >
+              Reservar 30 min →
+            </Link>
+          </div>
         </div>
       </header>
 

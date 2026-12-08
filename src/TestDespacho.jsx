@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, RotateCcw, MessageCircle } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '34655328878';
@@ -256,6 +257,13 @@ export default function TestDespacho() {
             Enviar mi resultado por WhatsApp
             <ArrowRight size={18} />
           </a>
+
+          <Link
+            to="/agenda"
+            className="mt-3 w-full inline-flex items-center justify-center gap-3 border border-white/15 hover:border-cyan-500/50 text-white px-6 py-4 rounded-full font-bold transition-all"
+          >
+            Reservar llamada de 30 min
+          </Link>
 
           <div className="flex items-center justify-between mt-5">
             <button

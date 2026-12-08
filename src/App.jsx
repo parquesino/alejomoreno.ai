@@ -16,6 +16,7 @@ import Manifiesto from './Manifiesto';
 import QuienSoy from './QuienSoy';
 import Blog from './Blog';
 import BlogPost from './BlogPost';
+import Agenda from './Agenda';
 
 // Wrapper para hacer scroll al inicio cada vez que cambia la ruta
 const ScrollToTopWrapper = () => {
@@ -38,6 +39,7 @@ function App() {
         <Route path="/quien-soy" element={<QuienSoy />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/agenda" element={<Agenda />} />
         <Route path="/propuesta-aio" element={<AIOProposal />} />
         <Route path="/mentoria-exit" element={<ExitProposal />} />
         <Route path="/fractional-ai" element={<AgencyProposal />} />

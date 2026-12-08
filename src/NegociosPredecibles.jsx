@@ -162,21 +162,28 @@ export default function NegociosPredecibles() {
             y tu humor. Y después pongo la IA donde de verdad sirve: a pensar, no a improvisar.
           </p>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4">
             <PrimaryCTA
               href="#test"
               onClick={(e) => scrollToSection(e, 'test')}
               label="Hacer el test (3 minutos)"
             />
-            <a
-              href="#caso"
-              onClick={(e) => scrollToSection(e, 'caso')}
-              className="inline-flex items-center gap-2 text-white font-semibold hover:text-cyan-400 transition-colors"
+            <Link
+              to="/agenda"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 hover:border-cyan-500/50 text-white font-bold transition-all"
             >
-              Ver el caso: de US$493 a US$14.000/mes
-              <ArrowRight size={18} />
-            </a>
+              Reservar 30 min
+            </Link>
           </div>
+
+          <a
+            href="#caso"
+            onClick={(e) => scrollToSection(e, 'caso')}
+            className="inline-flex items-center gap-2 mt-6 text-sm text-gray-400 hover:text-cyan-400 transition-colors"
+          >
+            Ver el caso: de US$493 a US$14.000/mes
+            <ArrowRight size={16} />
+          </a>
 
           <p className="mt-8 text-sm text-gray-500">La IA piensa. El sistema ejecuta.</p>
         </div>
@@ -743,6 +750,30 @@ export default function NegociosPredecibles() {
         </div>
       </Section>
 
+      {/* LANZAMIENTO */}
+      <Section className="border-t border-white/5">
+        <div className="max-w-3xl mx-auto text-center">
+          <Eyebrow>Lanzamiento</Eyebrow>
+          <h2 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-snug">
+            Los 3 primeros diagnósticos de esta etapa son gratuitos.
+          </h2>
+          <p className="text-gray-400 leading-relaxed mb-8">
+            Estoy construyendo los primeros casos de Negocios Predecibles. A los tres primeros
+            negocios les hago el Diagnóstico de Orden sin coste: dos sesiones, mapa del negocio y
+            prioridades. A cambio, te pido que me dejes documentar el resultado como caso.
+          </p>
+          <Link
+            to="/agenda"
+            className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
+          >
+            Reservar llamada de 30 min <ArrowRight size={20} />
+          </Link>
+          <p className="mt-4 text-xs text-gray-500">
+            Después de los tres, el diagnóstico vuelve a 750 €, descontable al 100%.
+          </p>
+        </div>
+      </Section>
+
       {/* OFERTA */}
       <Section id="oferta">
         <div className="max-w-3xl mx-auto text-center mb-12">
@@ -792,7 +823,8 @@ export default function NegociosPredecibles() {
             <div className="mt-8 text-center">
               <PrimaryCTA href={DIAGNOSTIC_URL} label="Solicitar el Diagnóstico de Orden" />
               <p className="mt-4 text-xs text-gray-500">
-                Entrada: Diagnóstico de Orden, 750 €, descontable al 100%.
+                Entrada: Diagnóstico de Orden. Los 3 primeros de esta etapa son gratuitos; después,
+                750 € descontables al 100%.
               </p>
             </div>
           </div>
