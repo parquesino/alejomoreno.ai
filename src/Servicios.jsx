@@ -134,7 +134,7 @@ export default function Servicios() {
             price="6.000 €"
             pain="El negocio depende de mí y no hay un sistema que lo sostenga"
             what="Rediseño de procesos, criterios de decisión por rol, datos y la tecnología a medida que sostiene el orden, incluido SOFI cuando la operación lo necesita. Seis a ocho semanas. Documentado para que no dependa de mí."
-            when="Cuando el diagnóstico confirma que el problema es de estructura."
+            when="Cuando el diagnóstico confirma que el problema es de estructura. Si entra SOFI, su soporte son 500 €/mes."
             core
           />
           <ServiceCard
