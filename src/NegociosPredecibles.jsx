@@ -703,22 +703,22 @@ export default function NegociosPredecibles() {
             {[
               {
                 img: '/sofi-clientes.jpg?v=5',
-                t: 'El cliente se le crea solo',
+                t: 'SOFI le crea el cliente',
                 d: 'Sus datos entran una vez y ya están en la ficha, en la propuesta y en la factura.',
               },
               {
                 img: '/sofi-acta.jpg?v=5',
-                t: 'El acta se le escribe en cinco segundos',
+                t: 'SOFI le escribe el acta en cinco segundos',
                 d: 'La reunión se resume sola y el resumen cae en el servicio que toca.',
               },
               {
                 img: '/sofi-facturas.jpg?v=5',
-                t: 'La factura se le emite sola',
+                t: 'SOFI le emite la factura',
                 d: 'Cuando el cliente paga, la factura ya está emitida.',
               },
               {
                 img: '/sofi-contenido.jpg?v=5',
-                t: 'El contenido se le prepara solo',
+                t: 'SOFI le prepara el contenido',
                 d: 'Propuesto, puntuado y aprobado antes de publicar. Ella solo decide.',
               },
             ].map((item) => (
@@ -893,23 +893,6 @@ export default function NegociosPredecibles() {
               Diagnósticos.
             </p>
           </div>
-        </div>
-      </Section>
-
-      {/* GARANTÍA */}
-      <Section className="bg-slate-900 border-y border-white/5">
-        <div className="max-w-3xl mx-auto text-center">
-          <Eyebrow>Mi única garantía</Eyebrow>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 leading-snug">
-            Si en el diagnóstico veo que Sistema no te sirve, te lo digo y no te vendo nada.
-          </h2>
-          <p className="text-lg text-gray-400 mb-6">
-            Prefiero pocos clientes bien hechos que muchos a medias.
-          </p>
-          <p className="text-sm text-gray-500 italic">
-            No garantizo facturación: nadie honesto puede. Garantizo diagnóstico, criterio y que el
-            sistema quede documentado y sea tuyo.
-          </p>
         </div>
       </Section>
 
