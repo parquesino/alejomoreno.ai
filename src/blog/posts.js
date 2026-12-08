@@ -99,7 +99,15 @@ export const posts = [
       { t: 'h2', text: 'Lo que estoy construyendo en SOFI' },
       {
         t: 'p',
-        text: 'El generador de contenido de SOFI ya no se limita a escribir. Antes de publicar, verifica que la pieza cumpla los criterios que Google introdujo en su documentación de diciembre de 2026: experiencia de primera mano, originalidad y esfuerzo demostrable. Si no los cumple, no sale.',
+        text: 'El generador de contenido de SOFI ya no se limita a escribir. Antes de publicar, comprueba que la pieza cumpla lo que Google pide en su Guía de optimización para las funciones de IA generativa y en Contenido útil, fiable y dirigido a personas: experiencia de primera mano, punto de vista propio, originalidad —nada de contenido genérico producido en masa—, una página indexable y apta para mostrarse con fragmento, y datos precisos y actualizados.',
+      },
+      {
+        t: 'p',
+        text: 'Si no los cumple, no sale. Y también ignora lo que Google dice explícitamente que ignora: archivos llms.txt, fragmentación artificial del contenido y reescrituras para coincidencia exacta de palabras clave.',
+      },
+      {
+        t: 'p',
+        text: 'Después, el resultado se mide donde toca: en los informes de rendimiento de IA generativa de Search Console, que separan impresiones y clics en Modo IA y en las vistas creadas con IA.',
       },
       {
         t: 'p',
