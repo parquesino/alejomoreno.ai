@@ -799,6 +799,39 @@ export default function NegociosPredecibles() {
           <br className="hidden md:block" />
           <span className="text-cyan-400">Tú te dedicas a hacerlo crecer.</span>
         </p>
+
+        <div className="mt-14 pt-10 border-t border-white/10">
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 mb-6">
+            Las otras etapas, en una línea
+          </p>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                n: 'Etapa 1',
+                t: 'Diagnóstico',
+                d: 'El mapa. Dos sesiones y un documento con las prioridades a 90 días.',
+              },
+              {
+                n: 'Etapa 3',
+                t: 'IA',
+                d: 'Los agentes entrenados con tus criterios. Nunca antes que el orden.',
+              },
+              {
+                n: 'Etapa 4',
+                t: 'Crecimiento',
+                d: 'Web, SEO, SEM y formación. Opcional: acelera lo que ya funciona.',
+              },
+            ].map((e) => (
+              <div key={e.t}>
+                <div className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">
+                  {e.n}
+                </div>
+                <div className="font-bold text-white mb-1">{e.t}</div>
+                <p className="text-sm text-gray-400 leading-relaxed">{e.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </Section>
 
       {/* TEST */}
