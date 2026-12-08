@@ -769,8 +769,8 @@ export default function NegociosPredecibles() {
           </h3>
           <p className="text-gray-300 leading-relaxed max-w-3xl">
             El agente de un cliente consulta tu catálogo, verifica precios, plazos y condiciones por
-            MCP, y decide. No hay nurturing: hay verificación. SOFI ya guarda lo que ese agente
-            necesita.
+            MCP, y decide. No hay nurturing: hay verificación. SOFI ya ofrece un MCP para vender tus
+            servicios a Claude, Muse, Dot, Gemini y Hermes.
           </p>
           <div className="flex flex-wrap items-center gap-2 mt-6 text-xs font-semibold">
             {['Agente comprador', 'MCP', 'SOFI', 'Servicio contratado'].map((t, i) => (
