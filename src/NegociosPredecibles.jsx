@@ -244,7 +244,7 @@ export default function NegociosPredecibles() {
           </a>
 
           <p className="mt-8 text-sm text-gray-500">
-            El sistema ordena. La IA piensa y ejecuta. Tú decides.
+            El sistema ordena. La IA piensa. Las reglas ejecutan. Tú decides.
           </p>
         </div>
       </header>
