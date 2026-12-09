@@ -5,3 +5,131 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* ============================================================
+   TEMA EDITORIAL — rama de prueba (estilo-editorial)
+   Remapea la paleta oscura/cian a papel, tinta, terracota y oliva.
+   No afecta a master.
+   ============================================================ */
+
+.tema-editorial {
+  background-color: #f6efe3 !important;
+  color: #1d2a44 !important;
+}
+
+/* Fondos */
+.tema-editorial .bg-slate-950 {
+  background-color: #f6efe3 !important;
+}
+.tema-editorial .bg-slate-900 {
+  background-color: #efe5d6 !important;
+}
+.tema-editorial .bg-slate-800 {
+  background-color: #e7dccb !important;
+}
+.tema-editorial .bg-slate-900\/40 {
+  background-color: rgba(251, 246, 237, 0.92) !important;
+}
+.tema-editorial .bg-slate-900\/50 {
+  background-color: rgba(251, 246, 237, 0.92) !important;
+}
+.tema-editorial .bg-slate-900\/60 {
+  background-color: rgba(251, 246, 237, 0.96) !important;
+}
+.tema-editorial .bg-slate-950\/60,
+.tema-editorial .bg-slate-950\/70 {
+  background-color: rgba(251, 246, 237, 0.96) !important;
+}
+.tema-editorial .bg-slate-950\/80,
+.tema-editorial .bg-slate-950\/85,
+.tema-editorial .bg-slate-950\/90,
+.tema-editorial .bg-slate-950\/95 {
+  background-color: rgba(246, 239, 227, 0.92) !important;
+}
+.tema-editorial .text-white\/90,
+.tema-editorial .text-white\/80,
+.tema-editorial .text-white\/70 {
+  color: #1d2a44 !important;
+}
+.tema-editorial .bg-cyan-500\/5 {
+  background-color: rgba(201, 101, 63, 0.07) !important;
+}
+.tema-editorial .bg-cyan-500\/10 {
+  background-color: rgba(201, 101, 63, 0.1) !important;
+}
+.tema-editorial .bg-cyan-500 {
+  background-color: #c9653f !important;
+}
+.tema-editorial .bg-cyan-400 {
+  background-color: #d97757 !important;
+}
+
+/* Texto */
+.tema-editorial .text-white {
+  color: #1d2a44 !important;
+}
+.tema-editorial .text-slate-200 {
+  color: #1d2a44 !important;
+}
+.tema-editorial .text-gray-300 {
+  color: #46506a !important;
+}
+.tema-editorial .text-gray-400 {
+  color: #5b6580 !important;
+}
+.tema-editorial .text-gray-500 {
+  color: #6e7892 !important;
+}
+.tema-editorial .text-gray-600,
+.tema-editorial .text-gray-700 {
+  color: #8a93a8 !important;
+}
+.tema-editorial .text-cyan-400,
+.tema-editorial .text-cyan-300,
+.tema-editorial .text-cyan-200 {
+  color: #c9653f !important;
+}
+.tema-editorial .text-slate-950 {
+  color: #fbf6ed !important;
+}
+
+/* Bordes */
+.tema-editorial .border-white\/5,
+.tema-editorial .border-white\/10,
+.tema-editorial .border-white\/15 {
+  border-color: rgba(29, 42, 68, 0.13) !important;
+}
+.tema-editorial .border-cyan-500\/20,
+.tema-editorial .border-cyan-500\/25,
+.tema-editorial .border-cyan-500\/50 {
+  border-color: rgba(201, 101, 63, 0.4) !important;
+}
+
+/* Degradado del titular */
+.tema-editorial .from-cyan-300 {
+  --tw-gradient-from: #c9653f var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(201, 101, 63, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+.tema-editorial .to-blue-600 {
+  --tw-gradient-to: #7e8f5a var(--tw-gradient-to-position) !important;
+}
+
+/* Tipografía editorial */
+.tema-editorial h1,
+.tema-editorial h2,
+.tema-editorial h3,
+.tema-editorial h4 {
+  font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  letter-spacing: -0.015em;
+}
+
+/* El halo decorativo del hero, en terracota suave */
+.tema-editorial .bg-cyan-500\/10.rounded-full {
+  background-color: rgba(201, 101, 63, 0.08) !important;
+}
+
+/* Sombras y brillos más de papel */
+.tema-editorial .shadow-2xl {
+  box-shadow: 0 18px 40px -20px rgba(29, 42, 68, 0.35) !important;
+}
