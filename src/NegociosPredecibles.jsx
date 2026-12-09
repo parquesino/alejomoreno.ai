@@ -245,7 +245,7 @@ export default function NegociosPredecibles() {
           </a>
 
           <p className="mt-8 text-base md:text-lg text-white font-medium">
-            No es dejar de estar. Es dejar de estar en todo.
+            No es trabajar menos. Es que cada hora valga más.
           </p>
         </div>
       </header>
@@ -253,47 +253,33 @@ export default function NegociosPredecibles() {
       {/* RECONOCIMIENTO */}
       <Section className="border-t border-white/5">
         <div className="max-w-3xl mx-auto">
-          <Eyebrow>Antes de nada</Eyebrow>
+          <Eyebrow>El techo</Eyebrow>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 leading-tight">
-            Cada domingo piensas lo mismo:
+            Trabajar más
             <br />
-            <span className="text-cyan-400">esto no puede seguir así.</span>
+            <span className="text-cyan-400">ya no te hace crecer.</span>
           </h2>
 
           <div className="space-y-5 text-lg text-gray-300 leading-relaxed">
             <p>
-              Te quejas de que tu equipo no resuelve nada y de que trabajas doce horas al día. Pero
-              en el fondo, si no pasa todo por tus manos, sientes que pierdes el control.
+              Llevas años subiendo la apuesta: más clientes, más servicios, más horas. Y el negocio
+              creció. Creció hasta el tamaño de tu agenda.
+            </p>
+            <p>
+              Ese es el techo. No es falta de ganas: es que todo lo importante sigue pasando por ti.
             </p>
             <p>
               Y cuando alguien te sugiere delegar, contestas lo que contestamos todos:{' '}
               <strong className="text-white">"nadie lo hace tan bien como yo"</strong>. Puede que sea
-              verdad. El problema es que así el negocio tiene tu mismo techo.
+              verdad. El problema es que, mientras sea verdad, el negocio no puede pasar de ti.
             </p>
             <p>
-              Haz esta prueba mental: mañana te roban el teléfono y pasas quince días sin abrir
-              WhatsApp ni el correo.
-            </p>
-            <p>Las ventas se frenan. Las entregas se atrasan. Los clientes empiezan a reclamar.</p>
-            <p>
-              Eso no es dirigir un negocio. Es ser el cuello de botella de tu propia operación.
+              La IA no cambia ese techo. Si la conectas a un negocio que depende de ti, solo consigues
+              que dependa de ti más rápido.
             </p>
             <p>
-              Y si ya intentaste automatizar —con n8n, Make, Claude, Gemini o pagándole a alguien
-              para que te montara un flujo— y todo siguió igual, no fue porque la herramienta
-              fallara.
-            </p>
-            <p>
-              El problema es que ninguna sabía cómo decides: no tenían tus reglas, tus excepciones ni
-              tu criterio real.
-            </p>
-            <p>
-              ¿Cómo puedes esperar que la IA te entregue resultados consistentes si tú no pides las
-              cosas igual, ni piensas hoy lo mismo que pensabas ayer?
-            </p>
-            <p>
-              A la IA no le faltaba inteligencia, ni siquiera información. Le faltaba estructura. Y
-              la estructura no sale de un prompt: sale de una operación ordenada.
+              Lo que lo cambia es otra cosa: sacar tu criterio de tu cabeza y convertirlo en una
+              estructura que otros puedan ejecutar.
             </p>
             <p className="text-base text-gray-500">
               (Si todavía no has empezado, estás en el mejor punto: no tienes ningún desastre que
@@ -302,8 +288,8 @@ export default function NegociosPredecibles() {
           </div>
 
           <p className="mt-9 text-xl md:text-2xl font-bold text-white leading-snug">
-            No te faltaba IA. Te falta una empresa{' '}
-            <span className="text-cyan-400">que no dependa de tus horas</span>.
+            No te falta ambición. Te falta una{' '}
+            <span className="text-cyan-400">estructura que la aguante</span>.
           </p>
         </div>
       </Section>
