@@ -398,6 +398,10 @@ export default function NegociosPredecibles() {
               <br />
               <span className="text-cyan-400">sin importar quién esté delante. Y crece.</span>
             </h2>
+            <p className="text-xl text-white font-medium leading-snug mb-6">
+              Predecible no significa adivinar el futuro. Significa que el negocio da el mismo
+              resultado un martes de enero que un viernes de agosto, con cualquiera al mando.
+            </p>
             <div className="space-y-5 text-gray-300 leading-relaxed">
               <p>
                 No es un negocio que "va bien". Es un negocio que{' '}
@@ -959,6 +963,14 @@ export default function NegociosPredecibles() {
             Después de los cinco, el Diagnóstico vuelve a US$750 y se descuenta al 100% si sigues con
             Sistema.
           </p>
+
+          <div className="mt-6 p-5 rounded-xl border border-white/10 bg-slate-950/60">
+            <p className="text-sm text-gray-300 leading-relaxed">
+              <strong className="text-white">Lo que no prometo:</strong> que tu negocio crezca todos
+              los meses. Nadie honesto puede prometer eso. Prometo que deje de depender de ti para
+              funcionar.
+            </p>
+          </div>
 
           <div className="mt-8 text-center">
             <Link
