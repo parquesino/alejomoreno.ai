@@ -783,21 +783,25 @@ export default function NegociosPredecibles() {
             {[
               {
                 img: '/sofi2-cliente.png',
+                alt: 'Ficha de cliente con sus datos, su facturación y sus casos',
                 t: 'SOFI le crea el cliente',
                 d: 'Sus datos entran una vez y ya están en la ficha, en la propuesta y en la factura.',
               },
               {
                 img: '/sofi2-propuesta-firmar.png',
+                alt: 'Pantalla de firma digital de la propuesta comercial',
                 t: 'SOFI le cierra la propuesta',
                 d: 'El cliente firma y paga en la misma pantalla, sin correos de ida y vuelta.',
               },
               {
                 img: '/sofi2-factura.png',
+                alt: 'Factura con honorarios y tasas oficiales separadas',
                 t: 'SOFI le emite la factura',
                 d: 'Con los honorarios y las tasas oficiales separadas. Cuando el cliente paga, la factura ya está emitida.',
               },
               {
                 img: '/sofi2-automatizaciones.png',
+                alt: 'Reglas de automatización por etapa del workflow',
                 t: 'SOFI le reparte el trabajo',
                 d: 'Cuando un servicio cambia de etapa, la tarea aparece asignada a quien toca. Sin que nadie la cree.',
               },
@@ -806,9 +810,9 @@ export default function NegociosPredecibles() {
                 key={item.t}
                 className="rounded-2xl border border-white/10 bg-slate-900/40 overflow-hidden"
               >
-                <Zoom src={item.img} alt={item.t}>
+                <Zoom src={item.img} alt={item.alt}>
                   <div className="bg-white">
-                    <img src={item.img} alt={item.t} className="w-full" loading="lazy" />
+                    <img src={item.img} alt={item.alt} className="w-full" loading="lazy" />
                   </div>
                 </Zoom>
                 <figcaption className="p-5">
