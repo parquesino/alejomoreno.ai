@@ -198,40 +198,41 @@ export default function NegociosPredecibles() {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
             <span className="text-xs font-medium tracking-wide uppercase text-cyan-400">
-              Para negocios de servicios profesionales
+              Para dueños de servicios que quieren escalar
             </span>
           </div>
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight mb-6 leading-[1.05]">
-            Negocios que
+            Convierte lo que sabes
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-600">
-              funcionan sin ti.
+              en una empresa que escala.
             </span>
           </h1>
 
           <p className="text-xl md:text-2xl text-white/90 font-medium mb-6">
-            Sin ti en la operación. Contigo en la dirección.
+            Tú en el crecimiento. Un sistema en la operación.
           </p>
 
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
-            Diseño el sistema que hace que tu empresa deje de depender de tu memoria, tu presencia
-            y tu humor. Y después pongo la IA donde de verdad sirve: a pensar con tus criterios, y
-            convierto tus reglas en lo que ejecuta.
+            Convierto tu conocimiento, tus reglas y tu experiencia en un sistema que opera. Y te saco
+            de la operación para que decidas hacia dónde vas y cómo vas a crecer.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-            <PrimaryCTA
-              href="#test"
-              onClick={(e) => scrollToSection(e, 'test')}
-              label="Hacer el test (2 minutos)"
-            />
             <Link
               to="/agenda"
+              className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold text-lg transition-all shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:shadow-[0_0_40px_rgba(34,211,238,0.5)]"
+            >
+              Reservar 30 minutos <ArrowRight size={20} />
+            </Link>
+            <a
+              href="#metodo"
+              onClick={(e) => scrollToSection(e, 'metodo')}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 hover:border-cyan-500/50 text-white font-bold transition-all"
             >
-              Reservar 30 min
-            </Link>
+              Ver el método
+            </a>
           </div>
 
           <a
@@ -243,8 +244,8 @@ export default function NegociosPredecibles() {
             <ArrowRight size={16} />
           </a>
 
-          <p className="mt-8 text-sm text-gray-500">
-            El sistema ordena. La IA piensa. Las reglas ejecutan. Tú decides.
+          <p className="mt-8 text-base md:text-lg text-white font-medium">
+            No es dejar de estar. Es dejar de estar en todo.
           </p>
         </div>
       </header>
@@ -253,7 +254,7 @@ export default function NegociosPredecibles() {
       <Section className="border-t border-white/5">
         <div className="max-w-3xl mx-auto">
           <Eyebrow>Antes de nada</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 leading-tight">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 leading-tight">
             Cada domingo piensas lo mismo:
             <br />
             <span className="text-cyan-400">esto no puede seguir así.</span>
@@ -263,6 +264,11 @@ export default function NegociosPredecibles() {
             <p>
               Te quejas de que tu equipo no resuelve nada y de que trabajas doce horas al día. Pero
               en el fondo, si no pasa todo por tus manos, sientes que pierdes el control.
+            </p>
+            <p>
+              Y cuando alguien te sugiere delegar, contestas lo que contestamos todos:{' '}
+              <strong className="text-white">"nadie lo hace tan bien como yo"</strong>. Puede que sea
+              verdad. El problema es que así el negocio tiene tu mismo techo.
             </p>
             <p>
               Haz esta prueba mental: mañana te roban el teléfono y pasas quince días sin abrir
@@ -296,8 +302,8 @@ export default function NegociosPredecibles() {
           </div>
 
           <p className="mt-9 text-xl md:text-2xl font-bold text-white leading-snug">
-            No te faltaba IA. Te falta un{' '}
-            <span className="text-cyan-400">negocio predecible</span>: uno que funcione sin ti.
+            No te faltaba IA. Te falta una empresa{' '}
+            <span className="text-cyan-400">que no dependa de tus horas</span>.
           </p>
         </div>
       </Section>
