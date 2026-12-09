@@ -216,8 +216,8 @@ export default function NegociosPredecibles() {
 
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
             Diseño el sistema que hace que tu empresa deje de depender de tu memoria, tu presencia
-            y tu humor. Y después pongo la IA donde de verdad sirve: a pensar con tus criterios y a
-            ejecutar con tus reglas.
+            y tu humor. Y después pongo la IA donde de verdad sirve: a pensar con tus criterios, y
+            convierto tus reglas en lo que ejecuta.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
@@ -474,7 +474,8 @@ export default function NegociosPredecibles() {
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Construí un método para que el dueño y la IA se repartan el trabajo en vez de
-            estorbarse. Tú aportas el criterio. La IA piensa y ejecuta. El sistema lo hace repetible.
+            estorbarse. Tú aportas el criterio. La IA piensa. Las reglas ejecutan. El sistema lo hace
+            repetible.
           </p>
           <p className="mt-5 text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
             Y se llama como lo que te llevas: <strong className="text-white">un negocio predecible</strong>.
