@@ -210,13 +210,8 @@ export default function NegociosPredecibles() {
             </span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-white/90 font-medium mb-3">
+          <p className="text-xl md:text-2xl text-white/90 font-medium mb-6">
             Sin ti en la operación. Contigo en la dirección.
-          </p>
-
-          <p className="text-sm text-gray-500 mb-8">
-            A eso lo llamo un{' '}
-            <span className="text-cyan-400 font-semibold">Negocio Predecible</span>.
           </p>
 
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
@@ -301,7 +296,8 @@ export default function NegociosPredecibles() {
           </div>
 
           <p className="mt-9 text-xl md:text-2xl font-bold text-white leading-snug">
-            No te faltaba IA. Te falta un <span className="text-cyan-400">negocio predecible</span>.
+            No te faltaba IA. Te falta un{' '}
+            <span className="text-cyan-400">negocio predecible</span>: uno que funcione sin ti.
           </p>
         </div>
       </Section>
