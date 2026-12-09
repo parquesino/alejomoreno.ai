@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Headphones, Linkedin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Headphones, Linkedin, Play } from 'lucide-react';
 import Nav from './Nav';
 import Footer from './Footer';
 import XLogo from './XLogo';
@@ -13,8 +13,58 @@ const formatDate = (iso) =>
     year: 'numeric',
   });
 
+const VideoPlayer = ({ src, label }) => {
+  const [ok, setOk] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(src, { method: 'HEAD' })
+      .then((r) => {
+        const type = r.headers.get('content-type') || '';
+        if (alive) setOk(r.ok && type.startsWith('video/'));
+      })
+      .catch(() => {
+        if (alive) setOk(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [src]);
+
+  if (!ok) return null;
+
+  return (
+    <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 mb-10">
+      {label && (
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3">
+          <Play size={14} /> {label}
+        </p>
+      )}
+      <video
+        controls
+        preload="none"
+        playsInline
+        src={src}
+        onError={() => setOk(false)}
+        className="w-full rounded-lg bg-black"
+      />
+    </div>
+  );
+};
+
 const Block = ({ block }) => {
   switch (block.t) {
+    case 'cta':
+      return (
+        <div className="my-10">
+          <Link
+            to={block.to}
+            className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
+          >
+            {block.text} <ArrowRight size={20} />
+          </Link>
+        </div>
+      );
     case 'h2':
       return (
         <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-4 leading-snug font-serif">
@@ -91,6 +141,8 @@ export default function BlogPost() {
             <span className="w-1 h-1 rounded-full bg-gray-700" />
             <span>{post.minutes} min de lectura</span>
           </div>
+
+          {post.video && <VideoPlayer src={post.video} label={post.videoLabel} />}
 
           {post.audio && (
             <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 mb-10">

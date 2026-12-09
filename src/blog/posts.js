@@ -132,6 +132,77 @@ export const posts = [
       },
     ],
   },
+  {
+    slug: 'ia-orden-negocio-google-ads',
+    title: 'Cómo ordeno Google Ads con su API y mi agente de IA',
+    excerpt:
+      'Revisar 300 búsquedas al día a mano no es trabajo de estratega: es trabajo de peón. Conecté la API de Google Ads a un agente y 139 términos basura cayeron en un par de clics.',
+    date: '2026-12-09',
+    minutes: 5,
+    video: '/videos/google-ads-agente.mp4',
+    videoLabel: 'El agente revisando los términos de búsqueda',
+    blocks: [
+      {
+        t: 'p',
+        text: 'Se está vendiendo mucho humo con la inteligencia artificial. Hay gente prometiendo que conectas un agente a tu empresa y los problemas operativos desaparecen solos.',
+      },
+      {
+        t: 'p',
+        text: 'No funciona así. Si tu negocio es un desorden, la IA solo va a escalar ese desorden más rápido.',
+      },
+      {
+        t: 'p',
+        text: 'Ayer armé una herramienta interna —un mínimo producto viable— para resolver un cuello de botella muy concreto de nuestras campañas de Google Ads. Revisar los términos de búsqueda uno por uno en la interfaz es lento y tedioso: en una sola campaña puedes tener cerca de 300 búsquedas diarias que auditar para decidir qué palabra sumar, cuál negar y cuál dejar quieta.',
+      },
+      {
+        t: 'p',
+        text: 'Conecté OpenCode con DeepSeek —una solución muy económica y bastante capaz— para hacer ese trabajo pesado. El resultado es simple: ayer pasé 139 términos basura a nuestra lista negativa en un par de clics y me ahorré una hora y media de trabajo operativo al día.',
+      },
+      { t: 'h2', text: 'Lo que de verdad hace que funcione' },
+      {
+        t: 'p',
+        text: 'En el video, el agente no se limita a listar palabras: me dice qué hacer con cada una y por qué. Detecta, por ejemplo, si entra una búsqueda en español cuando el mercado es en inglés, o filtra términos delicados en sectores donde Google vigila mucho el compliance.',
+      },
+      {
+        t: 'p',
+        text: 'El mérito no es de la IA. El mérito es del orden que construimos antes de conectarla:',
+      },
+      {
+        t: 'list',
+        items: [
+          'Criterio documentado: le enseñé exactamente cómo pienso yo para optimizar una campaña y cuál es el objetivo de cada una. Sin criterio humano previo, un agente solo toma decisiones aleatorias.',
+          'Estructura limpia: no apagamos incendios negando palabras campaña por campaña. Usamos listas negativas centralizadas y bien categorizadas, y eso permite ejecutar cambios en bloque sin romper nada.',
+          'Reglas claras: el sistema conoce el contexto del sector y sus restricciones antes de tocar un solo dato.',
+        ],
+      },
+      { t: 'h2', text: 'Por qué te cuento esto' },
+      {
+        t: 'p',
+        text: 'A mí no me gusta hacer ruido ni vender fórmulas mágicas. Me gusta que los negocios funcionen con números claros y sin depender de héroes apagando incendios todos los días.',
+      },
+      {
+        t: 'p',
+        text: 'Ahorrar 90 minutos diarios está bien, pero lo importante es la consistencia. Cuando sacas las decisiones repetitivas de la cabeza de una persona cansada y las pasas a un sistema estructurado, la adquisición de clientes deja de ser una lotería y empieza a ser predecible.',
+      },
+      {
+        t: 'p',
+        text: 'Ese es exactamente el trabajo que hago con mis clientes en el Método de Negocios Predecibles. Primero ordenamos la casa, aclaramos los procesos y definimos los criterios. Solo después metemos tecnología e IA para multiplicar la capacidad del equipo.',
+      },
+      {
+        t: 'p',
+        text: 'Si hoy estás atrapado operando tu marketing o tus ventas a mano, hazte una pregunta honesta: ¿qué pasaría si automatizas este proceso tal y como está hoy?',
+      },
+      {
+        t: 'quote',
+        text: 'Si automatizarlo tal como está lo rompe todo, todavía no necesitas inteligencia artificial. Necesitas orden.',
+      },
+      {
+        t: 'p',
+        text: 'Si quieres que revisemos juntos cómo estructurar esa base en tu empresa, agendamos una primera llamada y lo vemos con calma. Si no encajamos, te lo digo directo en esa misma llamada.',
+      },
+      { t: 'cta', to: '/agenda', text: 'Agendar una llamada de 30 minutos' },
+    ],
+  },
 ];
 
 export const getPost = (slug) => posts.find((p) => p.slug === slug);

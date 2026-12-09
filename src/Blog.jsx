@@ -38,7 +38,7 @@ export default function Blog() {
       <section className="pb-24">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="space-y-6">
-            {posts.map((post) => (
+            {[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((post) => (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
