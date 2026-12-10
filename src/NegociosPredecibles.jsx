@@ -211,12 +211,12 @@ export default function NegociosPredecibles() {
           </h1>
 
           <p className="text-xl md:text-2xl text-white/90 font-medium mb-6">
-            Tú en el crecimiento. Un sistema en la operación.
+            Tú en la dirección. Un sistema en la operación.
           </p>
 
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
-            Convierto tu conocimiento, tus reglas y tu experiencia en un sistema que opera. Y te saco
-            de la operación para que decidas hacia dónde vas y cómo vas a crecer.
+            Convierto tu conocimiento, tus reglas y tu experiencia en un sistema que opera. Te saco
+            del día a día para que decidas hacia dónde va tu empresa.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
