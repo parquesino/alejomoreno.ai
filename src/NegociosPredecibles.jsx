@@ -500,12 +500,16 @@ export default function NegociosPredecibles() {
         </div>
 
         <div className="mt-14 max-w-3xl mx-auto text-center">
-          <p className="text-2xl md:text-3xl text-white font-semibold leading-snug">
-            El techo no era el mercado. Era tu agenda.
+          <p className="text-xl md:text-2xl text-white font-medium leading-snug">
+            Llega el cliente que llevabas meses buscando y, antes de alegrarte, haces una cuenta:
+            ¿me cabe?
           </p>
           <p className="mt-4 text-gray-400 leading-relaxed">
-            Cuando el sistema opera, el negocio deja de crecer hasta donde llegas tú y empieza a
-            crecer hasta donde decides.
+            Cuando diriges una Frontier Firm, esa cuenta desaparece. El cliente entra y el sistema ya
+            sabe qué hacer con él.
+          </p>
+          <p className="mt-6 text-xl md:text-2xl text-white font-semibold leading-snug">
+            Dejas de preguntarte si te cabe. Empiezas a preguntarte cuánto más quieres.
           </p>
         </div>
       </Section>
