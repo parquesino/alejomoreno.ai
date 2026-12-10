@@ -387,13 +387,13 @@ export default function NegociosPredecibles() {
           <div>
             <Eyebrow>La categoría</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
-              Una empresa AI-native:
+              Una Frontier Firm:
               <br />
               <span className="text-cyan-400">la diriges tú, la opera el sistema.</span>
             </h2>
             <p className="text-xl text-white font-medium leading-snug mb-6">
-              En Silicon Valley la llaman <em>Frontier Firm</em>. La definición es literalmente esta:
-              <em> human-led, AI-operated</em>. Personas que dirigen, agentes que ejecutan.
+              Es el nombre que usa Silicon Valley para las empresas donde las personas dirigen y los
+              agentes ejecutan: <em>human-led, AI-operated</em>.
             </p>
             <div className="space-y-5 text-gray-300 leading-relaxed">
               <p>
