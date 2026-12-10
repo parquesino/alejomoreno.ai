@@ -500,12 +500,12 @@ export default function NegociosPredecibles() {
         </div>
 
         <div className="mt-14 max-w-3xl mx-auto text-center">
-          <p className="text-xl md:text-2xl text-white font-medium leading-snug">
-            Una Frontier Firm es una empresa donde los humanos dirigen sistemas inteligentes, en lugar
-            de trabajar para ellos.
+          <p className="text-2xl md:text-3xl text-white font-semibold leading-snug">
+            El techo no era el mercado. Era tu agenda.
           </p>
-          <p className="mt-4 text-gray-400">
-            Cada servicio avanza con la precisión de un sistema y el criterio de su dueño.
+          <p className="mt-4 text-gray-400 leading-relaxed">
+            Cuando el sistema opera, el negocio deja de crecer hasta donde llegas tú y empieza a
+            crecer hasta donde decides.
           </p>
         </div>
       </Section>
