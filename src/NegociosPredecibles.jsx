@@ -385,34 +385,30 @@ export default function NegociosPredecibles() {
       <Section id="categoria" className="border-t border-white/5">
         <div className="grid lg:grid-cols-2 gap-14 items-start">
           <div>
-            <Eyebrow>Qué es un Negocio Predecible</Eyebrow>
+            <Eyebrow>La categoría</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
-              Un negocio predecible produce el mismo resultado
+              Una empresa AI-native:
               <br />
-              <span className="text-cyan-400">sin importar quién esté delante. Y crece.</span>
+              <span className="text-cyan-400">la diriges tú, la opera el sistema.</span>
             </h2>
             <p className="text-xl text-white font-medium leading-snug mb-6">
-              Predecible no significa adivinar el futuro. Significa que el negocio da el mismo
-              resultado un martes de enero que un viernes de agosto, con cualquiera al mando.
+              En Silicon Valley la llaman <em>Frontier Firm</em>. La definición es literalmente esta:
+              <em> human-led, AI-operated</em>. Personas que dirigen, agentes que ejecutan.
             </p>
             <div className="space-y-5 text-gray-300 leading-relaxed">
               <p>
-                No es un negocio que "va bien". Es un negocio que{' '}
-                <strong className="text-white">no se rompe</strong> cuando tú no estás, cuando entra
-                alguien nuevo o cuando llega un mes complicado.
+                El activo que la hace posible es el{' '}
+                <strong className="text-white">cerebro de tu empresa</strong>: tu criterio, tus reglas
+                y tu experiencia, escritos y conectados, para que personas y agentes lean de ahí antes
+                de actuar.
               </p>
               <p>
-                Y no basta con que no se rompa: tiene que{' '}
-                <strong className="text-white">crecer</strong> aunque tengas la agenda llena.
+                Sin cerebro, un agente adivina. Con cerebro, ejecuta como lo harías tú: sabe qué es un
+                cliente bueno, qué margen necesitas y qué no se toca.
               </p>
               <p>
-                La mayoría de empresas pequeñas no son empresas: son el trabajo de una persona con
-                clientes alrededor. Funcionan por memoria, por costumbre y por presencia. Y eso
-                tiene un techo muy bajo.
-              </p>
-              <p>
-                La IA no cambia ese techo. Lo único que hace es <strong className="text-white">llegar
-                antes</strong> al techo.
+                Por eso el orden va antes que la herramienta. Un cerebro desordenado no produce un
+                sistema: produce un agente que improvisa más rápido.
               </p>
             </div>
           </div>
@@ -421,23 +417,23 @@ export default function NegociosPredecibles() {
             {[
               {
                 icon: FileText,
-                t: 'El proceso está escrito',
-                d: 'Cada servicio del mismo tipo se ejecuta igual. No depende de quién lo lleve ni del día que tenga.',
+                t: 'El cerebro existe',
+                d: 'El criterio está escrito y versionado. No vive en la cabeza de una persona ni en un chat que se pierde.',
               },
               {
                 icon: Database,
-                t: 'Los datos están en un solo sitio',
-                d: 'Una única fuente de verdad. No hay tres Excels, dos WhatsApps y una carpeta en Drive.',
+                t: 'Una sola fuente de verdad',
+                d: 'Clientes, precios y estados en un solo sitio. Personas y agentes leen lo mismo.',
               },
               {
                 icon: Users,
                 t: 'Cada rol sabe qué decide',
-                d: 'El equipo no te consulta todo. Sabe hasta dónde llega y cuándo tiene que escalar.',
+                d: 'Y cada agente también: hasta dónde llega, qué puede tocar y cuándo tiene que escalar a una persona.',
               },
               {
                 icon: Clock,
-                t: 'El negocio no depende de tus horas',
-                d: 'Puedes estar una semana fuera y nada se para. Eso es un negocio; lo demás es un empleo.',
+                t: 'Tú diriges. El sistema opera.',
+                d: 'Dejas de empujar el negocio y empiezas a decidir hacia dónde va.',
               },
             ].map((item) => (
               <div
