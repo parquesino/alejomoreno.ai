@@ -501,15 +501,15 @@ export default function NegociosPredecibles() {
 
         <div className="mt-14 max-w-3xl mx-auto text-center">
           <p className="text-xl md:text-2xl text-white font-medium leading-snug">
-            Llega el cliente que llevabas meses buscando y, antes de alegrarte, haces una cuenta:
-            ¿y ahora cómo lo atiendo?
+            Llega el cliente que llevabas meses buscando y, en lugar de celebrarlo, te entra el
+            vértigo: ¿de dónde saco horas para atenderlo?
           </p>
           <p className="mt-4 text-gray-400 leading-relaxed">
-            Cuando diriges una Frontier Firm, esa cuenta desaparece. El cliente entra y el sistema ya
-            sabe qué hacer con él.
+            En una Frontier Firm ese vértigo desaparece. El cliente entra y el sistema ya sabe qué
+            hacer con él.
           </p>
           <p className="mt-6 text-xl md:text-2xl text-white font-semibold leading-snug">
-            Dejas de hacer esa cuenta. Empiezas a preguntarte cuánto más quieres.
+            Dejas de calcular si te da la vida. Por fin tienes espacio para crecer.
           </p>
         </div>
       </Section>
