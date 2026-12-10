@@ -294,6 +294,58 @@ export default function NegociosPredecibles() {
         </div>
       </Section>
 
+      {/* TU MAÑANA */}
+      <Section className="bg-slate-900 border-y border-white/5">
+        <div className="max-w-3xl mx-auto text-center mb-10">
+          <Eyebrow>Tu mañana</Eyebrow>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
+            Tres cosas requieren tu criterio.
+            <br />
+            <span className="text-cyan-400">El resto ya está hecho.</span>
+          </h2>
+        </div>
+
+        <div className="max-w-2xl mx-auto rounded-2xl border border-white/10 bg-slate-950/60 p-6 md:p-8">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-gray-500 mb-6">
+            <span>Hoy · 08:00</span>
+            <span className="text-cyan-400">3 pendientes</span>
+          </div>
+
+          <div className="space-y-3">
+            {[
+              { t: 'Propuesta para Olivia Ficticio', s: 'Visa de cónyuge · US$650' },
+              { t: 'Documento de Carla Muestra', s: 'Pasaporte revisado por la IA · 2 dudas' },
+              { t: 'Acta de la reunión de ayer', s: 'Sergio Ejemplo · lista para enviar' },
+            ].map((item) => (
+              <div
+                key={item.t}
+                className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between p-4 rounded-xl border border-white/10 bg-slate-900/60"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-white">{item.t}</p>
+                  <p className="text-xs text-gray-500">{item.s}</p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                    Aprobar
+                  </span>
+                  <span className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-gray-400 border border-white/10">
+                    Rechazar
+                  </span>
+                  <span className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-gray-400 border border-white/10">
+                    Feedback
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-6 pt-5 border-t border-white/10 text-sm text-gray-400 text-center">
+            No abres el correo para saber qué pasa. Abres una tarjeta que ya viene decidida.
+          </p>
+        </div>
+      </Section>
+
       {/* CASO */}
       <Section id="caso" className="bg-slate-900 border-y border-white/5">
         <div className="grid lg:grid-cols-2 gap-14 items-start">

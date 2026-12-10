@@ -57,6 +57,9 @@ html {
 .tema-editorial .bg-cyan-500\/10 {
   background-color: rgba(201, 101, 63, 0.1) !important;
 }
+.tema-editorial .bg-cyan-500\/15 {
+  background-color: rgba(201, 101, 63, 0.12) !important;
+}
 .tema-editorial .bg-cyan-500 {
   background-color: #c9653f !important;
 }
@@ -101,6 +104,7 @@ html {
 }
 .tema-editorial .border-cyan-500\/20,
 .tema-editorial .border-cyan-500\/25,
+.tema-editorial .border-cyan-500\/30,
 .tema-editorial .border-cyan-500\/50 {
   border-color: rgba(201, 101, 63, 0.4) !important;
 }
