@@ -344,13 +344,19 @@ export default function NegociosPredecibles() {
             No abres el correo para saber qué pasa. Abres una tarjeta que ya viene decidida.
           </p>
         </div>
+
+        <p className="mt-8 text-sm text-gray-500 text-center">
+          En Colombian Passport, esto son <strong className="text-white">90 automatizaciones</strong>,{' '}
+          <strong className="text-white">3× capacidad operativa</strong> y{' '}
+          <strong className="text-white">5,0 en Google</strong>.
+        </p>
       </Section>
 
       {/* CASO */}
       <Section id="caso" className="bg-slate-900 border-y border-white/5">
         <div className="grid lg:grid-cols-2 gap-14 items-start">
           <div>
-            <Eyebrow>Caso real de un Negocio Predecible</Eyebrow>
+            <Eyebrow>Caso real de una Frontier Firm</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
               De US$493 al mes a US$14.000.
               <br />
@@ -640,6 +646,14 @@ export default function NegociosPredecibles() {
             tuyo, si ya hay un sistema que funciona —un CRM, un ERP, una herramienta de tu sector—, no
             lo tiramos: ordenamos lo que tienes y lo conectamos.
           </p>
+
+          <div className="mt-8 pl-5 border-l-2 border-cyan-500/50">
+            <p className="text-lg md:text-xl text-white font-medium leading-snug">
+              «No soy un chatbot al que le hacen preguntas sueltas. Soy el sistema operativo de esta
+              firma.»
+            </p>
+            <p className="text-xs text-gray-500 mt-2">SOFI · el sistema de Colombian Passport</p>
+          </div>
         </div>
 
         <div className="mb-14 rounded-2xl border border-white/10 bg-slate-900/40 p-6 md:p-8">
