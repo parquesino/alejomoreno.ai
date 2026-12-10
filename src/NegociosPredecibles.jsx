@@ -15,6 +15,7 @@ import {
   Shield,
   TrendingUp,
   Quote,
+  Play,
 } from 'lucide-react';
 
 import TestDespacho from './TestDespacho';
@@ -179,6 +180,45 @@ const SofiShot = ({ src, alt, url, badge, className = '' }) => (
     )}
   </figure>
 );
+
+const SOFI_VIDEO_ID = '1IGmtMO6b1w';
+
+const SofiVideo = () => {
+  const [play, setPlay] = useState(false);
+
+  return (
+    <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black shadow-2xl">
+      {play ? (
+        <iframe
+          className="absolute inset-0 w-full h-full"
+          src={`https://www.youtube-nocookie.com/embed/${SOFI_VIDEO_ID}?autoplay=1&rel=0`}
+          title="SOFI, contado por SOFI"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlay(true)}
+          className="absolute inset-0 group"
+          aria-label="Reproducir el vídeo de SOFI"
+        >
+          <img
+            src={`https://i.ytimg.com/vi/${SOFI_VIDEO_ID}/maxresdefault.jpg`}
+            alt="SOFI, contado por SOFI"
+            className="w-full h-full object-cover"
+          />
+          <span className="absolute inset-0 bg-slate-950/35 group-hover:bg-slate-950/20 transition-colors" />
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/95 flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform">
+              <Play size={30} className="text-slate-900 ml-1" fill="currentColor" />
+            </span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+};
 
 export default function NegociosPredecibles() {
   const scrollToSection = (e, id) => {
@@ -692,195 +732,11 @@ export default function NegociosPredecibles() {
           </p>
         </div>
 
-        <p className="text-lg text-gray-300 leading-relaxed max-w-3xl mb-8">
-          Estos son los siete momentos del negocio de Camila, tal como quedaron dentro del sistema.
-        </p>
-
-        <div className="space-y-16 mb-16">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <div>
-              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">01</span>
-              <h3 className="text-2xl font-bold text-white mt-2 mb-3">Los leads se contestan solos.</h3>
-              <p className="text-gray-400 leading-relaxed">
-                El WhatsApp entra en una bandeja con clientes, leads y bot. La IA responde con tu
-                información: tus servicios, tus precios, tus criterios. Cuando hace falta criterio,
-                te lo pasa a ti.
-              </p>
-            </div>
-            <SofiShot
-              src="/sofi-whatsapp.jpg?v=4"
-              alt="Bandeja de WhatsApp de SOFI con leads y clientes"
-              url="whatsapp"
-              badge="Contesta solo"
-            />
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <SofiShot
-              src="/sofi2-propuesta-header.png"
-              alt="Propuesta de SOFI preparada para Olivia Ficticio"
-              url="propuestas"
-              badge="Cinco segundos"
-              className="lg:order-1"
-            />
-            <div className="lg:order-2">
-              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">02</span>
-              <h3 className="text-2xl font-bold text-white mt-2 mb-3">
-                La propuesta se escribe en cinco segundos.
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                Eliges el servicio y la IA arma la propuesta: precio congelado, hitos de pago y
-                alcance. El cliente firma y paga online. El servicio se activa con el pago, no con
-                la firma.
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">03</span>
-            <h3 className="text-2xl font-bold text-white mt-2 mb-3">Nada avanza de memoria.</h3>
-            <p className="text-gray-400 leading-relaxed max-w-3xl mb-6">
-              Cada servicio entra con su flujo, lo que necesita al empezar y lo que debe entregar al
-              final. El tablero dice en qué etapa está, qué falta y cuántos días lleva de retraso. Lo
-              que se va a romper se ve antes de que se rompa.
-            </p>
-            <SofiShot
-              src="/sofi2-workflow.png"
-              alt="Tablero de etapas del workflow Colombian Visas"
-              url="workflows"
-              badge="Todo en su etapa"
-            />
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <div>
-              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">04</span>
-              <h3 className="text-2xl font-bold text-white mt-2 mb-3">
-                Todo lo que envía el cliente lo revisa la IA.
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                El portal pide los documentos de ese servicio, no una lista genérica. La IA los lee,
-                cruza datos y marca lo que no cuadra. El abogado aprueba o rechaza: nada se radica
-                sin revisión.
-              </p>
-            </div>
-            <SofiShot
-              src="/sofi2-caso.png"
-              alt="Servicio con los documentos pendientes y aprobados por la IA"
-              url="expediente"
-              badge="Con su criterio"
-            />
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <SofiShot
-              src="/sofi2-copilot.png"
-              alt="Copiloto de SOFI redactando un seguimiento"
-              url="copiloto"
-              badge="Escribe solo"
-              className="lg:order-1"
-            />
-            <div className="lg:order-2">
-              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">05</span>
-              <h3 className="text-2xl font-bold text-white mt-2 mb-3">
-                El seguimiento no depende de nadie.
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                Cuando una propuesta lleva 64 días sin firmar, el copiloto escribe el seguimiento y
-                explica por qué. Tú lo editas o lo envías tal cual. La IA propone; el criterio sigue
-                siendo tuyo.
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">06</span>
-            <h3 className="text-2xl font-bold text-white mt-2 mb-3">El día empieza resuelto.</h3>
-            <p className="text-gray-400 leading-relaxed max-w-3xl mb-6">
-              Tareas del día, servicios desviados, documentos pendientes y acciones del copiloto en una
-              sola pantalla. No hay que decidir por dónde empezar: ya está decidido.
-            </p>
-            <SofiShot
-              src="/sofi2-dashboard.png"
-              alt="Panel del día en SOFI con tareas, desviaciones y seguimientos"
-              url="panel del día"
-              badge="Todo resuelto"
-            />
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <SofiShot
-              src="/sofi2-agente.png"
-              alt="Memoria del agente con el perfil de voz y los criterios aprobados"
-              url="memory"
-              badge="Aprobado por ella"
-              className="lg:order-1"
-            />
-            <div className="lg:order-2">
-              <span className="text-xs font-bold tracking-[0.2em] text-cyan-400">07</span>
-              <h3 className="text-2xl font-bold text-white mt-2 mb-3">
-                La IA no adivina cómo hablas. Lo tiene aprobado.
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                Su perfil de voz, sus criterios y sus ejemplos están versionados y aprobados por ella.
-                El agente solo usa conocimiento aprobado: nada entra sin su visto bueno.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-16 pt-10 border-t border-white/10">
-          <div className="text-center mb-8">
-            <span className="text-xs font-bold tracking-[0.25em] uppercase text-cyan-400">
-              Y además
-            </span>
-            <h3 className="text-2xl md:text-3xl font-bold text-white mt-3">
-              SOFI también le ayuda a Camila con esto.
-            </h3>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              {
-                img: '/sofi2-cliente.png',
-                alt: 'Ficha de cliente con sus datos, su facturación y sus casos',
-                t: 'SOFI le crea el cliente',
-                d: 'Sus datos entran una vez y ya están en la ficha, en la propuesta y en la factura.',
-              },
-              {
-                img: '/sofi2-propuesta-firmar.png',
-                alt: 'Pantalla de firma digital de la propuesta comercial',
-                t: 'SOFI le cierra la propuesta',
-                d: 'El cliente firma y paga en la misma pantalla, sin correos de ida y vuelta.',
-              },
-              {
-                img: '/sofi2-factura.png',
-                alt: 'Factura con honorarios y tasas oficiales separadas',
-                t: 'SOFI le emite la factura',
-                d: 'Con los honorarios y las tasas oficiales separadas. Cuando el cliente paga, la factura ya está emitida.',
-              },
-              {
-                img: '/sofi2-automatizaciones.png',
-                alt: 'Reglas de automatización por etapa del workflow',
-                t: 'SOFI le reparte el trabajo',
-                d: 'Cuando un servicio cambia de etapa, la tarea aparece asignada a quien toca. Sin que nadie la cree.',
-              },
-            ].map((item) => (
-              <figure
-                key={item.t}
-                className="rounded-2xl border border-white/10 bg-slate-900/40 overflow-hidden"
-              >
-                <Zoom src={item.img} alt={item.alt}>
-                  <div className="bg-white">
-                    <img src={item.img} alt={item.alt} className="w-full" loading="lazy" />
-                  </div>
-                </Zoom>
-                <figcaption className="p-5">
-                  <h4 className="font-bold text-white mb-1">{item.t}</h4>
-                  <p className="text-sm text-gray-400">{item.d}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+        <div className="mt-4">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 text-center mb-4">
+            SOFI, contado por SOFI
+          </p>
+          <SofiVideo />
         </div>
 
         <div className="mt-14 rounded-2xl border border-cyan-500/25 bg-cyan-500/5 p-6 md:p-8">
@@ -908,7 +764,7 @@ export default function NegociosPredecibles() {
         </div>
 
         <p className="text-center text-white text-lg md:text-xl font-medium mt-14 max-w-2xl mx-auto leading-relaxed">
-          Eso es un negocio predecible: la IA escribe, revisa y persigue.
+          Eso es dirigir una Frontier Firm: la IA escribe, revisa y persigue.
           <br className="hidden md:block" />
           <span className="text-cyan-400">Tú te dedicas a hacerlo crecer.</span>
         </p>
