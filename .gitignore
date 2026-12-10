@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Videos: se sirven desde YouTube, no desde el repo
+public/videos/*.mp4
