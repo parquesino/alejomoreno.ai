@@ -22,9 +22,6 @@ const Logo = () => (
         ALEJO<span className="text-gray-400">MORENO</span>
         <span className="text-cyan-400">.ai</span>
       </span>
-      <span className="text-[0.55rem] tracking-[0.2em] text-cyan-400/80 uppercase">
-        Negocios Predecibles
-      </span>
     </div>
   </Link>
 );

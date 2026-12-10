@@ -47,7 +47,7 @@ const PrimaryCTA = ({ href, label, dark = false, onClick }) => (
     {...(onClick ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
     className={`inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-lg transition-all ${
       dark
-        ? 'bg-white text-slate-950 hover:bg-cyan-50 shadow-[0_0_20px_rgba(255,255,255,0.15)]'
+        ? 'bg-white text-slate-900 hover:bg-cyan-50 shadow-[0_0_20px_rgba(255,255,255,0.15)]'
         : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:shadow-[0_0_40px_rgba(34,211,238,0.5)]'
     }`}
   >
@@ -811,21 +811,22 @@ export default function NegociosPredecibles() {
           <div>
             <Eyebrow>Empieza aquí</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              ¿Tu negocio funciona sin ti?
+              ¿Puede tu empresa crecer sin romperse?
             </h2>
             <p className="text-gray-300 leading-relaxed mb-5">
-              12 afirmaciones. 2 minutos. Te decimos cuánto depende tu negocio de ti. Sin registro,
-              sin llamada obligatoria.
+              12 afirmaciones. 2 minutos. Te decimos si tu empresa está lista para escalar o si el
+              techo está en la operación. Sin registro, sin llamada obligatoria.
             </p>
             <p className="text-gray-400 leading-relaxed mb-8">
               Al terminar verás tu puntuación sobre 24 y qué significa. Si sales alto, te diré
-              exactamente qué haría yo. Si sales bajo, te diré que no me necesitas para ordenar.
+              exactamente por dónde empezaría. Si sales bajo, te diré que no me necesitas para
+              ordenar.
             </p>
             <div className="space-y-3">
               {[
-                ['0–7', 'Operación estructurada'],
-                ['8–15', 'Autoempleo sofisticado'],
-                ['16–24', 'Alerta de cuello de botella'],
+                ['0–7', 'Lista para escalar'],
+                ['8–15', 'Crece a tu costa'],
+                ['16–24', 'El techo está en la operación'],
               ].map(([range, title]) => (
                 <div key={range} className="flex items-center gap-4 text-sm">
                   <span className="w-14 text-right font-bold text-cyan-400">{range}</span>
@@ -853,14 +854,14 @@ export default function NegociosPredecibles() {
             <span className="text-cyan-400">gratuitos.</span>
           </h2>
           <p className="text-gray-400">
-            Estoy construyendo los primeros casos de Negocios Predecibles.
+            Estoy construyendo los primeros casos de Frontier Firm.
           </p>
         </div>
 
         <div className="max-w-3xl mx-auto rounded-2xl border border-cyan-500/25 bg-slate-900/60 p-8">
           <p className="text-gray-300 leading-relaxed mb-6">
             A los cinco primeros negocios les hago el Diagnóstico sin coste: dos sesiones de 90
-            minutos y un documento con los cuellos de botella de tu negocio y el Diseño Sistémico
+            minutos y un documento con los cuellos de botella de tu empresa y el Diseño Sistémico
             necesario para resolverlos. A cambio, te pido que me dejes documentar el resultado como
             caso.
           </p>
@@ -868,7 +869,7 @@ export default function NegociosPredecibles() {
           <ul className="space-y-3">
             {[
               'Dos sesiones de 90 minutos',
-              'Mapa del negocio: flujo de valor, decisiones y datos',
+              'El mapa de dónde está tu techo: flujo de valor, decisiones y datos',
               'El documento con los cuellos de botella y el Diseño Sistémico para resolverlos',
             ].map((t) => (
               <li key={t} className="flex items-start gap-3 text-gray-300">
@@ -886,8 +887,8 @@ export default function NegociosPredecibles() {
           <div className="mt-6 p-5 rounded-xl border border-white/10 bg-slate-950/60">
             <p className="text-sm text-gray-300 leading-relaxed">
               <strong className="text-white">Lo que no prometo:</strong> que tu negocio crezca todos
-              los meses. Nadie honesto puede prometer eso. Prometo que deje de depender de ti para
-              funcionar.
+              los meses. Nadie honesto puede prometer eso. Prometo que la operación deje de depender
+              de ti, para que puedas dedicarte a hacerla crecer.
             </p>
           </div>
 
@@ -948,11 +949,11 @@ export default function NegociosPredecibles() {
       <Section className="relative overflow-hidden border-t border-white/5">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-cyan-500/5 blur-3xl -z-10" />
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-            Si tu negocio se para cuando tú no estás, el problema no es la IA
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
+            Si cada cliente nuevo te cuesta más horas, el problema no es la IA
           </h2>
           <p className="text-xl text-gray-400 mb-10">
-            Es el orden. Y el orden tiene fecha de inicio.
+            Es la estructura. Y la estructura tiene fecha de inicio.
           </p>
           <PrimaryCTA
             href="#test"

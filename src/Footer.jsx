@@ -13,8 +13,6 @@ export default function Footer() {
               ALEJO MORENO<span className="text-cyan-400">.ai</span>
             </p>
             <p className="text-sm text-gray-500 leading-relaxed">
-              Negocios Predecibles.
-              <br />
               Orden antes que IA.
             </p>
           </div>

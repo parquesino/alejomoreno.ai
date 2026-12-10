@@ -74,8 +74,8 @@ const BANDS = [
   {
     max: 7,
     level: 'Nivel verde',
-    title: 'Operación estructurada',
-    desc: 'Tienes una base sólida. Tu negocio ya tiene reglas claras y no depende de tu presencia constante para respirar.',
+    title: 'Lista para escalar',
+    desc: 'Tu empresa ya tiene estructura: puede crecer sin que todo pase por ti. Lo que falta no es orden, es aprovecharlo.',
     cta: 'Si quieres el siguiente salto, para que la IA ejecute partes clave de la operación y escalar sin contratar más gente, agenda una charla de 30 minutos y revisamos si aplicas a uno de los 5 Diagnósticos gratuitos.',
     text: 'text-emerald-400',
     bar: 'bg-emerald-400',
@@ -84,8 +84,8 @@ const BANDS = [
   {
     max: 15,
     level: 'Nivel amarillo',
-    title: 'Autoempleo sofisticado',
-    desc: 'Facturas y tienes clientes, pero tú sigues siendo el pegamento que mantiene todo unido. Estás perdiendo entre 10 y 15 horas a la semana en decisiones repetitivas y propuestas artesanales.',
+    title: 'Crece a tu costa',
+    desc: 'Puede crecer, pero cada cliente nuevo te cuesta más horas de las que tienes. Estás gastando entre 10 y 15 horas a la semana en decisiones repetitivas y propuestas artesanales.',
     cta: 'Estás en el punto exacto para instalar arquitectura operativa antes de quemarte. Aplicas a uno de los 5 Diagnósticos gratuitos (US$750). Reserva tu llamada de encaje de 30 minutos.',
     text: 'text-amber-400',
     bar: 'bg-amber-400',
@@ -94,8 +94,8 @@ const BANDS = [
   {
     max: 24,
     level: 'Nivel rojo',
-    title: 'Alerta de cuello de botella',
-    desc: 'Hoy no tienes un negocio escalable: tienes una cárcel de alta exigencia donde todo pasa por tu cabeza, tu memoria y tu horario. Meter más clientes o más herramientas de IA ahora mismo solo va a multiplicar el caos.',
+    title: 'El techo está en la operación',
+    desc: 'Todo pasa por ti porque nada está escrito. Meter más clientes o más herramientas ahora mismo solo multiplicaría el caos. No es falta de ambición: es falta de estructura.',
     cta: 'Necesitas ordenar la casa con urgencia. Tienes prioridad para aplicar a uno de los 5 Diagnósticos gratuitos (US$750). Reserva tu llamada de 30 minutos antes de que se llenen los 5 cupos.',
     text: 'text-rose-400',
     bar: 'bg-rose-500',
@@ -147,7 +147,7 @@ export default function TestDespacho() {
 
   const whatsappUrl = () => {
     const lines = [
-      'Hola Alejo, he hecho el test "¿Eres dueño de tu negocio o empleado de tu propia cabeza?".',
+      'Hola Alejo, he hecho el test "¿Puede tu empresa crecer sin romperse?".',
       '',
       `Resultado: ${score}/${max} — ${band.title}`,
       blockScores.map((b) => `${b.name}: ${b.total}/6`).join(' · '),
