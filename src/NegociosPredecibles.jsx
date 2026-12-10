@@ -344,12 +344,6 @@ export default function NegociosPredecibles() {
             No abres el correo para saber qué pasa. Abres una tarjeta que ya viene decidida.
           </p>
         </div>
-
-        <p className="mt-8 text-sm text-gray-500 text-center">
-          En Colombian Passport, esto son <strong className="text-white">90 automatizaciones</strong>,{' '}
-          <strong className="text-white">3× capacidad operativa</strong> y{' '}
-          <strong className="text-white">5,0 en Google</strong>.
-        </p>
       </Section>
 
       {/* CASO */}
@@ -426,6 +420,11 @@ export default function NegociosPredecibles() {
             <Stat value="US$159.284" label="En 24 meses" sub="633 pedidos" />
             <Stat value="+137%" label="Interanual" sub="ene–sep 2026 vs. 2025" />
             <Stat value="64" label="Casos/persona" sub="antes 18 al mes" />
+          </div>
+          <div className="px-5 py-4 border-t border-white/10 text-center text-sm text-gray-400">
+            Detrás de estos números: <strong className="text-white">90 automatizaciones</strong>,{' '}
+            <strong className="text-white">3× capacidad operativa</strong> y{' '}
+            <strong className="text-white">5,0 en Google</strong>.
           </div>
           <div className="p-5 border-t border-white/10">
             <div className="flex items-start gap-3">
@@ -516,7 +515,7 @@ export default function NegociosPredecibles() {
         <div className="text-center mb-14">
           <Eyebrow>Cómo se construye</Eyebrow>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">
-            Método del Negocio Predecible
+            Método Frontier Firm
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Construí un método para que el dueño y la IA se repartan el trabajo en vez de
