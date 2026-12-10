@@ -502,14 +502,14 @@ export default function NegociosPredecibles() {
         <div className="mt-14 max-w-3xl mx-auto text-center">
           <p className="text-xl md:text-2xl text-white font-medium leading-snug">
             Llega el cliente que llevabas meses buscando y, antes de alegrarte, haces una cuenta:
-            ¿me cabe?
+            ¿y ahora cómo lo atiendo?
           </p>
           <p className="mt-4 text-gray-400 leading-relaxed">
             Cuando diriges una Frontier Firm, esa cuenta desaparece. El cliente entra y el sistema ya
             sabe qué hacer con él.
           </p>
           <p className="mt-6 text-xl md:text-2xl text-white font-semibold leading-snug">
-            Dejas de preguntarte si te cabe. Empiezas a preguntarte cuánto más quieres.
+            Dejas de hacer esa cuenta. Empiezas a preguntarte cuánto más quieres.
           </p>
         </div>
       </Section>
