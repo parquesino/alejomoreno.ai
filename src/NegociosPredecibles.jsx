@@ -392,64 +392,64 @@ export default function NegociosPredecibles() {
               <span className="text-cyan-400">la diriges tú, la opera el sistema.</span>
             </h2>
             <p className="text-xl text-white font-medium leading-snug mb-6">
-              Es el nombre que usa Silicon Valley para las empresas donde las personas dirigen y los
-              agentes ejecutan: <em>human-led, AI-operated</em>.
+              En Silicon Valley lo llaman <em>human-led, AI-operated</em>. En la práctica son cuatro
+              cosas, y van en este orden.
             </p>
-            <div className="space-y-5 text-gray-300 leading-relaxed">
-              <p>
-                El activo que la hace posible es el{' '}
-                <strong className="text-white">cerebro de tu empresa</strong>: tu criterio, tus reglas
-                y tu experiencia, escritos y conectados, para que personas y agentes lean de ahí antes
-                de actuar.
-              </p>
-              <p>
-                Sin cerebro, un agente adivina. Con cerebro, ejecuta como lo harías tú: sabe qué es un
-                cliente bueno, qué margen necesitas y qué no se toca.
-              </p>
-              <p>
-                Por eso el orden va antes que la herramienta. Un cerebro desordenado no produce un
-                sistema: produce un agente que improvisa más rápido.
-              </p>
-            </div>
+            <p className="text-gray-300 leading-relaxed">
+              El activo que las hace posibles es el{' '}
+              <strong className="text-white">cerebro de tu empresa</strong>: tu criterio, tus reglas y
+              tu experiencia, escritos y conectados, para que personas y agentes lean de ahí antes de
+              actuar.
+            </p>
           </div>
 
           <div className="space-y-4">
             {[
               {
-                icon: FileText,
-                t: 'El cerebro existe',
-                d: 'El criterio está escrito y versionado. No vive en la cabeza de una persona ni en un chat que se pierde.',
+                n: '01',
+                t: 'El sistema ordena',
+                d: 'Clientes, servicios y todo lo que pasa en cada uno, en una sola base de datos. Nada vive en un Excel ni en la cabeza de nadie.',
               },
               {
-                icon: Database,
-                t: 'Una sola fuente de verdad',
-                d: 'Clientes, precios y estados en un solo sitio. Personas y agentes leen lo mismo.',
+                n: '02',
+                t: 'La IA piensa',
+                d: 'Prepara actas, propuestas y documentos con tu criterio. Lee y audita lo que envía el cliente. No improvisa: solo usa lo que tú le has enseñado.',
               },
               {
-                icon: Users,
-                t: 'Cada rol sabe qué decide',
-                d: 'Y cada agente también: hasta dónde llega, qué puede tocar y cuándo tiene que escalar a una persona.',
+                n: '03',
+                t: 'Las reglas ejecutan',
+                d: 'Si un cliente paga, la factura sale. Si un trámite se retrasa, salta la alerta. Si hay que pedir cita al Estado, se pide. Sin que nadie lo recuerde.',
               },
               {
-                icon: Clock,
-                t: 'Tú diriges. El sistema opera.',
-                d: 'Dejas de empujar el negocio y empiezas a decidir hacia dónde va.',
+                n: '04',
+                t: 'Tú decides',
+                d: 'Cada mañana ves lo que requiere tu atención y nada más. El resto ya está hecho.',
               },
             ].map((item) => (
               <div
-                key={item.t}
-                className="flex items-start gap-4 p-5 rounded-xl border border-white/10 bg-slate-900/50"
+                key={item.n}
+                className="flex items-start gap-5 p-5 rounded-xl border border-white/10 bg-slate-900/50"
               >
-                <div className="w-10 h-10 rounded-lg bg-slate-800 border border-white/5 flex items-center justify-center text-cyan-400 shrink-0">
-                  <item.icon size={20} />
-                </div>
+                <span className="text-sm font-bold tracking-widest text-cyan-400 shrink-0 pt-1">
+                  {item.n}
+                </span>
                 <div>
-                  <h4 className="font-bold text-white text-sm mb-1">{item.t}</h4>
+                  <h4 className="font-bold text-white text-base mb-1">{item.t}</h4>
                   <p className="text-sm text-gray-400 leading-relaxed">{item.d}</p>
                 </div>
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-14 max-w-3xl mx-auto text-center">
+          <p className="text-xl md:text-2xl text-white font-medium leading-snug">
+            Una Frontier Firm es una empresa donde los humanos dirigen sistemas inteligentes, en lugar
+            de trabajar para ellos.
+          </p>
+          <p className="mt-4 text-gray-400">
+            Cada servicio avanza con la precisión de un sistema y el criterio de su dueño.
+          </p>
         </div>
       </Section>
 
