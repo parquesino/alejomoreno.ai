@@ -523,7 +523,7 @@ export default function NegociosPredecibles() {
             repetible.
           </p>
           <p className="mt-5 text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Y se llama como lo que te llevas: <strong className="text-white">un negocio predecible</strong>.
+            Y se llama como lo que te llevas: <strong className="text-white">una Frontier Firm</strong>.
             Cuatro etapas, en este orden, sin saltarse ninguna.
           </p>
         </div>
@@ -536,10 +536,10 @@ export default function NegociosPredecibles() {
               title: 'Diagnóstico',
               price: 'US$750',
               paras: [
-                'Dos sesiones de 90 minutos para entender cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta.',
-                'No es una reunión para que me cuentes tu negocio. Es para encontrar los tres o cuatro puntos donde se atasca todo lo demás.',
+                'Dos sesiones de 90 minutos para encontrar dónde está tu techo: qué decisiones pasan por ti, dónde se rompe el flujo y qué tiene que existir antes de tocar una sola herramienta.',
+                'No es una reunión para que me cuentes tu negocio. Es para encontrar los tres o cuatro puntos que hoy te impiden crecer.',
               ],
-              out: 'El documento con los cuellos de botella reales y el Diseño Sistémico necesario para resolverlos y convertir el negocio en uno predecible.',
+              out: 'El documento con los cuellos de botella reales y el Diseño Sistémico necesario para resolverlos.',
               when: 'Siempre. Es la entrada. Gratis para los cinco primeros.',
             },
             {
@@ -548,12 +548,12 @@ export default function NegociosPredecibles() {
               title: 'Sistema',
               price: 'US$6.000',
               paras: [
-                'Procesos, criterios de decisión por rol, datos y la tecnología que sostiene el orden. Todo lo que se puede resolver con una regla, se resuelve con una regla.',
+                'El sistema ordena: clientes, servicios y todo lo que pasa en cada uno, en una sola base de datos. Procesos, criterios de decisión por rol y la tecnología que sostiene el orden.',
                 'Seis a ocho semanas. No te entrego un PDF: el sistema queda funcionando y documentado, para que no dependa de mí.',
                 'Si tu operación ya tiene un sistema que funciona, no lo tiramos. Ordenamos lo que ya tienes y lo conectamos. SOFI entra cuando el negocio vive en Excels, en WhatsApps y en la cabeza de tres personas.',
               ],
               out: 'El sistema documentado y funcionando.',
-              when: 'Después del Diagnóstico. Es donde se construye el negocio predecible.',
+              when: 'Después del Diagnóstico. Es donde se construye el orden.',
             },
             {
               n: '3',
@@ -561,10 +561,10 @@ export default function NegociosPredecibles() {
               title: 'IA',
               price: 'US$4.500',
               paras: [
-                'La IA entra con contexto, criterios, límites y evaluación. Analiza, investiga, redacta, planifica y ejecuta. La decisión crítica sigue siendo tuya.',
+                'La IA piensa con tu criterio y las reglas ejecutan. El cerebro de tu empresa se entrena con tus reglas, tus excepciones y tu forma de decidir; las automatizaciones actúan cuando algo pasa.',
                 'Nunca antes que la etapa 2. Sin criterio escrito, el agente improvisa, y un agente que improvisa es un becario brillante sin memoria.',
               ],
-              out: 'Agentes y skills funcionando, con sus system prompts, una biblioteca de prompts por rol y la documentación para que cualquiera del equipo los use sin ti.',
+              out: 'Agentes, skills y automatizaciones funcionando, con sus system prompts, una biblioteca de prompts por rol y la documentación para que cualquiera del equipo los use sin ti.',
               when: 'Después de Sistema. Si alguien te la vende suelta, está repitiendo el error que te trajo aquí.',
             },
             {
@@ -573,7 +573,7 @@ export default function NegociosPredecibles() {
               title: 'Crecimiento',
               price: 'desde US$900/mes',
               paras: [
-                'Web, SEO, SEM, social ads y formación. Cuando el negocio ya funciona sin ti y hay algo que escalar.',
+                'Tú decides hacia dónde. Web, SEO, SEM, social ads y formación, con el sistema ya sosteniendo la operación.',
                 'No forma parte del método: lo acelera. Y se puede comprar suelto, pero nunca antes de tiempo.',
               ],
               out: 'Más clientes sin más caos.',
