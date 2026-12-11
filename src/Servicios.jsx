@@ -79,16 +79,16 @@ export default function Servicios() {
         <div className="container mx-auto px-6 max-w-4xl relative">
           <Eyebrow>Servicios</Eyebrow>
           <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight mb-6 leading-tight">
-            No vendo servicios sueltos.
+            No vendo piezas sueltas.
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-600">
-              Vendo el orden. Esto es lo que uso.
+              Construyo la estructura que te deja escalar.
             </span>
           </h1>
           <p className="text-lg md:text-xl text-gray-400 leading-relaxed max-w-3xl">
-            Cada pieza de esta página resuelve un problema real. Pero ninguna se vende antes de
-            saber qué le falta a tu negocio — porque vender una herramienta sin diagnóstico es
-            exactamente cómo se rompen las empresas.
+            Esto es lo que uso para hacerlo. Cada pieza resuelve un problema real, pero ninguna se
+            vende antes de saber qué le falta a tu empresa — porque vender una herramienta sin
+            diagnóstico es exactamente cómo se rompen las empresas.
           </p>
           <div className="mt-8 inline-flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-cyan-500/25 bg-cyan-500/5 px-5 py-4">
             <p className="text-sm text-cyan-200">
@@ -159,7 +159,7 @@ export default function Servicios() {
             Los módulos que aceleran lo que ya funciona
           </h2>
           <p className="text-gray-400 leading-relaxed">
-            No son el sistema. Son lo que pones encima cuando el negocio ya funciona sin ti. Por eso
+            No son el sistema. Son lo que pones encima cuando la estructura ya sostiene la operación. Por eso
             también se venden solos — pero nunca antes de tiempo.
           </p>
         </div>
@@ -172,7 +172,7 @@ export default function Servicios() {
             price="US$2.500/mes"
             pain="Tomo las decisiones importantes con la sensación del momento"
             what="Acompañamiento mensual para análisis, estrategia y planificación de crecimiento, con la IA como motor de análisis y no como oráculo."
-            when="Cuando el negocio ya funciona sin ti en la operación y toca decidir hacia dónde crecer."
+            when="Cuando la estructura ya sostiene la operación y toca decidir hacia dónde crecer."
           />
           <ServiceCard
             icon={Globe}

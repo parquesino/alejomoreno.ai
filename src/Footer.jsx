@@ -69,7 +69,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-500">
               <li className="flex items-start gap-2">
                 <MapPin size={14} className="mt-0.5 shrink-0 text-gray-600" />
-                <span>Rúa Río Neira 25, 2 Derecha</span>
+                <span>Rúa Río Neira 25, 2 Derecha, Lugo, Galicia, España</span>
               </li>
               <li>Alejandro Moreno Azcárate</li>
               <li>NIF Y4877206R</li>

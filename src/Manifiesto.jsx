@@ -7,7 +7,7 @@ import Footer from './Footer';
 const THESES = [
   {
     t: 'Un negocio que depende de una persona no es un negocio. Es un empleo con clientes.',
-    d: 'Puede facturar. Puede tener equipo. Puede ir bien. Pero si se para cuando el fundador se va una semana, no es una empresa: es la agenda de alguien con logotipo.',
+    d: 'Puede facturar. Puede tener equipo. Puede ir bien. Pero si cada cliente nuevo depende de que el fundador esté delante, el negocio tiene el tamaño de una persona: el suyo.',
   },
   {
     t: 'La IA no arregla el desorden. Lo acelera.',
@@ -59,15 +59,15 @@ export default function Manifiesto() {
             Manifiesto
           </span>
           <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight mt-6 mb-6 leading-[1.05]">
-            Negocios que
+            Empresas que crecen
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-600">
-              funcionan sin ti.
+              sin dejar de ser tuyas.
             </span>
           </h1>
           <p className="text-lg md:text-xl text-gray-400 leading-relaxed">
-            Diez tesis sobre por qué la mayoría de los negocios pequeños no son negocios, y qué
-            hace falta para que lo sean.
+            Diez tesis sobre por qué la mayoría de las empresas de servicios no escalan, y qué hace
+            falta para que lo hagan.
           </p>
           <div className="mt-8 flex items-center gap-4 text-sm text-gray-500">
             <span>Alejo Moreno</span>
@@ -89,9 +89,9 @@ export default function Manifiesto() {
               sin mí. Eso era normal allí.
             </p>
             <p>
-              Después construí lo mío, y descubrí lo contrario: la mayoría de los negocios pequeños
-              no funcionan así. Funcionan porque una persona está delante. Si esa persona
-              desaparece una semana, el negocio se para.
+              Después construí lo mío, y descubrí lo contrario: la mayoría de las empresas de
+              servicios no funcionan así. Funcionan porque una persona está delante. Y por eso no
+              pueden crecer: cada cliente nuevo le pide más horas a la misma persona.
             </p>
             <p className="text-white">
               Este manifiesto es lo que creo después de haber visto las dos orillas.
@@ -125,7 +125,7 @@ export default function Manifiesto() {
               <h3 className="font-bold text-white mb-4">Lo que prometemos</h3>
               <ul className="space-y-3 text-sm text-gray-300">
                 {[
-                  'Un negocio que funciona sin ti en la operación',
+                  'Una empresa que crece sin depender de ti en la operación',
                   'Procesos, datos y decisiones documentados',
                   'Tecnología propia, no alquilada',
                   'Que el sistema quede en tus manos',
@@ -197,7 +197,7 @@ export default function Manifiesto() {
               to="/"
               className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
             >
-              Hacer el test: ¿tu negocio funciona sin ti? <ArrowRight size={20} />
+              Hacer el test: ¿puede tu empresa crecer sin romperse? <ArrowRight size={20} />
             </Link>
             <p className="mt-6 text-sm text-gray-500">
               12 afirmaciones. 2 minutos. Resultado inmediato.
