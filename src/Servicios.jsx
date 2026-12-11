@@ -71,7 +71,7 @@ const ServiceCard = ({ icon: Icon, name, tag, price, pain, what, when, core = fa
 
 export default function Servicios() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+    <div className="tema-editorial min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
       <Nav />
 
       <header className="relative pt-40 pb-16 md:pt-48 md:pb-20 overflow-hidden">
@@ -109,7 +109,7 @@ export default function Servicios() {
         <div className="mb-12 max-w-3xl">
           <Eyebrow>El núcleo</Eyebrow>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Lo que convierte un negocio en predecible
+            Lo que convierte una empresa en una Frontier Firm
           </h2>
           <p className="text-gray-400 leading-relaxed">
             Tres piezas que van juntas: el orden, el software que lo sostiene y la IA que piensa

@@ -19,7 +19,7 @@ const Stage = ({ years, title, children }) => (
 
 export default function QuienSoy() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+    <div className="tema-editorial min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
       <Nav />
 
       <header className="relative pt-36 pb-16 md:pt-44 md:pb-20 overflow-hidden">

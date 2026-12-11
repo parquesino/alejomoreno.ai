@@ -108,7 +108,7 @@ export default function BlogPost() {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-200 font-sans">
+      <div className="tema-editorial min-h-screen bg-slate-950 text-slate-200 font-sans">
         <Nav />
         <div className="container mx-auto px-6 max-w-3xl pt-40 pb-24 text-center">
           <h1 className="text-3xl font-bold text-white mb-4">Ese post no existe</h1>
@@ -121,7 +121,7 @@ export default function BlogPost() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+    <div className="tema-editorial min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
       <Nav />
 
       <article className="pt-32 md:pt-40 pb-24">
@@ -167,7 +167,7 @@ export default function BlogPost() {
             />
             <div>
               <p className="font-bold text-white">Alejandro Moreno Azcárate</p>
-              <p className="text-xs text-gray-500 mb-2">Arquitecto de Negocios Predecibles</p>
+              <p className="text-xs text-gray-500 mb-2">Arquitecto de empresas que escalan</p>
               <p className="text-sm text-gray-400 mb-3">
                 Veinte años construyendo y dirigiendo negocios. Hoy diseño sistemas que funcionan
                 sin su fundador.

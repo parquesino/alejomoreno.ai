@@ -49,7 +49,7 @@ const THESES = [
 
 export default function Manifiesto() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+    <div className="tema-editorial min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
       <Nav />
 
       <header className="relative pt-40 pb-16 md:pt-48 md:pb-20 overflow-hidden">
@@ -161,7 +161,7 @@ export default function Manifiesto() {
           {/* CÓMO SE VE */}
           <div>
             <span className="text-xs font-bold tracking-[0.25em] uppercase text-cyan-400">
-              Cómo se ve un Negocio Predecible
+              Cómo se ve una Frontier Firm
             </span>
             <ol className="mt-8 space-y-4">
               {[

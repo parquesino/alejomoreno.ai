@@ -181,7 +181,7 @@ const SofiShot = ({ src, alt, url, badge, className = '' }) => (
   </figure>
 );
 
-const SOFI_VIDEO_ID = '1IGmtMO6b1w';
+const SOFI_VIDEO_ID = 'w1ZP58FGa5g';
 
 const SofiVideo = () => {
   const [play, setPlay] = useState(false);

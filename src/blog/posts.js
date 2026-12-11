@@ -186,7 +186,7 @@ export const posts = [
       },
       {
         t: 'p',
-        text: 'Ese es exactamente el trabajo que hago con mis clientes en el Método de Negocios Predecibles. Primero ordenamos la casa, aclaramos los procesos y definimos los criterios. Solo después metemos tecnología e IA para multiplicar la capacidad del equipo.',
+        text: 'Ese es exactamente el trabajo que hago con mis clientes en el Método Frontier Firm. Primero ordenamos la casa, aclaramos los procesos y definimos los criterios. Solo después metemos tecnología e IA para multiplicar la capacidad del equipo.',
       },
       {
         t: 'p',
