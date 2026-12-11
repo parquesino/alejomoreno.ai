@@ -22,15 +22,15 @@ export default function Blog() {
         <div className="container mx-auto px-6 max-w-4xl relative">
           <span className="text-xs font-bold tracking-[0.25em] uppercase text-cyan-400">Blog</span>
           <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight mt-6 mb-5 leading-[1.05]">
-            Ideas sobre negocios
+            Ideas sobre empresas
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-600">
-              que funcionan sin ti.
+              que escalan de verdad.
             </span>
           </h1>
           <p className="text-lg text-gray-400 leading-relaxed max-w-2xl">
-            Lo que aprendo construyendo sistemas: SEO, IA, orden y las decisiones que hacen que un
-            negocio deje de depender de su fundador.
+            Lo que aprendo construyendo sistemas: SEO, IA, estructura y las decisiones que hacen que
+            una empresa crezca sin romperse.
           </p>
         </div>
       </header>
