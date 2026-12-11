@@ -25,3 +25,5 @@ dist-ssr
 
 # Videos: se sirven desde YouTube, no desde el repo
 public/videos/*.mp4
+# Máster local del vídeo de SOFI (287 MB): no se sube ni se copia a dist
+videos-master/
