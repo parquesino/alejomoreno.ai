@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Linkedin } from 'lucide-react';
 import Nav from './Nav';
 import Footer from './Footer';
+import XLogo from './XLogo';
 
 const LESSONS = [
   'La IA no arregla un negocio desordenado. Lo acelera.',
@@ -139,10 +140,25 @@ export default function QuienSoy() {
             <div className="rv-shade" aria-hidden="true" />
             <div className="rv-tag">Empresario · Arquitecto</div>
             <div className="rv-cap">
-              <span>
-                <b>Retrato</b> — Alejo Moreno
+              <span className="rv-cap-links">
+                <a
+                  href="https://www.linkedin.com/in/alejomoreno/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn de Alejo Moreno"
+                >
+                  <Linkedin size={12} /> linkedin.com/in/alejomoreno
+                </a>
+                <a
+                  href="https://x.com/alejomoreno"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X de Alejo Moreno"
+                >
+                  <XLogo size={11} /> x.com/alejomoreno
+                </a>
               </span>
-              <span>Lugo, 2026</span>
+              <span className="rv-cap-place">Lugo, 2026</span>
             </div>
           </div>
         </div>

@@ -482,6 +482,25 @@
   color: var(--rv-accent-soft);
   font-weight: 500;
 }
+.rv-cap-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+.rv-cap a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(240, 231, 216, 0.82);
+  transition: color 0.16s var(--rv-ease);
+}
+.rv-cap a:hover {
+  color: var(--rv-accent-soft);
+}
+.rv-cap svg {
+  flex: none;
+}
 
 /* ==========================================================================
    Home — artículo
@@ -985,6 +1004,12 @@
     left: 16px;
     right: 16px;
     font-size: 8.5px;
+  }
+  .rv-cap-links {
+    gap: 6px 14px;
+  }
+  .rv-cap-place {
+    display: none;
   }
   .rv-tag {
     top: 16px;
