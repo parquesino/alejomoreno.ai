@@ -23,10 +23,10 @@ const Logo = () => (
 
 const LINKS = [
   { label: 'Inicio', to: '/' },
-  { label: 'Frontier Firms', to: '/frontier-firms' },
-  { label: 'Otros servicios', to: '/servicios' },
-  { label: 'Blog', to: '/blog' },
-  { label: 'Manifiesto', to: '/manifiesto' },
+  { label: 'Frontier Firms', to: '/frontier-firms/' },
+  { label: 'Otros servicios', to: '/servicios/' },
+  { label: 'Blog', to: '/blog/' },
+  { label: 'Manifiesto', to: '/manifiesto/' },
 ];
 
 const FRONTIER_ALIASES = ['/frontier-firms', '/negocios-predecibles', '/cimientos'];
@@ -34,11 +34,12 @@ const FRONTIER_ALIASES = ['/frontier-firms', '/negocios-predecibles', '/cimiento
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const path = location.pathname.replace(/\/+$/, '') || '/';
 
   const isActive = (to) =>
-    to === '/frontier-firms'
-      ? FRONTIER_ALIASES.includes(location.pathname)
-      : location.pathname === to;
+    to === '/frontier-firms/'
+      ? FRONTIER_ALIASES.includes(path)
+      : path === (to.replace(/\/+$/, '') || '/');
 
   return (
     <>

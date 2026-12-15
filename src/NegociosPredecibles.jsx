@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -232,7 +232,7 @@ export default function NegociosPredecibles() {
             </p>
 
             <div className="rv-fcover-actions">
-              <PillLink to="/agenda">Reservar 30 minutos</PillLink>
+              <PillLink to="/agenda/">Reservar 30 minutos</PillLink>
               <a
                 href="#metodo"
                 onClick={(e) => scrollToSection(e, 'metodo')}
@@ -479,7 +479,7 @@ export default function NegociosPredecibles() {
                 Detrás de estos números: <strong>90 automatizaciones</strong>,{' '}
                 <strong>3× capacidad operativa</strong> y <strong>5,0 en Google</strong>.
               </p>
-              <Link to="/agenda" className="rv-band-link">
+              <Link to="/agenda/" className="rv-band-link">
                 Reservar 30 minutos <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -859,7 +859,7 @@ export default function NegociosPredecibles() {
                   </div>
 
                   <div className="rv-offer-cta">
-                    <PillLink to="/agenda">Reservar 30 minutos</PillLink>
+                    <PillLink to="/agenda/">Reservar 30 minutos</PillLink>
                     <p className="tiny">
                       Es una llamada de 30 minutos. No te vendo nada: veo si encajas para uno de los
                       cinco Diagnósticos.

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { XCircle } from 'lucide-react';
 import Nav from './Nav';
 import Footer from './Footer';
@@ -180,7 +180,7 @@ export default function Manifiesto() {
                 por mirar lo que nadie quiere mirar: dónde se rompe, quién decide qué, y qué pasa
                 cuando tú no estás.
               </p>
-              <PillLink to="/frontier-firms#test" ink>
+              <PillLink to="/frontier-firms/#test" ink>
                 Hacer el test: ¿puede tu empresa crecer sin romperse?
               </PillLink>
               <p className="rv-invite-note">12 afirmaciones. 2 minutos. Resultado inmediato.</p>

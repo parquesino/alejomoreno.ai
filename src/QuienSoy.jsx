@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Linkedin } from 'lucide-react';
 import Nav from './Nav';
@@ -188,13 +188,13 @@ export default function QuienSoy() {
               servicios.
             </p>
             <div className="rv-cta-row rv-rise rv-d3">
-              <Link to="/agenda" className="rv-pill">
+              <Link to="/agenda/" className="rv-pill">
                 Hablemos 30 minutos
                 <span className="rv-pill-arr" aria-hidden="true">
                   <ArrowRight size={17} strokeWidth={2} />
                 </span>
               </Link>
-              <Link to="/frontier-firms" className="rv-link-cream">
+              <Link to="/frontier-firms/" className="rv-link-cream">
                 Ver el método ↗
               </Link>
             </div>
@@ -345,7 +345,7 @@ export default function QuienSoy() {
                 Colombian Passport. Dos abogadas: Camila en la dirección y el servicio al cliente, y
                 Mariangela en la operación.
               </p>
-              <Link to="/frontier-firms#caso" className="rv-band-link">
+              <Link to="/frontier-firms/#caso" className="rv-band-link">
                 Ver el caso completo <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -423,7 +423,7 @@ export default function QuienSoy() {
               saber cuánto te cuesta.
             </p>
             <div className="rv-cta-actions">
-              <Link to="/frontier-firms#test" className="rv-pill rv-pill--ink">
+              <Link to="/frontier-firms/#test" className="rv-pill rv-pill--ink">
                 Hacer el test
                 <span className="rv-pill-arr" aria-hidden="true">
                   <ArrowRight size={17} strokeWidth={2} />

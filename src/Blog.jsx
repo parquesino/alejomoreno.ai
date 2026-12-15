@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Nav from './Nav';
@@ -37,7 +37,7 @@ export default function Blog() {
             {[...posts]
               .sort((a, b) => b.date.localeCompare(a.date))
               .map((post) => (
-                <Link key={post.slug} to={`/blog/${post.slug}`} className="rv-post-row">
+                <Link key={post.slug} to={`/blog/${post.slug}/`} className="rv-post-row">
                   <div className="rv-post-meta">
                     <span>{formatDate(post.date)}</span>
                     <span>{post.minutes} min de lectura</span>

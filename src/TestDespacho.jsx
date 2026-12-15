@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, RotateCcw, MessageCircle } from 'lucide-react';
 
@@ -250,7 +250,7 @@ export default function TestDespacho() {
               <ArrowRight size={17} />
             </a>
 
-            <Link to="/agenda" className="rv-test-second">
+            <Link to="/agenda/" className="rv-test-second">
               Reservar llamada de 30 min
             </Link>
           </div>

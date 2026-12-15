@@ -1,4 +1,4 @@
-export const posts = [
+﻿export const posts = [
   {
     slug: 'la-ia-me-cambio-las-leyes-de-la-fisica',
     title: 'La IA me cambió las leyes de la física',
@@ -200,7 +200,7 @@ export const posts = [
         t: 'p',
         text: 'Si quieres que revisemos juntos cómo estructurar esa base en tu empresa, agendamos una primera llamada y lo vemos con calma. Si no encajamos, te lo digo directo en esa misma llamada.',
       },
-      { t: 'cta', to: '/agenda', text: 'Agendar una llamada de 30 minutos' },
+      { t: 'cta', to: '/agenda/', text: 'Agendar una llamada de 30 minutos' },
     ],
   },
   {
@@ -291,7 +291,7 @@ export const posts = [
         t: 'p',
         text: 'Si diriges un negocio de servicios y la pauta te suena a esto, hablemos. En treinta minutos vemos si tiene sentido ordenar primero la conversación y automatizar después.',
       },
-      { t: 'cta', to: '/agenda', text: 'Agendar una llamada de 30 minutos' },
+      { t: 'cta', to: '/agenda/', text: 'Agendar una llamada de 30 minutos' },
     ],
   },
 ];

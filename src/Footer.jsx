@@ -62,10 +62,10 @@ export default function Footer() {
           <p>© 2026 Alejandro Moreno Azcárate · Todos los derechos reservados.</p>
           <nav aria-label="Pie de página">
             <Link to="/">Inicio</Link>
-            <Link to="/frontier-firms">Frontier Firms</Link>
-            <Link to="/servicios">Otros servicios</Link>
-            <Link to="/blog">Blog</Link>
-            <Link to="/manifiesto">Manifiesto</Link>
+            <Link to="/frontier-firms/">Frontier Firms</Link>
+            <Link to="/servicios/">Otros servicios</Link>
+            <Link to="/blog/">Blog</Link>
+            <Link to="/manifiesto/">Manifiesto</Link>
           </nav>
         </div>
       </div>

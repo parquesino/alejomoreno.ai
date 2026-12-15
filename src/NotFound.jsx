@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import Nav from './Nav';
 import Footer from './Footer';
 import { ArrowLink } from './components/Rv';
@@ -27,9 +27,9 @@ export default function NotFound() {
           <div className="rv-notfound-grid">
             <div className="rv-notfound-links">
               <ArrowLink to="/">Volver al inicio</ArrowLink>
-              <ArrowLink to="/frontier-firms">Ver el método</ArrowLink>
-              <ArrowLink to="/frontier-firms#test">Hacer el test</ArrowLink>
-              <ArrowLink to="/blog">Leer el blog</ArrowLink>
+              <ArrowLink to="/frontier-firms/">Ver el método</ArrowLink>
+              <ArrowLink to="/frontier-firms/#test">Hacer el test</ArrowLink>
+              <ArrowLink to="/blog/">Leer el blog</ArrowLink>
             </div>
 
             <aside className="rv-notfound-aside">

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import Nav from './Nav';
 import Footer from './Footer';
@@ -88,7 +88,7 @@ export default function Agenda() {
           </div>
 
           <div className="rv-agenda-extra">
-            <ArrowLink to="/frontier-firms#test">Prefiero empezar por el test</ArrowLink>
+            <ArrowLink to="/frontier-firms/#test">Prefiero empezar por el test</ArrowLink>
           </div>
         </div>
       </main>

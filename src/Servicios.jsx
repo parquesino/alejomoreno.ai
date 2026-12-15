@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Compass,
@@ -170,7 +170,7 @@ export default function Servicios() {
             <p>
               <strong>Lanzamiento:</strong> los 5 primeros diagnósticos de esta etapa son gratuitos.
             </p>
-            <Link to="/agenda">Reservar 30 min →</Link>
+            <Link to="/agenda/">Reservar 30 min →</Link>
           </div>
         </div>
       </header>
@@ -264,7 +264,7 @@ export default function Servicios() {
             </p>
             <div className="rv-final-actions">
               <div className="rv-final-buttons">
-                <PillLink to="/frontier-firms#test">Hacer el test (2 minutos)</PillLink>
+                <PillLink to="/frontier-firms/#test">Hacer el test (2 minutos)</PillLink>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"

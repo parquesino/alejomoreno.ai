@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Headphones, Linkedin, Play } from 'lucide-react';
 import Nav from './Nav';
@@ -105,7 +105,7 @@ export default function BlogPost() {
         <Nav />
         <div className="rv-wrap rv-post-missing">
           <h1>Ese post no existe</h1>
-          <ArrowLink to="/blog">Volver al blog</ArrowLink>
+          <ArrowLink to="/blog/">Volver al blog</ArrowLink>
         </div>
         <Footer />
       </div>
@@ -118,7 +118,7 @@ export default function BlogPost() {
 
       <header className="rv-masthead rv-masthead--compact">
         <div className="rv-wrap rv-masthead-inner">
-          <Link to="/blog" className="rv-back">
+          <Link to="/blog/" className="rv-back">
             <ArrowLeft size={14} aria-hidden="true" /> Blog
           </Link>
 
@@ -184,7 +184,7 @@ export default function BlogPost() {
 
             <div className="rv-post-close">
               <p>Si tu negocio se para cuando tú no estás, el problema no es la IA.</p>
-              <PillLink to="/frontier-firms#test">Hacer el test</PillLink>
+              <PillLink to="/frontier-firms/#test">Hacer el test</PillLink>
             </div>
           </article>
         </div>
