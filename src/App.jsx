@@ -17,6 +17,7 @@ import QuienSoy from './QuienSoy';
 import Blog from './Blog';
 import BlogPost from './BlogPost';
 import Agenda from './Agenda';
+import NotFound from './NotFound';
 
 // Wrapper para hacer scroll al inicio (o a la sección con hash) cada vez que cambia la ruta
 const ScrollToTopWrapper = () => {
@@ -85,6 +86,7 @@ function App() {
         <Route path="/estrategia-constructoras" element={<EstrategiaConstructoras />} />
         <Route path="/cimientos" element={<NegociosPredecibles />} />
         <Route path="/negocios-predecibles" element={<NegociosPredecibles />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );
