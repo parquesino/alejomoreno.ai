@@ -28,19 +28,53 @@ export default function QuienSoy() {
           <div className="grid lg:grid-cols-[1.15fr,0.85fr] gap-12 lg:gap-16 items-center">
             <div>
               <span className="text-xs font-bold tracking-[0.25em] uppercase text-cyan-400">
-                Quién soy
+                Alejo Moreno · Empresario y arquitecto de Frontier Firms
               </span>
-              <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight mt-6 mb-6 leading-[1.05]">
-                No soy un consultor
+              <h1 className="text-4xl md:text-5xl xl:text-6xl font-bold text-white tracking-tight mt-6 mb-6 leading-[1.05]">
+                No soy un consultor de IA.
                 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-600">
-                  que aprendió tecnología.
+                  Soy un empresario que dirige con ella.
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-gray-400 leading-relaxed font-serif">
-                Soy empresario: construí para el Estado, dirigí multinacionales y después lo apliqué
-                a un negocio de dos personas.
+                Fundé una empresa de software en 2003. Dirigí una compañía de más de 100 personas.
+                En 2024 lo dejé para construir, con mi mujer, una de dos. Colombian Passport pasó de
+                US$493 a US$14.000 al mes con el sistema que hoy instalo en empresas de servicios.
               </p>
+
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-8">
+                <Link
+                  to="/agenda"
+                  className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-7 py-4 rounded-full font-bold text-base md:text-lg transition-all shadow-[0_0_25px_rgba(34,211,238,0.35)] hover:shadow-[0_0_40px_rgba(34,211,238,0.5)]"
+                >
+                  Hablemos 30 minutos <ArrowRight size={20} />
+                </Link>
+                <Link
+                  to="/frontier-firms"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-white/15 hover:border-cyan-500/50 text-white font-bold transition-all"
+                >
+                  Ver el método
+                </Link>
+              </div>
+
+              <div className="mt-9 pt-6 border-t border-white/10 grid grid-cols-3 gap-3 max-w-lg">
+                {[
+                  ['US$159.284', 'Acumulado en 24 meses'],
+                  ['64', 'Casos por persona al mes'],
+                  ['90', 'Automatizaciones en producción'],
+                ].map(([value, label]) => (
+                  <div key={label}>
+                    <div className="text-base sm:text-lg md:text-2xl font-bold text-white whitespace-nowrap">
+                      {value}
+                    </div>
+                    <div className="text-[0.65rem] md:text-xs text-gray-500 mt-1 uppercase tracking-wider leading-snug">
+                      {label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-7">
                 <a
                   href="https://www.linkedin.com/in/alejomoreno/"
@@ -77,10 +111,7 @@ export default function QuienSoy() {
         <div className="container mx-auto px-6 max-w-3xl">
           {/* EL MOMENTO */}
           <section className="space-y-6 text-lg text-gray-300 leading-relaxed font-serif">
-            <p>
-              En octubre de 2024 dejé la dirección de Rebold Communications, una compañía de más
-              de 100 personas. No fue un burnout. Era el momento.
-            </p>
+            <p>En octubre de 2024 dejé la dirección de Rebold. No fue un burnout. Era el momento.</p>
             <p>
               Tenía las herramientas que me habían faltado en mis primeros emprendimientos, y
               necesitaba tiempo para entender qué estaba pasando de verdad con la IA, más allá del
@@ -156,7 +187,7 @@ export default function QuienSoy() {
 
             <Stage years="2024–hoy" title="Aplico">
               <p>
-                Construí el sistema de Colombian Passport: de US$500 al mes a US$14.000 en dos años,
+                Construí el sistema de Colombian Passport: de US$493 al mes a US$14.000 en dos años,
                 con dos abogadas: una en la dirección y el servicio al cliente, y otra en la
                 operación. Y fundé alejomoreno.ai para hacer lo mismo con
                 otros negocios.
@@ -173,7 +204,7 @@ export default function QuienSoy() {
             </span>
             <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
-                ['US$500', 'Oct 2024'],
+                ['US$493', 'Oct 2024'],
                 ['US$14.000', 'Oct 2026'],
                 ['US$159.284', 'Acumulado 24 meses'],
                 ['18 → 64', 'Casos por persona/mes'],
