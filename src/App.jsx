@@ -41,12 +41,14 @@ const ScrollToTopWrapper = () => {
       };
       scroll();
       const raf = requestAnimationFrame(() => requestAnimationFrame(scroll));
+      const timers = [400, 1400].map((ms) => setTimeout(scroll, ms));
       window.addEventListener('load', scroll, { once: true });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(scroll);
 
       return () => {
         cancelled = true;
         cancelAnimationFrame(raf);
+        timers.forEach(clearTimeout);
         window.removeEventListener('load', scroll);
         events.forEach((e) => window.removeEventListener(e, stop));
       };
