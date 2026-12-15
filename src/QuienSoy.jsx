@@ -177,7 +177,6 @@ export default function QuienSoy() {
       <header className="rv-cover">
         <div className="rv-cover-grid">
           <div className="rv-cover-copy">
-            <p className="rv-kicker rv-rise">Perfil · Nº 01 — 2026</p>
             <h1 className="rv-rise rv-d1">
               No soy un consultor de IA.
               <em>Soy un empresario que dirige con ella.</em>
