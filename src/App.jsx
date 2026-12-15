@@ -23,13 +23,35 @@ const ScrollToTopWrapper = () => {
   const { pathname, hash } = useLocation();
   React.useEffect(() => {
     if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (el) {
-        el.scrollIntoView({ behavior: 'instant', block: 'start' });
-        return;
-      }
+      const target = decodeURIComponent(hash.slice(1));
+      let cancelled = false;
+      let interacted = false;
+      const stop = () => {
+        interacted = true;
+      };
+      const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+      events.forEach((e) => window.addEventListener(e, stop, { passive: true, once: true }));
+
+      // Primero de inmediato para no enseñar la portada; después, cuando las
+      // fuentes y las imágenes ya han asentado el alto de la página.
+      const scroll = () => {
+        if (cancelled || interacted) return;
+        const el = document.getElementById(target);
+        if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      };
+      scroll();
+      const raf = requestAnimationFrame(() => requestAnimationFrame(scroll));
+      window.addEventListener('load', scroll, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(scroll);
+
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(raf);
+        window.removeEventListener('load', scroll);
+        events.forEach((e) => window.removeEventListener(e, stop));
+      };
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);
   return null;
 };
