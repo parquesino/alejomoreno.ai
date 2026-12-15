@@ -50,6 +50,9 @@
   --rv-muted: #6c6358;
   --rv-line: #d7cbb8;
   --rv-on-ink-muted: #a39b8e;
+  --rv-ok: #2f6b45;
+  --rv-mid: #8a5a12;
+  --rv-high: #a82a1e;
   --rv-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --rv-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --rv-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
@@ -167,37 +170,113 @@
 }
 
 /* ==========================================================================
-   Pie en variante revista (fondo tinta)
+   Pie de página (global)
    ========================================================================== */
 
-.footer-revista {
-  background: var(--rv-ink) !important;
-  border-top-color: rgba(240, 231, 216, 0.14) !important;
-  font-family: var(--rv-sans) !important;
+.rv-footer {
+  background: var(--rv-ink);
+  color: var(--rv-cream);
+  font-family: var(--rv-sans);
+  padding: 64px 0 28px;
 }
-.footer-revista .text-white {
-  color: var(--rv-cream) !important;
+.rv-footer-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 36px 48px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(240, 231, 216, 0.15);
 }
-.footer-revista .text-gray-400 {
-  color: rgba(240, 231, 216, 0.82) !important;
+.rv-footer-brand {
+  margin: 0;
+  font-family: var(--rv-sans);
+  font-weight: 650;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--rv-cream);
 }
-.footer-revista .text-gray-500,
-.footer-revista .text-gray-600 {
-  color: rgba(240, 231, 216, 0.66) !important;
+.rv-footer-brand span {
+  color: var(--rv-accent-soft);
 }
-.footer-revista .text-cyan-400 {
-  color: var(--rv-accent-soft) !important;
+.rv-footer-tag {
+  margin: 10px 0 0;
+  font-family: var(--rv-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(240, 231, 216, 0.72);
 }
-.footer-revista .border-white\/5 {
-  border-color: rgba(240, 231, 216, 0.14) !important;
+.rv-footer-k {
+  margin: 0 0 14px;
+  font-family: var(--rv-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rv-accent-soft);
 }
-.footer-revista a:hover,
-.footer-revista a.hover\:text-cyan-400:hover {
-  color: var(--rv-accent-soft) !important;
+.rv-footer-list,
+.rv-footer-legal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
 }
-.footer-revista .uppercase {
-  font-family: var(--rv-mono) !important;
-  letter-spacing: 0.1em !important;
+.rv-footer-list {
+  color: rgba(240, 231, 216, 0.84);
+}
+.rv-footer-legal {
+  color: rgba(240, 231, 216, 0.66);
+}
+.rv-footer-list li,
+.rv-footer-legal li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.rv-footer-list svg,
+.rv-footer-legal svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--rv-accent-soft);
+}
+.rv-footer-list a {
+  color: inherit;
+  transition: color 0.16s var(--rv-ease);
+}
+.rv-footer-list a:hover {
+  color: var(--rv-accent-soft);
+}
+.rv-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 22px;
+  font-family: var(--rv-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(240, 231, 216, 0.55);
+}
+.rv-footer-bottom p {
+  margin: 0;
+}
+.rv-footer-bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.rv-footer-bottom a {
+  color: inherit;
+  transition: color 0.16s var(--rv-ease);
+}
+.rv-footer-bottom a:hover {
+  color: var(--rv-accent-soft);
 }
 
 /* ==========================================================================
@@ -223,8 +302,9 @@
 .rv-home a {
   text-decoration: none;
 }
-/* Grano de película sobre la home */
-.rv-home::after {
+/* Grano de película sobre las páginas */
+.rv-home::after,
+.rv-page::after {
   content: '';
   position: fixed;
   inset: 0;
@@ -266,6 +346,7 @@
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--rv-accent-ink);
 }
 .rv-cover .rv-kicker {
   color: var(--rv-accent-soft);
@@ -1016,6 +1097,9 @@
   .rv-wrap {
     width: calc(100% - 48px);
   }
+  .rv-footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
   .rv-cover-grid {
     grid-template-columns: 1fr;
     min-height: 0;
@@ -1059,6 +1143,10 @@
   .rv-nav-inner,
   .rv-wrap {
     width: calc(100% - 40px);
+  }
+  .rv-footer-top {
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
   .rv-cover h1 {
     font-size: clamp(42px, 12.5vw, 62px);

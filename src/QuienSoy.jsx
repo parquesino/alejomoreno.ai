@@ -172,7 +172,7 @@ const MapaExpansion = () => (
 export default function QuienSoy() {
   return (
     <div className="rv-home min-h-screen">
-      <Nav variant="revista" />
+      <Nav />
 
       <header className="rv-cover">
         <div className="rv-cover-grid">
@@ -435,7 +435,7 @@ export default function QuienSoy() {
         </section>
       </main>
 
-      <Footer variant="revista" />
+      <Footer />
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
+import { XCircle } from 'lucide-react';
 import Nav from './Nav';
 import Footer from './Footer';
+import { PillLink } from './components/Rv';
 
 const THESES = [
   {
@@ -47,164 +47,147 @@ const THESES = [
   },
 ];
 
+const PROMISES = [
+  'Una empresa que crece sin depender de ti en la operación',
+  'Procesos, datos y decisiones documentados',
+  'Tecnología propia, no alquilada',
+  'Que el sistema quede en tus manos',
+  'Decirte que no cuando no te conviene',
+];
+
+const NO_PROMISES = [
+  'Facturación garantizada',
+  'Que la IA sustituya a las personas',
+  'Resultados en dos semanas',
+  'Trabajar con quien no puede decidir solo',
+];
+
+const FRONTIER_LOOK = [
+  'Puedes explicar en cinco pasos cómo va un cliente desde que pregunta hasta que paga.',
+  'Todos los servicios del mismo tipo se ejecutan igual.',
+  'Hay una única fuente de verdad.',
+  'Cada rol sabe qué decide y hasta dónde llega.',
+  'Puedes estar un mes fuera y el negocio sigue facturando.',
+  'La IA hace el trabajo de pensar y las reglas hacen el trabajo de ejecutar.',
+];
+
 export default function Manifiesto() {
   return (
-    <div className="tema-editorial min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+    <div className="rv-page">
       <Nav />
 
-      <header className="relative pt-40 pb-16 md:pt-48 md:pb-20 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] -z-10" />
-        <div className="container mx-auto px-6 max-w-3xl relative">
-          <span className="text-xs font-bold tracking-[0.25em] uppercase text-cyan-400">
-            Manifiesto
-          </span>
-          <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight mt-6 mb-6 leading-[1.05]">
+      <header className="rv-masthead">
+        <div className="rv-wrap rv-masthead-inner">
+          <p className="rv-masthead-kicker">Manifiesto</p>
+          <h1>
             Empresas que crecen
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-600">
-              sin dejar de ser tuyas.
-            </span>
+            <em>sin dejar de ser tuyas.</em>
           </h1>
-          <p className="text-lg md:text-xl text-gray-400 leading-relaxed">
+          <p className="rv-masthead-lead">
             Diez tesis sobre por qué la mayoría de las empresas de servicios no escalan, y qué hace
             falta para que lo hagan.
           </p>
-          <div className="mt-8 flex items-center gap-4 text-sm text-gray-500">
+          <div className="rv-masthead-meta">
             <span>Alejo Moreno</span>
-            <span className="w-1 h-1 rounded-full bg-gray-600" />
+            <i />
             <span>Diciembre 2026</span>
-            <span className="w-1 h-1 rounded-full bg-gray-600" />
+            <i />
             <span>8 minutos</span>
           </div>
         </div>
       </header>
 
-      {/* INTRO */}
-      <article className="pb-24">
-        <div className="container mx-auto px-6 max-w-3xl">
-          <div className="space-y-6 text-lg md:text-xl text-gray-300 leading-relaxed font-serif">
-            <p>
-              Durante trece años dirigí empresas donde el conocimiento estaba escrito y los
-              procesos sobrevivían a las personas. Cuando me fui, las cosas siguieron funcionando
-              sin mí. Eso era normal allí.
-            </p>
-            <p>
-              Después construí lo mío, y descubrí lo contrario: la mayoría de las empresas de
-              servicios no funcionan así. Funcionan porque una persona está delante. Y por eso no
-              pueden crecer: cada cliente nuevo le pide más horas a la misma persona.
-            </p>
-            <p className="text-white">
-              Este manifiesto es lo que creo después de haber visto las dos orillas.
-            </p>
-          </div>
-
-          <div className="my-16 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
-
-          {/* TESIS */}
-          <div className="space-y-14">
-            {THESES.map((item, i) => (
-              <div key={item.t} className="grid grid-cols-[auto,1fr] gap-6 md:gap-8">
-                <div className="text-4xl md:text-5xl font-bold text-cyan-500/30 font-serif leading-none pt-1">
-                  {String(i + 1).padStart(2, '0')}
-                </div>
-                <div>
-                  <h2 className="text-xl md:text-2xl font-bold text-white mb-3 leading-snug font-serif">
-                    {item.t}
-                  </h2>
-                  <p className="text-gray-400 leading-relaxed font-serif">{item.d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="my-16 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
-
-          {/* PROMESAS */}
-          <div className="grid md:grid-cols-2 gap-5">
-            <div className="p-7 rounded-2xl border border-cyan-500/25 bg-cyan-500/5">
-              <h3 className="font-bold text-white mb-4">Lo que prometemos</h3>
-              <ul className="space-y-3 text-sm text-gray-300">
-                {[
-                  'Una empresa que crece sin depender de ti en la operación',
-                  'Procesos, datos y decisiones documentados',
-                  'Tecnología propia, no alquilada',
-                  'Que el sistema quede en tus manos',
-                  'Decirte que no cuando no te conviene',
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-3">
-                    <CheckCircle2 size={16} className="text-cyan-400 shrink-0 mt-0.5" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
+      <main>
+        <article className="rv-manifiesto">
+          <div className="rv-wrap">
+            {/* INTRO */}
+            <div className="rv-manifiesto-intro">
+              <p>
+                Durante trece años dirigí empresas donde el conocimiento estaba escrito y los
+                procesos sobrevivían a las personas. Cuando me fui, las cosas siguieron funcionando
+                sin mí. Eso era normal allí.
+              </p>
+              <p>
+                Después construí lo mío, y descubrí lo contrario: la mayoría de las empresas de
+                servicios no funcionan así. Funcionan porque una persona está delante. Y por eso no
+                pueden crecer: cada cliente nuevo le pide más horas a la misma persona.
+              </p>
+              <p>Este manifiesto es lo que creo después de haber visto las dos orillas.</p>
             </div>
-            <div className="p-7 rounded-2xl border border-white/10 bg-slate-900/50">
-              <h3 className="font-bold text-white mb-4">Lo que no prometemos</h3>
-              <ul className="space-y-3 text-sm text-gray-400">
-                {[
-                  'Facturación garantizada',
-                  'Que la IA sustituya a las personas',
-                  'Resultados en dos semanas',
-                  'Trabajar con quien no puede decidir solo',
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-3">
-                    <XCircle size={16} className="text-gray-600 shrink-0 mt-0.5" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
 
-          <div className="my-16 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
-
-          {/* CÓMO SE VE */}
-          <div>
-            <span className="text-xs font-bold tracking-[0.25em] uppercase text-cyan-400">
-              Cómo se ve una Frontier Firm
-            </span>
-            <ol className="mt-8 space-y-4">
-              {[
-                'Puedes explicar en cinco pasos cómo va un cliente desde que pregunta hasta que paga.',
-                'Todos los servicios del mismo tipo se ejecutan igual.',
-                'Hay una única fuente de verdad.',
-                'Cada rol sabe qué decide y hasta dónde llega.',
-                'Puedes estar un mes fuera y el negocio sigue facturando.',
-                'La IA hace el trabajo de pensar y las reglas hacen el trabajo de ejecutar.',
-              ].map((t, i) => (
-                <li key={t} className="flex items-start gap-4 text-gray-300 font-serif leading-relaxed">
-                  <span className="text-cyan-400 font-bold shrink-0">{i + 1}.</span>
-                  {t}
-                </li>
+            {/* TESIS */}
+            <div className="rv-thesis-list">
+              {THESES.map((item, i) => (
+                <section key={item.t} className="rv-thesis">
+                  <div className="n">{String(i + 1).padStart(2, '0')}</div>
+                  <div>
+                    <h2>{item.t}</h2>
+                    <p>{item.d}</p>
+                  </div>
+                </section>
               ))}
-            </ol>
-          </div>
+            </div>
 
-          <div className="my-16 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
+            {/* PROMESAS */}
+            <div className="rv-promises">
+              <div className="rv-card">
+                <h3>Lo que prometemos</h3>
+                <ul>
+                  {PROMISES.map((t) => (
+                    <li key={t}>
+                      <span className="rv-check" aria-hidden="true">
+                        ✓
+                      </span>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rv-no">
+                <h3>Lo que no prometemos</h3>
+                <ul>
+                  {NO_PROMISES.map((t) => (
+                    <li key={t}>
+                      <XCircle size={16} aria-hidden="true" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
-          {/* INVITACIÓN */}
-          <div className="text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-5 font-serif leading-snug">
-              Si has llegado hasta aquí, probablemente tu negocio depende de ti más de lo que te
-              gustaría.
-            </h2>
-            <p className="text-gray-400 leading-relaxed mb-8 max-w-2xl mx-auto">
-              No te voy a decir que sea fácil. Te voy a decir que tiene solución, y que empieza por
-              mirar lo que nadie quiere mirar: dónde se rompe, quién decide qué, y qué pasa cuando
-              tú no estás.
-            </p>
-            <Link
-              to="/frontier-firms#test"
-              className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
-            >
-              Hacer el test: ¿puede tu empresa crecer sin romperse? <ArrowRight size={20} />
-            </Link>
-            <p className="mt-6 text-sm text-gray-500">
-              12 afirmaciones. 2 minutos. Resultado inmediato.
-            </p>
+            {/* CÓMO SE VE */}
+            <section className="rv-see">
+              <p className="rv-kicker">Cómo se ve una Frontier Firm</p>
+              <ol className="rv-see-list">
+                {FRONTIER_LOOK.map((t, i) => (
+                  <li key={t}>
+                    <span className="n">{i + 1}.</span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* INVITACIÓN */}
+            <section className="rv-invite">
+              <h2>
+                Si has llegado hasta aquí, probablemente tu negocio depende de ti más de lo que te
+                gustaría.
+              </h2>
+              <p>
+                No te voy a decir que sea fácil. Te voy a decir que tiene solución, y que empieza
+                por mirar lo que nadie quiere mirar: dónde se rompe, quién decide qué, y qué pasa
+                cuando tú no estás.
+              </p>
+              <PillLink to="/frontier-firms#test" ink>
+                Hacer el test: ¿puede tu empresa crecer sin romperse?
+              </PillLink>
+              <p className="rv-invite-note">12 afirmaciones. 2 minutos. Resultado inmediato.</p>
+            </section>
           </div>
-        </div>
-      </article>
+        </article>
+      </main>
 
       <Footer />
     </div>

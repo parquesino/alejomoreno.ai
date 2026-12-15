@@ -74,32 +74,26 @@ const BANDS = [
   {
     max: 7,
     level: 'Nivel verde',
+    tone: 'green',
     title: 'Lista para escalar',
     desc: 'Tu empresa ya tiene estructura: puede crecer sin que todo pase por ti. Lo que falta no es orden, es aprovecharlo.',
     cta: 'Si quieres el siguiente salto, para que la IA ejecute partes clave de la operación y escalar sin contratar más gente, agenda una charla de 30 minutos y revisamos si aplicas a uno de los 5 Diagnósticos gratuitos.',
-    text: 'text-emerald-400',
-    bar: 'bg-emerald-400',
-    chip: 'bg-emerald-500/10 border-emerald-500/30',
   },
   {
     max: 15,
     level: 'Nivel amarillo',
+    tone: 'amber',
     title: 'Crece a tu costa',
     desc: 'Puede crecer, pero cada cliente nuevo te cuesta más horas de las que tienes. Estás gastando entre 10 y 15 horas a la semana en decisiones repetitivas y propuestas artesanales.',
     cta: 'Estás en el punto exacto para instalar arquitectura operativa antes de quemarte. Aplicas a uno de los 5 Diagnósticos gratuitos (US$750). Reserva tu llamada de encaje de 30 minutos.',
-    text: 'text-amber-400',
-    bar: 'bg-amber-400',
-    chip: 'bg-amber-500/10 border-amber-500/30',
   },
   {
     max: 24,
     level: 'Nivel rojo',
+    tone: 'red',
     title: 'El techo está en la operación',
     desc: 'Todo pasa por ti porque nada está escrito. Meter más clientes o más herramientas ahora mismo solo multiplicaría el caos. No es falta de ambición: es falta de estructura.',
     cta: 'Necesitas ordenar la casa con urgencia. Tienes prioridad para aplicar a uno de los 5 Diagnósticos gratuitos (US$750). Reserva tu llamada de 30 minutos antes de que se llenen los 5 cupos.',
-    text: 'text-rose-400',
-    bar: 'bg-rose-500',
-    chip: 'bg-rose-500/10 border-rose-500/30',
   },
 ];
 
@@ -152,7 +146,7 @@ export default function TestDespacho() {
       `Resultado: ${score}/${max} — ${band.title}`,
       blockScores.map((b) => `${b.name}: ${b.total}/6`).join(' · '),
       '',
-      `Donde más duele: ${focus.name}.`,
+      `Donde más duele: ${focusLabel}.`,
       '',
       'Quiero aplicar a uno de los Diagnósticos gratuitos.',
     ];
@@ -160,141 +154,112 @@ export default function TestDespacho() {
   };
 
   return (
-    <div className="rounded-2xl border border-cyan-500/25 bg-slate-950/70 p-6 md:p-8">
+    <div className="rv-test">
       {!done ? (
         <>
-          <div className="flex items-center justify-between mb-2 gap-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
+          <div className="rv-test-top">
+            <span className="step">
               Afirmación {step + 1} de {total}
             </span>
-            <span className="text-xs text-gray-500 text-right">{BLOCKS[QUESTIONS[step].block]}</span>
+            <span className="block">{BLOCKS[QUESTIONS[step].block]}</span>
           </div>
-          <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden mb-8">
-            <div
-              className="h-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300"
-              style={{ width: `${progress}%` }}
-            />
+          <div className="rv-test-bar" aria-hidden="true">
+            <span style={{ width: `${progress}%` }} />
           </div>
 
-          <h3 className="text-lg md:text-xl font-bold text-white mb-7 leading-snug">
-            {QUESTIONS[step].q}
-          </h3>
+          <h3 className="rv-test-q">{QUESTIONS[step].q}</h3>
 
-          <div className="space-y-3">
-            {SCALE.map((opt) => (
-              <button
-                key={opt.value}
-                onClick={() => choose(opt.value)}
-                className="w-full text-left px-5 py-4 rounded-xl border border-white/10 bg-slate-900/60 hover:border-cyan-500/50 hover:bg-slate-900 transition-all group"
-              >
-                <span className="block text-white font-semibold text-sm md:text-base">
-                  {opt.label}
+          <div className="rv-test-options">
+            {SCALE.map((opt, i) => (
+              <button key={opt.value} className="rv-test-opt" onClick={() => choose(opt.value)}>
+                <span className="idx" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="block text-xs text-gray-500 group-hover:text-gray-400 mt-0.5">
-                  {opt.hint}
+                <span>
+                  <span className="lab">{opt.label}</span>
+                  <span className="hint">{opt.hint}</span>
                 </span>
               </button>
             ))}
           </div>
 
-          <div className="flex items-center justify-between mt-8">
-            <button
-              onClick={back}
-              disabled={step === 0}
-              className={`inline-flex items-center gap-2 text-sm transition-colors ${
-                step === 0 ? 'text-gray-700 cursor-default' : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              <ArrowLeft size={16} /> Atrás
+          <div className="rv-test-nav">
+            <button className="rv-test-back" onClick={back} disabled={step === 0}>
+              <ArrowLeft size={15} /> Atrás
             </button>
-            <span className="text-xs text-gray-600">2 minutos en total</span>
+            <span>2 minutos en total</span>
           </div>
         </>
       ) : (
         <>
-          <div className="text-center mb-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
-              Tu resultado
-            </span>
-            <div className="flex items-end justify-center gap-2 mt-3">
-              <span className={`text-6xl font-bold ${band.text}`}>{score}</span>
-              <span className="text-2xl text-gray-500 mb-2">/{max}</span>
+          <div className="rv-test-result">
+            <span className="k">Tu resultado</span>
+            <div className="rv-test-score">
+              <span className={`big tone-${band.tone}`}>{score}</span>
+              <span className="of">/{max}</span>
             </div>
-            <div
-              className={`inline-block mt-3 px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-widest ${band.chip} ${band.text}`}
-            >
-              {band.level}
-            </div>
-            <h3 className="text-2xl font-bold text-white mt-3">{band.title}</h3>
+            <div className={`rv-test-level tone-${band.tone}`}>{band.level}</div>
+            <h3 className="rv-test-band-title">{band.title}</h3>
           </div>
 
-          <p className="text-sm text-gray-400 leading-relaxed mb-6">{band.desc}</p>
+          <p className="rv-test-desc">{band.desc}</p>
 
-          <div className="space-y-3 mb-6">
-            {blockScores.map((b) => (
-              <div key={b.name}>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-gray-400">{b.name}</span>
-                  <span className="text-gray-500">{b.total}/6</span>
+          <div className="rv-test-blocks">
+            {blockScores.map((b) => {
+              const tone = b.total >= 5 ? 'red' : b.total >= 3 ? 'amber' : 'green';
+              return (
+                <div key={b.name} className="rv-test-blk">
+                  <div className="row">
+                    <span>{b.name}</span>
+                    <span>{b.total}/6</span>
+                  </div>
+                  <div className="bar">
+                    <span
+                      className={`bar-${tone}`}
+                      style={{ width: `${(b.total / 6) * 100}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${
-                      b.total >= 5 ? 'bg-rose-500' : b.total >= 3 ? 'bg-amber-400' : 'bg-emerald-400'
-                    }`}
-                    style={{ width: `${(b.total / 6) * 100}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          <div className="p-4 rounded-xl border border-white/10 bg-slate-900/60 mb-6">
-            <p className="text-sm text-gray-300">
-              {maxBlock === 0 ? (
-                <>
-                  <strong className="text-white">No hay un área crítica.</strong> Ese no es tu
-                  problema.
-                </>
-              ) : (
-                <>
-                  <strong className="text-white">Donde más duele:</strong> {focusLabel}. Ahí
-                  empezaría.
-                </>
-              )}
-            </p>
+          <div className="rv-test-note">
+            {maxBlock === 0 ? (
+              <>
+                <strong>No hay un área crítica.</strong> Ese no es tu problema.
+              </>
+            ) : (
+              <>
+                <strong>Donde más duele:</strong> {focusLabel}. Ahí empezaría.
+              </>
+            )}
           </div>
 
-          <div className="p-4 rounded-xl border border-cyan-500/20 bg-cyan-500/5 mb-6">
-            <p className="text-sm text-gray-300 leading-relaxed">{band.cta}</p>
-          </div>
+          <div className="rv-test-cta">{band.cta}</div>
 
-          <a
-            href={whatsappUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-6 py-4 rounded-full font-bold transition-all"
-          >
-            <MessageCircle size={20} />
-            Enviar mi resultado por WhatsApp
-            <ArrowRight size={18} />
-          </a>
-
-          <Link
-            to="/agenda"
-            className="mt-3 w-full inline-flex items-center justify-center gap-3 border border-white/15 hover:border-cyan-500/50 text-white px-6 py-4 rounded-full font-bold transition-all"
-          >
-            Reservar llamada de 30 min
-          </Link>
-
-          <div className="flex items-center justify-between mt-5">
-            <button
-              onClick={restart}
-              className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors"
+          <div className="rv-test-actions">
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rv-test-main"
             >
+              <MessageCircle size={19} />
+              Enviar mi resultado por WhatsApp
+              <ArrowRight size={17} />
+            </a>
+
+            <Link to="/agenda" className="rv-test-second">
+              Reservar llamada de 30 min
+            </Link>
+          </div>
+
+          <div className="rv-test-foot">
+            <button className="rv-test-restart" onClick={restart}>
               <RotateCcw size={14} /> Repetir
             </button>
-            <span className="text-xs text-gray-600">Sin registro. Sin compromiso.</span>
+            <span>Sin registro. Sin compromiso.</span>
           </div>
         </>
       )}
