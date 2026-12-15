@@ -86,6 +86,89 @@ const STAGE_2 = (
   </>
 );
 
+const MapaExpansion = () => (
+  <svg
+    className="rv-map-svg"
+    viewBox="0 0 1000 560"
+    role="img"
+    aria-labelledby="mapa-expansion-title"
+  >
+    <title id="mapa-expansion-title">
+      Mapa de expansión de Colombian Passport: de Colombia a España, con Panamá en expansión
+    </title>
+
+    {/* Retícula cartográfica */}
+    <g className="rv-map-grid" aria-hidden="true">
+      {[96, 196, 296, 396, 496].map((y) => (
+        <line key={y} x1="24" y1={y} x2="976" y2={y} />
+      ))}
+      {[110, 260, 410, 560, 710, 860].map((x) => (
+        <line key={x} x1={x} y1="24" x2={x} y2="536" />
+      ))}
+    </g>
+
+    {/* Ruta */}
+    <path className="rv-map-route" d="M 164 452 C 192 414, 208 376, 236 338" />
+    <path className="rv-map-route" d="M 236 338 C 340 210, 520 92, 792 128" />
+
+    {/* Marcas de ciudad */}
+    <g aria-hidden="true">
+      {/* Colombia — origen */}
+      <circle cx="164" cy="452" r="13" fill="var(--rv-cream-b)" stroke="var(--rv-ink)" strokeWidth="1.6" />
+      <circle cx="164" cy="452" r="4.5" fill="var(--rv-ink)" />
+      {/* Panamá — en expansión */}
+      <circle
+        cx="236"
+        cy="338"
+        r="22"
+        fill="none"
+        stroke="var(--rv-accent)"
+        strokeWidth="1.4"
+        strokeDasharray="3 6"
+        opacity="0.55"
+      />
+      <circle cx="236" cy="338" r="11" fill="var(--rv-cream-b)" stroke="var(--rv-accent)" strokeWidth="1.6" />
+      <circle cx="236" cy="338" r="4.5" fill="var(--rv-accent)" />
+      {/* España — hoy */}
+      <circle cx="792" cy="128" r="22" fill="none" stroke="var(--rv-accent)" strokeWidth="1.4" opacity="0.45" />
+      <circle cx="792" cy="128" r="12" fill="var(--rv-accent)" />
+      <circle cx="792" cy="128" r="4.8" fill="var(--rv-cream-b)" />
+    </g>
+
+    {/* Rótulos */}
+    <text x="40" y="46" className="rv-map-kicker">
+      Ruta de expansión
+    </text>
+    <text x="754" y="78" textAnchor="end" className="rv-map-city">
+      España
+    </text>
+    <text x="754" y="106" textAnchor="end" className="rv-map-sub">
+      Lugo, Galicia
+    </text>
+    <text x="270" y="348" className="rv-map-city">
+      Panamá
+    </text>
+    <text x="270" y="378" className="rv-map-sub">
+      En expansión
+    </text>
+    <text x="200" y="452" className="rv-map-city">
+      Colombia
+    </text>
+    <text x="200" y="482" className="rv-map-sub">
+      Donde empezó
+    </text>
+
+    {/* Norte */}
+    <g className="rv-map-compass" aria-hidden="true">
+      <line x1="942" y1="92" x2="942" y2="46" />
+      <path d="M 934 56 L 942 42 L 950 56" />
+      <text x="942" y="112" textAnchor="middle" className="rv-map-n">
+        N
+      </text>
+    </g>
+  </svg>
+);
+
 export default function QuienSoy() {
   return (
     <div className="rv-home min-h-screen">
@@ -138,7 +221,6 @@ export default function QuienSoy() {
               />
             </div>
             <div className="rv-shade" aria-hidden="true" />
-            <div className="rv-tag">Empresario · Arquitecto</div>
             <div className="rv-cap">
               <span className="rv-cap-links">
                 <a
@@ -169,7 +251,6 @@ export default function QuienSoy() {
           <div className="rv-wrap">
             <div className="rv-kicker-row">
               <span className="a">01 — El momento</span>
-              <span className="b">Lugo, Galicia</span>
             </div>
             <p className="rv-moment-lead">
               En octubre de 2024 dejé la dirección de Rebold. <em>Era el momento.</em>
@@ -217,9 +298,19 @@ export default function QuienSoy() {
                 <div className="rv-stage-body">
                   <p>
                     Construí el sistema de Colombian Passport: de US$493 al mes a US$14.000 en dos
-                    años, con dos abogadas: una en la dirección y el servicio al cliente, y otra en
-                    la operación. Y fundé alejomoreno.ai para hacer lo mismo con otros negocios.
+                    años. Son dos abogadas: Camila en la dirección y el servicio al cliente, y
+                    Mariangela en la operación. Hoy la firma se expande a España y Panamá. Y fundé
+                    alejomoreno.ai para hacer lo mismo con otros negocios.
                   </p>
+                  <figure className="rv-figure rv-map-figure">
+                    <div className="rv-map-plate">
+                      <MapaExpansion />
+                    </div>
+                    <figcaption>
+                      <b>Fig. 03</b> — Colombian Passport: de Colombia a España, con Panamá en
+                      expansión.
+                    </figcaption>
+                  </figure>
                 </div>
               </div>
             </div>
@@ -250,10 +341,15 @@ export default function QuienSoy() {
                 <div className="l">Casos por persona/mes</div>
               </div>
             </div>
-            <p className="rv-band-note">
-              Colombian Passport. Con dos abogadas: una en la dirección y el servicio al cliente, y
-              otra en la operación.
-            </p>
+            <div className="rv-band-foot">
+              <p className="rv-band-note">
+                Colombian Passport. Dos abogadas: Camila en la dirección y el servicio al cliente, y
+                Mariangela en la operación.
+              </p>
+              <Link to="/frontier-firms#caso" className="rv-band-link">
+                Ver el caso completo <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -299,7 +395,7 @@ export default function QuienSoy() {
                 loading="lazy"
               />
               <figcaption>
-                <b>Fig. 03</b> — Violeta, Simón y Mateo. La energía para seguir creciendo.
+                <b>Fig. 04</b> — Violeta, Simón y Mateo. La energía para seguir creciendo.
               </figcaption>
             </figure>
             <div className="rv-outside-copy">

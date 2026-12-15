@@ -446,22 +446,6 @@
   background: linear-gradient(to right, var(--rv-ink) 0%, rgba(25, 22, 20, 0) 26%),
     linear-gradient(to top, rgba(25, 22, 20, 0.75) 0%, rgba(25, 22, 20, 0) 34%);
 }
-.rv-tag {
-  position: absolute;
-  z-index: 3;
-  top: 24px;
-  right: 24px;
-  padding: 8px 13px 7px;
-  border: 1px solid rgba(240, 231, 216, 0.55);
-  border-radius: 999px;
-  background: rgba(25, 22, 20, 0.35);
-  font-family: var(--rv-mono);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--rv-cream);
-}
 .rv-cap {
   position: absolute;
   z-index: 3;
@@ -691,12 +675,110 @@
   text-transform: uppercase;
   color: var(--rv-on-ink-muted);
 }
+.rv-band-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-top: clamp(28px, 3.5vw, 40px);
+}
 .rv-band-note {
-  margin: clamp(28px, 3.5vw, 40px) 0 0;
+  margin: 0;
   max-width: 70ch;
   font-size: 14px;
   line-height: 1.6;
   color: rgba(240, 231, 216, 0.72);
+}
+.rv-band-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(240, 231, 216, 0.4);
+  font-family: var(--rv-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--rv-cream);
+  transition: color 0.16s var(--rv-ease), border-color 0.16s var(--rv-ease);
+}
+.rv-band-link span {
+  transition: transform 0.16s var(--rv-ease);
+}
+.rv-band-link:hover {
+  color: var(--rv-accent-soft);
+  border-color: var(--rv-accent-soft);
+}
+.rv-band-link:hover span {
+  transform: translateX(3px);
+}
+
+/* Mapa de expansión (etapa Aplico) */
+.rv-map-plate {
+  background: var(--rv-cream-b);
+  border: 1px solid var(--rv-line);
+  border-radius: 4px;
+  padding: clamp(8px, 1.4vw, 20px);
+  overflow: hidden;
+}
+.rv-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rv-map-grid line {
+  stroke: var(--rv-line);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+.rv-map-route {
+  fill: none;
+  stroke: var(--rv-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1 11;
+}
+.rv-map-city {
+  font-family: var(--rv-serif);
+  font-style: italic;
+  font-weight: 480;
+  font-size: 31px;
+  letter-spacing: -0.01em;
+  fill: var(--rv-ink);
+}
+.rv-map-sub {
+  font-family: var(--rv-mono);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--rv-muted);
+}
+.rv-map-kicker {
+  font-family: var(--rv-mono);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: var(--rv-accent-ink);
+}
+.rv-map-compass line,
+.rv-map-compass path {
+  stroke: var(--rv-muted);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.rv-map-n {
+  font-family: var(--rv-mono);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  fill: var(--rv-muted);
 }
 
 /* Lo que aprendí + Cómo trabajo */
@@ -1011,10 +1093,6 @@
   .rv-cap-place {
     display: none;
   }
-  .rv-tag {
-    top: 16px;
-    right: 16px;
-  }
   .rv-moment-lead {
     font-size: clamp(32px, 9vw, 44px);
   }
@@ -1026,5 +1104,17 @@
   }
   .rv-list li {
     grid-template-columns: 28px 1fr;
+  }
+  .rv-map-city {
+    font-size: 44px;
+  }
+  .rv-map-sub {
+    font-size: 26px;
+  }
+  .rv-map-kicker {
+    font-size: 26px;
+  }
+  .rv-map-n {
+    font-size: 22px;
   }
 }
