@@ -6,7 +6,7 @@ export default defineConfig({
   base: '/',
   server: {
     watch: {
-      ignored: ['**/public/videos/**'],
+      ignored: ['**/public/videos/**', '**/public/fonts/**'],
     },
   },
   build: {

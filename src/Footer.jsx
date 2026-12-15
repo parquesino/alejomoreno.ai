@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 import XLogo from './XLogo';
 
-export default function Footer() {
+export default function Footer({ variant = 'default' }) {
   return (
-    <footer className="bg-slate-950 border-t border-white/5 pt-14 pb-8">
+    <footer
+      className={`${variant === 'revista' ? 'footer-revista ' : ''}bg-slate-950 border-t border-white/5 pt-14 pb-8`}
+    >
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="grid md:grid-cols-3 gap-10 mb-10">
           <div>
