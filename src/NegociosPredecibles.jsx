@@ -788,7 +788,7 @@ export default function NegociosPredecibles() {
               ahora vendo.
             </p>
             <Link
-              to="/quien-soy"
+              to="/"
               className="inline-flex items-center gap-2 text-cyan-400 font-semibold hover:text-cyan-300 transition-colors"
             >
               Leer la historia completa <ArrowRight size={18} />

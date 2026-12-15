@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Home from './Home';
 import AIOProposal from './AIOProposal';
 import ExitProposal from './ExitProposal';
@@ -18,12 +18,19 @@ import Blog from './Blog';
 import BlogPost from './BlogPost';
 import Agenda from './Agenda';
 
-// Wrapper para hacer scroll al inicio cada vez que cambia la ruta
+// Wrapper para hacer scroll al inicio (o a la sección con hash) cada vez que cambia la ruta
 const ScrollToTopWrapper = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   React.useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) {
+        el.scrollIntoView({ behavior: 'instant', block: 'start' });
+        return;
+      }
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 
@@ -32,11 +39,12 @@ function App() {
     <Router>
       <ScrollToTopWrapper />
       <Routes>
-        <Route path="/" element={<NegociosPredecibles />} />
+        <Route path="/" element={<QuienSoy />} />
+        <Route path="/frontier-firms" element={<NegociosPredecibles />} />
         <Route path="/inicio-anterior" element={<Home />} />
         <Route path="/servicios" element={<Servicios />} />
         <Route path="/manifiesto" element={<Manifiesto />} />
-        <Route path="/quien-soy" element={<QuienSoy />} />
+        <Route path="/quien-soy" element={<Navigate to="/" replace />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/agenda" element={<Agenda />} />

@@ -12,6 +12,7 @@ if (!fs.existsSync(index)) {
 // Rutas estáticas de la web. Cada una recibe su propio index.html para que
 // GitHub Pages responda 200 (y no 404) al entrar directamente.
 const routes = [
+  'frontier-firms',
   'quien-soy',
   'servicios',
   'manifiesto',

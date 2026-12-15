@@ -90,7 +90,7 @@ export default function Agenda() {
 
           <div className="mt-10 text-center">
             <Link
-              to="/"
+              to="/frontier-firms#test"
               className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-cyan-400 transition-colors"
             >
               Prefiero empezar por el test <ArrowRight size={16} />

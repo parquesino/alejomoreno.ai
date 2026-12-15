@@ -28,19 +28,26 @@ const Logo = () => (
 
 const LINKS = [
   { label: 'Inicio', to: '/' },
-  { label: 'Quién soy', to: '/quien-soy' },
-  { label: 'Servicios', to: '/servicios' },
+  { label: 'Frontier Firms', to: '/frontier-firms' },
+  { label: 'Otros servicios', to: '/servicios' },
   { label: 'Blog', to: '/blog' },
   { label: 'Manifiesto', to: '/manifiesto' },
 ];
+
+const FRONTIER_ALIASES = ['/frontier-firms', '/negocios-predecibles', '/cimientos'];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
+  const isActive = (to) =>
+    to === '/frontier-firms'
+      ? FRONTIER_ALIASES.includes(location.pathname)
+      : location.pathname === to;
+
   const linkClass = (to) =>
     `text-sm font-medium transition-colors ${
-      location.pathname === to ? 'text-cyan-400' : 'text-slate-200 hover:text-cyan-400'
+      isActive(to) ? 'text-cyan-400' : 'text-slate-200 hover:text-cyan-400'
     }`;
 
   return (

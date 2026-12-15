@@ -83,8 +83,11 @@ export default function Footer() {
             <Link to="/" className="hover:text-cyan-400 transition-colors">
               Inicio
             </Link>
+            <Link to="/frontier-firms" className="hover:text-cyan-400 transition-colors">
+              Frontier Firms
+            </Link>
             <Link to="/servicios" className="hover:text-cyan-400 transition-colors">
-              Servicios
+              Otros servicios
             </Link>
             <Link to="/blog" className="hover:text-cyan-400 transition-colors">
               Blog

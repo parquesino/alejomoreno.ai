@@ -200,7 +200,7 @@ export default function BlogPost() {
               Si tu negocio se para cuando tú no estás, el problema no es la IA.
             </p>
             <Link
-              to="/"
+              to="/frontier-firms#test"
               className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
             >
               Hacer el test <ArrowRight size={20} />

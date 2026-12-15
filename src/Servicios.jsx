@@ -77,7 +77,7 @@ export default function Servicios() {
       <header className="relative pt-40 pb-16 md:pt-48 md:pb-20 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] -z-10" />
         <div className="container mx-auto px-6 max-w-4xl relative">
-          <Eyebrow>Servicios</Eyebrow>
+          <Eyebrow>Otros servicios</Eyebrow>
           <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight mb-6 leading-tight">
             No vendo piezas sueltas.
             <br />
@@ -279,7 +279,7 @@ export default function Servicios() {
           </p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
             <Link
-              to="/"
+              to="/frontier-firms#test"
               className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
             >
               Hacer el test (2 minutos) <ArrowRight size={20} />

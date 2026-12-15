@@ -194,7 +194,7 @@ export default function Manifiesto() {
               tú no estás.
             </p>
             <Link
-              to="/"
+              to="/frontier-firms#test"
               className="inline-flex items-center justify-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold transition-all"
             >
               Hacer el test: ¿puede tu empresa crecer sin romperse? <ArrowRight size={20} />
