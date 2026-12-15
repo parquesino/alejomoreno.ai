@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup B · Revista de autor — alejomoreno.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f0e7d8;
+    --cream-b: #f8f2e8;
+    --ink: #191614;
+    --ink-2: #24201c;
+    --accent: #d0452b;
+    --accent-2: #e8795c;
+    --accent-ink: #a6331f;
+    --olive: #6d7550;
+    --muted: #6c6358;
+    --line: rgba(25, 22, 20, .16);
+    --f-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --f-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --f-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --max: 1280px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--accent); color: var(--cream-b); }
+
+  /* Grano de película */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: .3;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+  }
+
+  .wrap { width: min(var(--max), 100% - 96px); margin-inline: auto; }
+
+  .mono {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* ============ PORTADA ============ */
+  .cover { position: relative; background: var(--ink); color: var(--cream); overflow: hidden; }
+  .cover-top {
+    position: relative;
+    z-index: 3;
+    width: min(var(--max), 100% - 96px);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(240, 231, 216, .16);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    font-size: 15px;
+    letter-spacing: .05em;
+    white-space: nowrap;
+  }
+  .brand svg { color: var(--accent-2); flex: none; }
+  .brand .ai { color: var(--accent-2); }
+  .brand small {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 9.5px;
+    letter-spacing: .12em;
+    color: rgba(240, 231, 216, .55);
+    border-left: 1px solid rgba(240, 231, 216, .25);
+    padding-left: 12px;
+    margin-left: 4px;
+    line-height: 1.5;
+  }
+  .cover-nav { display: flex; gap: 28px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+  .cover-nav a { color: rgba(240, 231, 216, .62); transition: color .16s var(--ease); }
+  .cover-nav a:hover { color: var(--cream); }
+  .cover-nav a.on { color: var(--accent-2); }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr);
+    align-items: stretch;
+    min-height: 720px;
+  }
+  .cover-copy {
+    position: relative;
+    z-index: 2;
+    padding-top: clamp(44px, 6vw, 78px);
+    padding-bottom: 56px;
+    padding-left: max(48px, calc((100vw - var(--max)) / 2));
+    padding-right: clamp(32px, 4vw, 64px);
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 28px;
+    color: var(--accent-2);
+    font-size: 11px;
+  }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: var(--accent-2); flex: none; }
+
+  h1 {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-optical-sizing: auto;
+    font-weight: 560;
+    font-size: clamp(48px, 6.3vw, 94px);
+    line-height: .95;
+    letter-spacing: -.03em;
+    color: var(--cream);
+    text-wrap: balance;
+  }
+  h1 em {
+    display: block;
+    font-style: italic;
+    font-weight: 480;
+    color: var(--accent-2);
+    letter-spacing: -.025em;
+  }
+  .lead {
+    margin: 30px 0 0;
+    max-width: 46ch;
+    font-size: 18px;
+    line-height: 1.65;
+    color: rgba(240, 231, 216, .78);
+    text-wrap: pretty;
+  }
+  .lead b { color: var(--cream); font-weight: 500; white-space: nowrap; }
+
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 28px; margin-top: 34px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 8px 8px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background .2s var(--ease);
+  }
+  .pill .arr {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    display: grid;
+    place-items: center;
+    transition: transform .2s var(--ease), background .2s var(--ease);
+  }
+  .pill:hover { background: var(--cream-b); }
+  .pill:hover .arr { background: var(--accent); transform: translateX(2px); }
+  .link-cream {
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 500;
+    opacity: .82;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(240, 231, 216, .4);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity .16s var(--ease), border-color .16s var(--ease);
+  }
+  .link-cream:hover { opacity: 1; border-color: var(--accent-2); }
+
+  .cover-proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 40px;
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(240, 231, 216, .2);
+    max-width: 560px;
+  }
+  .cover-proof .v {
+    font-family: var(--f-serif);
+    font-weight: 560;
+    font-size: clamp(28px, 2.6vw, 36px);
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  .cover-proof .v:first-child { color: var(--accent-2); }
+  .cover-proof .l {
+    margin-top: 8px;
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: rgba(240, 231, 216, .52);
+    line-height: 1.5;
+    max-width: 16ch;
+  }
+
+  .cover-visual { position: relative; min-height: 480px; }
+  .cover-visual::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: clamp(210px, 23vw, 330px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+    top: 58%;
+    left: -7%;
+  }
+  .cover-visual .photo-wrap { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+  .cover-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 16%;
+    filter: grayscale(1) sepia(.18) contrast(1.07) brightness(.9);
+  }
+  .cover-visual .shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to right, var(--ink) 0%, rgba(25, 22, 20, 0) 26%),
+                linear-gradient(to top, rgba(25, 22, 20, .75) 0%, rgba(25, 22, 20, 0) 34%);
+  }
+  .cover-visual .tag {
+    position: absolute;
+    z-index: 3;
+    top: 24px;
+    right: 24px;
+    border: 1px solid rgba(240, 231, 216, .55);
+    color: var(--cream);
+    padding: 8px 13px 7px;
+    border-radius: 999px;
+    background: rgba(25, 22, 20, .35);
+    font-size: 9.5px;
+  }
+  .cover-visual .cap {
+    position: absolute;
+    z-index: 3;
+    left: 26px;
+    right: 26px;
+    bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(240, 231, 216, .72);
+  }
+  .cover-visual .cap b { color: var(--accent-2); font-weight: 500; }
+
+  /* ============ CASO ============ */
+  .case { padding-top: clamp(64px, 8vw, 104px); }
+  .case-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+    font-size: 11px;
+  }
+  .case-kicker .a { color: var(--accent-ink); }
+  .case-kicker .b { color: var(--muted); }
+
+  .case-head {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 24px 56px;
+    align-items: end;
+    margin-top: clamp(32px, 4vw, 52px);
+  }
+  .big-num {
+    font-family: var(--f-serif);
+    font-weight: 600;
+    font-size: clamp(120px, 15.5vw, 216px);
+    line-height: .76;
+    letter-spacing: -.05em;
+    color: var(--accent);
+    font-optical-sizing: auto;
+  }
+  .big-num-label {
+    margin-top: 22px;
+    max-width: 22ch;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .case-head h2 {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-weight: 580;
+    font-size: clamp(38px, 5.1vw, 70px);
+    line-height: .98;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+  .case-head .sub {
+    margin: 16px 0 0;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 420;
+    font-size: clamp(22px, 2.4vw, 33px);
+    line-height: 1.18;
+    letter-spacing: -.015em;
+    color: var(--accent);
+    text-wrap: balance;
+  }
+
+  .media-row { position: relative; margin-top: clamp(40px, 5vw, 64px); }
+  .shot {
+    width: 84%;
+    margin-left: auto;
+    background: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    transform: rotate(-.6deg);
+    box-shadow: 0 36px 70px -46px rgba(25, 22, 20, .55), 0 2px 0 rgba(25, 22, 20, .05);
+  }
+  .shot .bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 2px 3px 10px;
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .shot .bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .shot .bar span { margin-left: 6px; }
+  .shot img { width: 100%; border: 1px solid rgba(25, 22, 20, .08); }
+
+  .pull {
+    position: absolute;
+    left: 0;
+    bottom: 76px;
+    width: min(380px, 39%);
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px 30px 26px;
+    border-radius: 4px;
+    box-shadow: 0 30px 60px -34px rgba(25, 22, 20, .7);
+    z-index: 2;
+  }
+  .pull .mark {
+    font-family: var(--f-serif);
+    font-size: 48px;
+    line-height: .6;
+    color: var(--accent-2);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .pull p {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 420;
+    font-size: clamp(19px, 1.8vw, 24px);
+    line-height: 1.3;
+    letter-spacing: -.005em;
+    color: var(--cream);
+    text-wrap: pretty;
+  }
+  .pull cite {
+    display: block;
+    margin-top: 16px;
+    font-style: normal;
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(240, 231, 216, .55);
+  }
+
+  .figcap {
+    margin: 18px 0 0;
+    text-align: right;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .figcap b { color: var(--accent-ink); font-weight: 500; }
+
+  .story-row {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 32px clamp(40px, 6vw, 88px);
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+  .story p {
+    margin: 0 0 18px;
+    max-width: 62ch;
+    font-size: 17.5px;
+    line-height: 1.68;
+    color: #3b352f;
+  }
+  .story > p:first-child {
+    font-size: clamp(20px, 1.7vw, 23px);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .story strong { color: var(--ink); font-weight: 600; }
+  .story .mark { background: linear-gradient(transparent 62%, rgba(208, 69, 43, .22) 62%); padding: 0 1px; }
+
+  .side { border-top: 1px solid var(--ink); padding-top: 16px; }
+  .side .k { color: var(--accent-ink); font-size: 10.5px; margin-bottom: 4px; }
+  .side-item {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 8px 12px;
+    padding: 17px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .side-item .n { font-family: var(--f-mono); font-size: 10.5px; color: var(--accent-ink); padding-top: 5px; letter-spacing: .04em; }
+  .side-item h4 {
+    margin: 0 0 4px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 480;
+    font-size: 22px;
+    line-height: 1.18;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .side-item p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+  /* Banda de métricas a sangre */
+  .band { margin-top: clamp(56px, 7vw, 92px); background: var(--ink); color: var(--cream); padding: clamp(40px, 5vw, 62px) 0; }
+  .band-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .band-grid > div { padding: 4px 26px 4px 0; }
+  .band-grid > div + div { border-left: 1px solid rgba(240, 231, 216, .18); padding-left: 26px; }
+  .band .v {
+    font-family: var(--f-serif);
+    font-weight: 560;
+    font-size: clamp(32px, 3.9vw, 56px);
+    line-height: 1;
+    letter-spacing: -.025em;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  .band-grid > div:first-child .v { color: var(--accent-2); }
+  .band .l {
+    margin-top: 12px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: rgba(240, 231, 216, .55);
+  }
+  .band .s { margin-top: 5px; font-size: 13.5px; color: rgba(240, 231, 216, .74); }
+
+  /* Nota de autor */
+  .author-note { padding: clamp(56px, 7vw, 92px) 0; }
+  .author-note .inner { max-width: 880px; margin-inline: auto; text-align: center; }
+  .author-note .k { color: var(--accent-ink); margin-bottom: 18px; }
+  .author-note p {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 430;
+    font-size: clamp(24px, 3.1vw, 39px);
+    line-height: 1.28;
+    letter-spacing: -.015em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .author-note .mark {
+    background: linear-gradient(transparent 64%, rgba(208, 69, 43, .24) 64%);
+    padding: 0 2px;
+  }
+  .author-note .star { color: var(--accent); font-style: normal; }
+
+  .end { border-top: 1px solid var(--line); padding: 24px 0 32px; }
+  .end .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 32px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .end b { color: var(--ink); font-weight: 500; }
+
+  /* Entrada */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise 1s var(--ease) both; }
+    .d1 { animation-delay: .06s; }
+    .d2 { animation-delay: .15s; }
+    .d3 { animation-delay: .24s; }
+    .d4 { animation-delay: .33s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .brand small { display: none; }
+    .cover-grid { min-height: 640px; }
+    .case-head { grid-template-columns: 1fr; align-items: start; gap: 16px; }
+    .big-num { font-size: clamp(110px, 22vw, 170px); }
+    .big-num-label { margin-top: 14px; max-width: none; }
+  }
+  @media (max-width: 900px) {
+    .wrap, .cover-top { width: calc(100% - 48px); }
+    .cover-nav { display: none; }
+    .cover-grid { grid-template-columns: 1fr; min-height: 0; }
+    .cover-copy { padding: 40px 24px 36px; }
+    .cover-visual { height: 460px; }
+    .cover-visual::before { left: -70px; top: 12%; width: 220px; }
+    .media-row { display: flex; flex-direction: column; gap: 24px; }
+    .shot { width: 100%; margin: 0; transform: none; }
+    .pull { position: static; width: min(420px, 100%); }
+    .figcap { text-align: left; }
+    .story-row { grid-template-columns: 1fr; }
+    .band-grid { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+    .band-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .band-grid > div { padding-right: 14px; }
+  }
+  @media (max-width: 600px) {
+    .cover-top { padding: 14px 0; }
+    h1 { font-size: clamp(42px, 12.5vw, 62px); }
+    .lead { font-size: 16.5px; }
+    .cover-proof { gap: 16px 26px; }
+    .cover-proof .v { font-size: 28px; }
+    .cover-visual { height: 380px; }
+    .cover-visual .cap { left: 16px; right: 16px; font-size: 8.5px; }
+    .case-head h2 { font-size: clamp(32px, 9.5vw, 46px); }
+    .case-head .sub { font-size: 21px; }
+    .band-grid .v { font-size: 30px; }
+    .band-grid > div { padding-right: 10px; }
+    .band-grid > div + div { padding-left: 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="cover-top">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true">
+          <path d="M50 10 L85 90 L70 90 L50 40 L30 90 L15 90 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="15" r="5" fill="currentColor"/>
+        </svg>
+        <span>ALEJO MORENO<span class="ai">.ai</span></span>
+        <small>Arquitecto de<br>Frontier Firms</small>
+      </a>
+      <nav class="cover-nav" aria-label="Navegación">
+        <a href="#" class="on">Inicio</a>
+        <a href="#caso">Frontier Firms</a>
+        <a href="#caso">Otros servicios</a>
+        <a href="#caso">Blog</a>
+        <a href="#caso">Manifiesto</a>
+      </nav>
+    </div>
+
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <p class="kicker mono rise">Perfil · Nº 01 — 2026</p>
+        <h1 class="rise d1">
+          No soy un consultor de IA.
+          <em>Soy un empresario que dirige con ella.</em>
+        </h1>
+        <p class="lead rise d2">
+          Fundé una empresa de software en 2003. Dirigí una compañía de más de 100 personas.
+          En 2024 lo dejé para construir, con mi mujer, una de dos. Colombian Passport pasó de
+          <b>US$493</b> a <b>US$14.000</b> al mes con el sistema que hoy instalo en empresas de
+          servicios.
+        </p>
+        <div class="cta-row rise d3">
+          <a class="pill" href="#caso">
+            Hablemos 30 minutos
+            <span class="arr" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="link-cream" href="#caso">Ver el método ↗</a>
+        </div>
+
+        <div class="cover-proof rise d4">
+          <div>
+            <div class="v">US$159.284</div>
+            <div class="l">Acumulado en 24 meses</div>
+          </div>
+          <div>
+            <div class="v">64</div>
+            <div class="l">Casos por persona al mes</div>
+          </div>
+          <div>
+            <div class="v">90</div>
+            <div class="l">Automatizaciones en producción</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-visual" aria-label="Retrato de Alejo Moreno">
+        <div class="photo-wrap">
+          <img src="/alejo-retrato.jpg" alt="Alejo Moreno" width="1024" height="1280">
+        </div>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="tag mono">Empresario · Arquitecto</div>
+        <div class="cap">
+          <span><b>Fig. 01</b> — Retrato</span>
+          <span>Lugo, 2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="caso">
+    <section class="case">
+      <div class="wrap">
+        <div class="case-kicker mono">
+          <span class="a">Expediente 01 — Caso real de una Frontier Firm</span>
+          <span class="b">Colombian Passport · Firma de inmigración · 2024—2026</span>
+        </div>
+
+        <div class="case-head">
+          <div>
+            <div class="big-num">28x</div>
+            <p class="big-num-label">veces su facturación mensual en dos años. Sin equipo nuevo. Sin oficina.</p>
+          </div>
+          <div>
+            <h2>De US$493 al mes a US$14.000.</h2>
+            <p class="sub">Empezó sola, sin equipo y sin oficina.</p>
+          </div>
+        </div>
+
+        <div class="media-row">
+          <div class="shot">
+            <div class="bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span>SOFI · Lawyer Area · Vista completa del panel</span>
+            </div>
+            <img src="/sofi2-dashboard.png" alt="Panel de operación de SOFI, vista completa" width="1920" height="941" loading="lazy">
+          </div>
+          <aside class="pull">
+            <span class="mark" aria-hidden="true">“</span>
+            <p>Pensaba resolverlo con ChatGPT y me rechazaron. Con Camila lo conseguí.</p>
+            <cite>Robin Criel · Reseña de Google</cite>
+          </aside>
+          <p class="figcap">
+            <b>Fig. 02</b> — Panel de operación de SOFI. Captura completa.<br>
+            Los nombres de clientes son ficticios.
+          </p>
+        </div>
+
+        <div class="story-row">
+          <div class="story">
+            <p>
+              Camila Ocampo es abogada de inmigración. Montó Colombian Passport, su propia firma, y
+              en octubre de 2024 cada caso era artesanal: documentos por correo, propuestas
+              reescritas, precios decididos bajo presión y todo el conocimiento en su cabeza.
+            </p>
+            <p>
+              Durante los primeros meses <strong>no tocamos la IA</strong>. Se ordenó el negocio:
+              una base de datos como fuente única de verdad, carpetas, scripts de correo, respuestas
+              tipo, catálogo, plantillas y flujos.
+            </p>
+            <p>
+              Después construimos <strong>SOFI</strong>, el sistema que cubre la cadena completa del
+              caso. Y solo al final llegó la IA: agentes de SEO, de SEM, un copiloto y un agente de
+              correo. <span class="mark">Ninguno en el centro.</span>
+            </p>
+          </div>
+
+          <aside class="side">
+            <div class="k mono">Lo que se hizo, en orden</div>
+            <div class="side-item">
+              <span class="n">01</span>
+              <div>
+                <h4>Ordenar</h4>
+                <p>Una base de datos como fuente única de verdad. Carpetas, flujos, catálogo y respuestas tipo.</p>
+              </div>
+            </div>
+            <div class="side-item">
+              <span class="n">02</span>
+              <div>
+                <h4>Construir SOFI</h4>
+                <p>El sistema que cubre la cadena completa del caso, de la consulta a la factura.</p>
+              </div>
+            </div>
+            <div class="side-item">
+              <span class="n">03</span>
+              <div>
+                <h4>La IA, al final</h4>
+                <p>Agentes de SEO y SEM, un copiloto y un agente de correo. Ninguno en el centro.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Resultados en cifras">
+      <div class="wrap">
+        <div class="band-grid">
+          <div>
+            <div class="v">US$159.284</div>
+            <div class="l">En 24 meses</div>
+            <div class="s">633 pedidos</div>
+          </div>
+          <div>
+            <div class="v">+137%</div>
+            <div class="l">Interanual</div>
+            <div class="s">ene–sep 2026 vs. 2025</div>
+          </div>
+          <div>
+            <div class="v">64</div>
+            <div class="l">Casos por persona</div>
+            <div class="s">antes 18 al mes</div>
+          </div>
+          <div>
+            <div class="v">90</div>
+            <div class="l">Automatizaciones</div>
+            <div class="s">3× capacidad · 5,0 en Google</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="author-note">
+      <div class="wrap">
+        <div class="inner">
+          <div class="k mono"><span class="star">✳</span> Nota de autor</div>
+          <p>
+            Sí, es mi mujer. Por eso pongo los números y el sistema a la vista:
+            para que lo juzgues tú, <span class="mark">no mi apellido</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <div class="wrap">
+      <span><b>Mockup B</b> — Revista de autor</span>
+      <span>Fraunces · Geist · Geist Mono</span>
+      <span>Siguiente sección propuesta: <b>La categoría</b></span>
+    </div>
+  </footer>
+
+</body>
+</html>

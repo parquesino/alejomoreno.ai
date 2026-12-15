@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A · Monografía técnica — alejomoreno.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2ede3;
+    --paper-b: #faf7f1;
+    --paper-d: #e7dfd0;
+    --ink: #14181d;
+    --ink-soft: #2e333b;
+    --stamp: #bf3a2b;
+    --stamp-d: #9a2c20;
+    --stamp-l: #e06a52;
+    --blue: #2a4a6b;
+    --olive: #6e7b50;
+    --muted: #5e5d56;
+    --rule: #cfc6b5;
+    --f-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --f-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --f-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--stamp); color: var(--paper-b); }
+
+  /* Grano de papel */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: .32;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+
+  .wrap {
+    width: min(1240px, 100% - 96px);
+    margin-inline: auto;
+  }
+
+  .mono {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  /* Cabecera */
+  .topbar {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    font-size: 15px;
+    letter-spacing: .05em;
+    white-space: nowrap;
+  }
+  .brand svg { color: var(--stamp); flex: none; }
+  .brand .ai { color: var(--stamp); }
+  .brand small {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 9.5px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    border-left: 1px solid var(--rule);
+    padding-left: 12px;
+    margin-left: 4px;
+    line-height: 1.5;
+  }
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .topnav a { color: var(--muted); transition: color .16s var(--ease); }
+  .topnav a:hover { color: var(--ink); }
+  .topnav a.on { color: var(--stamp); position: relative; }
+  .topnav a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--stamp); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 0 0 0;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(42, 74, 107, .075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(42, 74, 107, .075) 1px, transparent 1px);
+    background-size: 88px 88px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .meta-tag { color: var(--stamp); }
+  .meta-coord { color: var(--muted); font-size: 10.5px; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(36px, 5vw, 84px);
+    align-items: start;
+    padding-top: clamp(36px, 5vw, 68px);
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--stamp);
+    margin: 0 0 26px;
+    font-size: 11px;
+  }
+  .kicker::before { content: ""; width: 26px; height: 1px; background: var(--stamp); flex: none; }
+
+  h1 {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(46px, 6.2vw, 82px);
+    line-height: .98;
+    letter-spacing: -.028em;
+    text-wrap: balance;
+  }
+  h1 span { color: var(--stamp); display: block; }
+
+  .lead {
+    margin: 30px 0 0;
+    max-width: 53ch;
+    font-size: 18.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .lead b {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: .88em;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    border-radius: 2px;
+    background: var(--stamp);
+    color: var(--paper-b);
+    font-family: var(--f-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .005em;
+    border: 1px solid var(--stamp-d);
+    transition: background .16s var(--ease), transform .16s var(--ease);
+  }
+  .btn:hover { background: var(--stamp-d); }
+  .btn svg { transition: transform .16s var(--ease); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 2px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background .16s var(--ease), color .16s var(--ease);
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  .ledger {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .ledger > div { padding: 18px 18px 16px 0; }
+  .ledger > div + div { border-left: 1px solid var(--rule); padding-left: 18px; }
+  .ledger .caption {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--rule);
+    padding: 8px 0 7px;
+    color: var(--muted);
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ledger .v {
+    font-family: var(--f-serif);
+    font-weight: 600;
+    font-size: clamp(26px, 2.7vw, 36px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .ledger .l {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.45;
+    max-width: 17ch;
+  }
+
+  /* Retrato */
+  .portrait { position: relative; margin: 14px 0 0; padding: 0 12px 12px 0; }
+  .portrait .crop { position: relative; }
+  .portrait .crop::before,
+  .portrait .crop::after,
+  .portrait .marks::before,
+  .portrait .marks::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 0 solid var(--ink);
+    z-index: 2;
+  }
+  .portrait .crop::before { top: -12px; left: -12px; border-top-width: 1px; border-left-width: 1px; }
+  .portrait .crop::after { top: -12px; right: -12px; border-top-width: 1px; border-right-width: 1px; }
+  .portrait .marks::before { bottom: -12px; left: -12px; border-bottom-width: 1px; border-left-width: 1px; }
+  .portrait .marks::after { bottom: -12px; right: -12px; border-bottom-width: 1px; border-right-width: 1px; }
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 17%;
+    filter: grayscale(1) contrast(1.08) brightness(.97);
+    background: var(--ink);
+  }
+  .portrait .scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, transparent 70%, rgba(20, 24, 29, .35)),
+      repeating-linear-gradient(to bottom, rgba(250, 247, 241, .035) 0 1px, transparent 1px 4px);
+  }
+  .portrait figcaption {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-top: 14px;
+    padding-right: 12px;
+    color: var(--muted);
+    font-family: var(--f-mono);
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .portrait figcaption b { color: var(--stamp); font-weight: 500; white-space: nowrap; }
+  .seal {
+    position: absolute;
+    right: -4px;
+    bottom: 44px;
+    transform: rotate(-4deg);
+    background: var(--paper-b);
+    border: 2px solid var(--stamp);
+    color: var(--stamp);
+    padding: 8px 11px 7px;
+    font-family: var(--f-mono);
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-align: center;
+    box-shadow: 2px 3px 0 rgba(20, 24, 29, .12);
+    z-index: 3;
+  }
+
+  /* Línea de vida */
+  .timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding: 13px 0 15px;
+    border-top: 1px solid var(--ink);
+    color: var(--muted);
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+  }
+  .timeline span b { color: var(--ink); font-weight: 500; }
+  .timeline span { white-space: nowrap; }
+
+  /* Caso */
+  .case {
+    position: relative;
+    margin-top: clamp(56px, 7vw, 96px);
+    background: var(--ink);
+    color: var(--on-ink, #f2ede3);
+    padding: clamp(56px, 7vw, 96px) 0 clamp(52px, 6vw, 84px);
+    overflow: hidden;
+  }
+  .case::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(250, 247, 241, .04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(250, 247, 241, .04) 1px, transparent 1px);
+    background-size: 88px 88px;
+  }
+  .case .wrap { position: relative; z-index: 1; }
+  .case .meta-row { border-color: rgba(242, 237, 227, .22); }
+  .case .meta-tag { color: var(--stamp-l); }
+  .case .meta-coord { color: rgba(242, 237, 227, .55); }
+
+  .case-head {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 24px 48px;
+    align-items: end;
+    padding-top: clamp(28px, 4vw, 48px);
+  }
+  .case-head h2 {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-weight: 600;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1;
+    letter-spacing: -.025em;
+    color: var(--paper);
+    text-wrap: balance;
+  }
+  .case-sub {
+    margin: 0 0 6px;
+    font-family: var(--f-serif);
+    font-size: clamp(20px, 2vw, 27px);
+    line-height: 1.22;
+    letter-spacing: -.01em;
+    color: var(--stamp-l);
+    text-wrap: balance;
+  }
+
+  .case-body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    margin-top: clamp(36px, 4.5vw, 56px);
+  }
+  .story { color: rgba(242, 237, 227, .78); font-size: 16.5px; line-height: 1.68; }
+  .story p { margin: 0 0 16px; max-width: 54ch; }
+  .story strong { color: var(--paper); font-weight: 600; }
+
+  .quote {
+    margin: 30px 0 0;
+    padding: 2px 0 2px 20px;
+    border-left: 2px solid var(--stamp-l);
+  }
+  .quote p {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.35;
+    letter-spacing: -.005em;
+    color: var(--paper);
+  }
+  .quote cite {
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: rgba(242, 237, 227, .55);
+  }
+
+  .plate {
+    background: var(--paper-b);
+    padding: 10px 10px 0;
+    border-radius: 2px;
+    box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .65);
+  }
+  .plate .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 2px 10px;
+    color: var(--muted);
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .plate .bar i {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--rule);
+    display: inline-block;
+    flex: none;
+  }
+  .plate .bar span { margin-left: 6px; }
+  .plate img { width: 100%; border: 1px solid rgba(20, 24, 29, .1); }
+  .case-figure { margin: 0; }
+  .case-figure figcaption {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-top: 14px;
+    color: rgba(242, 237, 227, .55);
+    font-family: var(--f-mono);
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .case-figure figcaption b { color: var(--stamp-l); font-weight: 500; white-space: nowrap; }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: clamp(44px, 5vw, 68px);
+    border-top: 1px solid rgba(242, 237, 227, .3);
+    border-bottom: 1px solid rgba(242, 237, 227, .3);
+  }
+  .metrics > div { padding: 20px 22px 20px 0; }
+  .metrics > div + div { border-left: 1px solid rgba(242, 237, 227, .17); padding-left: 22px; }
+  .metrics .v {
+    font-family: var(--f-serif);
+    font-weight: 600;
+    font-size: clamp(34px, 3.7vw, 50px);
+    line-height: 1;
+    letter-spacing: -.025em;
+    color: var(--paper);
+    white-space: nowrap;
+  }
+  .metrics > div:first-child .v { color: var(--stamp-l); }
+  .metrics .l {
+    margin-top: 10px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: rgba(242, 237, 227, .55);
+  }
+  .metrics .s {
+    margin-top: 5px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: rgba(242, 237, 227, .82);
+  }
+
+  .case-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px 48px;
+    align-items: center;
+    margin-top: 28px;
+  }
+  .case-foot .behind {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    line-height: 1.7;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: rgba(242, 237, 227, .62);
+  }
+  .case-foot .behind b { color: var(--paper); font-weight: 500; }
+  .note {
+    position: relative;
+    background: var(--paper-b);
+    color: var(--ink);
+    border-left: 3px solid var(--stamp);
+    padding: 16px 20px 17px;
+    border-radius: 2px;
+    box-shadow: 0 18px 36px -24px rgba(0, 0, 0, .6);
+  }
+  .note .k { color: var(--stamp); font-size: 9.5px; margin-bottom: 6px; }
+  .note p {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 16.5px;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  /* Pie */
+  .end {
+    padding: 26px 0 34px;
+  }
+  .end .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    color: var(--muted);
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .end b { color: var(--ink); font-weight: 500; }
+
+  /* Entrada */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise .9s var(--ease) both; }
+    .d1 { animation-delay: .05s; }
+    .d2 { animation-delay: .13s; }
+    .d3 { animation-delay: .21s; }
+    .d4 { animation-delay: .29s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .wrap { width: min(1240px, 100% - 64px); }
+    .brand small { display: none; }
+    .case-head { grid-template-columns: 1fr; align-items: start; gap: 16px; }
+    .case-sub { margin: 0; }
+  }
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; row-gap: 44px; }
+    .portrait { max-width: 460px; width: calc(100% - 12px); margin-top: 0; }
+    .case-body { grid-template-columns: 1fr; }
+    .case-foot { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metrics > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .metrics > div:nth-child(n + 3) { border-top: 1px solid rgba(242, 237, 227, .17); }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 40px); }
+    .topnav { display: none; }
+    .meta-coord { display: none; }
+    h1 { font-size: clamp(40px, 11.5vw, 56px); }
+    .lead { font-size: 17px; }
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div + div { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; }
+    .ledger .v { font-size: 30px; }
+    .ledger .l { max-width: none; }
+    .seal { right: 0; bottom: 38px; }
+    .case-head h2 { font-size: clamp(34px, 10vw, 46px); }
+    .case-sub { font-size: 20px; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .metrics > div { padding: 16px 12px 16px 0; }
+    .metrics > div + div { padding-left: 14px; }
+    .metrics > div:nth-child(3) { padding-left: 0; }
+    .metrics .v { font-size: 32px; }
+    .timeline { font-size: 9.5px; gap: 8px 18px; }
+    .timeline span { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true">
+          <path d="M50 10 L85 90 L70 90 L50 40 L30 90 L15 90 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="15" r="5" fill="currentColor"/>
+        </svg>
+        <span>ALEJO MORENO<span class="ai">.ai</span></span>
+        <small>Arquitecto de<br>Frontier Firms</small>
+      </a>
+      <nav class="topnav" aria-label="Navegación">
+        <a href="#" class="on">Inicio</a>
+        <a href="#caso">Frontier Firms</a>
+        <a href="#caso">Otros servicios</a>
+        <a href="#caso">Blog</a>
+        <a href="#caso">Manifiesto</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="meta-row mono rise">
+        <span class="meta-tag">§ 01 — Quién soy</span>
+        <span class="meta-coord">Lugo, Galicia · 42.98° N, 7.55° W</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker mono rise d1">Empresario · Arquitecto de Frontier Firms</p>
+          <h1 class="rise d1">
+            No soy un consultor de IA.
+            <span>Soy un empresario que dirige con ella.</span>
+          </h1>
+          <p class="lead rise d2">
+            Fundé una empresa de software en 2003. Dirigí una compañía de más de 100 personas.
+            En 2024 lo dejé para construir, con mi mujer, una de dos. Colombian Passport pasó de
+            <b>US$493</b> a <b>US$14.000</b> al mes con el sistema que hoy instalo en empresas de
+            servicios.
+          </p>
+          <div class="actions rise d3">
+            <a class="btn" href="#caso">
+              Hablemos 30 minutos
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn-ghost" href="#caso">Ver el método</a>
+          </div>
+
+          <div class="ledger rise d4" aria-label="Resultados de Colombian Passport">
+            <div class="caption mono">
+              <span>Tabla 01 — Colombian Passport</span>
+              <span>2024—2026</span>
+            </div>
+            <div>
+              <div class="v">US$159.284</div>
+              <div class="l mono">Acumulado en 24 meses</div>
+            </div>
+            <div>
+              <div class="v">64</div>
+              <div class="l mono">Casos por persona al mes</div>
+            </div>
+            <div>
+              <div class="v">90</div>
+              <div class="l mono">Automatizaciones en producción</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="portrait rise d2">
+          <div class="crop">
+            <img src="/alejo-retrato.jpg" alt="Retrato de Alejo Moreno" width="1024" height="1280">
+            <div class="scan" aria-hidden="true"></div>
+            <div class="seal">Probado<br>en casa</div>
+          </div>
+          <span class="marks" aria-hidden="true"></span>
+          <figcaption>
+            <b>Fig. 01</b>
+            <span>Alejo Moreno, Lugo, 2026. La IA no es mi tema: es la herramienta con la que dirijo.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="timeline rise d4" aria-label="Trayectoria">
+        <span><b>2003</b> — Fundó Laprog Software</span>
+        <span><b>2012—24</b> — Dirigió compañías y equipos de +100 personas</span>
+        <span><b>2024</b> — Dejó Rebold para construir con IA</span>
+        <span><b>2024—26</b> — Colombian Passport: US$493 → US$14.000/mes</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="case" id="caso">
+    <div class="wrap">
+      <div class="meta-row mono">
+        <span class="meta-tag">§ 02 — Expediente 01</span>
+        <span class="meta-coord">Colombian Passport · Firma de inmigración · 2024—2026</span>
+      </div>
+
+      <div class="case-head">
+        <h2>De US$493 al mes a US$14.000.</h2>
+        <p class="case-sub">Empezó sola, sin equipo y sin oficina.</p>
+      </div>
+
+      <div class="case-body">
+        <div class="story">
+          <p>
+            Camila Ocampo es abogada de inmigración. Montó Colombian Passport, su propia firma, y
+            en octubre de 2024 cada caso era artesanal: documentos por correo, propuestas
+            reescritas, precios decididos bajo presión y todo el conocimiento en su cabeza.
+          </p>
+          <p>
+            Durante los primeros meses <strong>no tocamos la IA</strong>. Se ordenó el negocio:
+            una base de datos como fuente única de verdad, carpetas, scripts de correo, respuestas
+            tipo, catálogo, plantillas y flujos.
+          </p>
+          <p>
+            Después construimos <strong>SOFI</strong>, el sistema que cubre la cadena completa del
+            caso. Y solo al final llegó la IA: agentes de SEO, de SEM, un copiloto y un agente de
+            correo. Ninguno en el centro.
+          </p>
+
+          <blockquote class="quote">
+            <p>«Pensaba resolverlo con ChatGPT y me rechazaron. Con Camila lo conseguí.»</p>
+            <cite>Robin Criel · Reseña de Google</cite>
+          </blockquote>
+        </div>
+
+        <figure class="case-figure">
+          <div class="plate">
+            <div class="bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span>SOFI · Lawyer Area · Vista completa del panel</span>
+            </div>
+            <img src="/sofi2-dashboard.png" alt="Panel de operación de SOFI, vista completa" width="1920" height="941" loading="lazy">
+          </div>
+          <figcaption>
+            <b>Fig. 02</b>
+            <span>Panel de operación de SOFI. Captura completa. Los nombres de clientes son ficticios.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="metrics">
+        <div>
+          <div class="v">28x</div>
+          <div class="l">Facturación</div>
+          <div class="s">US$493 → US$14.000/mes</div>
+        </div>
+        <div>
+          <div class="v">US$159.284</div>
+          <div class="l">En 24 meses</div>
+          <div class="s">633 pedidos</div>
+        </div>
+        <div>
+          <div class="v">+137%</div>
+          <div class="l">Interanual</div>
+          <div class="s">ene–sep 2026 vs. 2025</div>
+        </div>
+        <div>
+          <div class="v">64</div>
+          <div class="l">Casos por persona</div>
+          <div class="s">antes 18 al mes</div>
+        </div>
+      </div>
+
+      <div class="case-foot">
+        <p class="behind">
+          Detrás de estos números: <b>90 automatizaciones</b>, <b>3× capacidad operativa</b> y
+          <b>5,0 en Google</b>.
+        </p>
+        <aside class="note">
+          <div class="k mono">Nota al pie</div>
+          <p>Sí, es mi mujer. Por eso pongo los números y el sistema a la vista: para que lo
+            juzgues tú, no mi apellido.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <div class="wrap">
+      <span><b>Mockup A</b> — Monografía técnica</span>
+      <span>Fraunces · Geist · Geist Mono</span>
+      <span>Siguiente sección propuesta: <b>§ 03 — La categoría</b></span>
+    </div>
+  </footer>
+
+</body>
+</html>
