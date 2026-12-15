@@ -111,7 +111,7 @@ export default function QuienSoy() {
         <div className="container mx-auto px-6 max-w-3xl">
           {/* EL MOMENTO */}
           <section className="space-y-6 text-lg text-gray-300 leading-relaxed font-serif">
-            <p>En octubre de 2024 dejé la dirección de Rebold. No fue un burnout. Era el momento.</p>
+            <p>En octubre de 2024 dejé la dirección de Rebold. Era el momento.</p>
             <p>
               Tenía las herramientas que me habían faltado en mis primeros emprendimientos, y
               necesitaba tiempo para entender qué estaba pasando de verdad con la IA, más allá del
