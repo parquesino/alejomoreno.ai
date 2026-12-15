@@ -9,13 +9,13 @@ import {
   MessageCircle,
   AlertTriangle,
   TrendingUp,
-  Play,
 } from 'lucide-react';
 
 import TestDespacho from './TestDespacho';
 import Nav from './Nav';
 import Footer from './Footer';
 import { KickerRow, PillLink, PillA, ArrowLink } from './components/Rv';
+import YouTube from './components/YouTube';
 
 const DIAGNOSTIC_URL =
   'https://wa.me/34655328878?text=Hola%20Alejo%2C%20quiero%20el%20Diagn%C3%B3stico';
@@ -96,38 +96,7 @@ const Zoom = ({ src, alt, children }) => {
 
 const SOFI_VIDEO_ID = 'w1ZP58FGa5g';
 
-const SofiVideo = () => {
-  const [play, setPlay] = useState(false);
-
-  return (
-    <div className="rv-video">
-      {play ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${SOFI_VIDEO_ID}?autoplay=1&rel=0`}
-          title="SOFI, contado por SOFI"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setPlay(true)}
-          aria-label="Reproducir el vídeo de SOFI"
-        >
-          <img
-            src={`https://i.ytimg.com/vi/${SOFI_VIDEO_ID}/maxresdefault.jpg`}
-            alt="SOFI, contado por SOFI"
-            loading="lazy"
-          />
-          <span className="rv-video-shade" />
-          <span className="rv-video-play">
-            <Play size={28} fill="currentColor" aria-hidden="true" />
-          </span>
-        </button>
-      )}
-    </div>
-  );
-};
+const SofiVideo = () => <YouTube id={SOFI_VIDEO_ID} title="SOFI, contado por SOFI" />;
 
 const CATEGORY = [
   {

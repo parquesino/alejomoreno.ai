@@ -19,6 +19,7 @@ const routes = [
   'blog',
   'blog/la-ia-me-cambio-las-leyes-de-la-fisica',
   'blog/ia-orden-negocio-google-ads',
+  'blog/cada-keyword-es-un-mercado',
   'agenda',
 ];
 

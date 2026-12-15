@@ -6,6 +6,7 @@ import Footer from './Footer';
 import XLogo from './XLogo';
 import { getPost } from './blog/posts';
 import { PillLink, ArrowLink } from './components/Rv';
+import YouTube from './components/YouTube';
 
 const formatDate = (iso) =>
   new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', {
@@ -61,6 +62,13 @@ const Block = ({ block }) => {
         <blockquote>
           <p>{block.text}</p>
         </blockquote>
+      );
+    case 'youtube':
+      return (
+        <figure className="rv-post-video">
+          {block.label && <p className="rv-video-label">{block.label}</p>}
+          <YouTube id={block.id} title={block.title || 'Vídeo'} />
+        </figure>
       );
     case 'list':
       return block.ordered ? (

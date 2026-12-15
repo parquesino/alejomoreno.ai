@@ -203,6 +203,97 @@ export const posts = [
       { t: 'cta', to: '/agenda', text: 'Agendar una llamada de 30 minutos' },
     ],
   },
+  {
+    slug: 'cada-keyword-es-un-mercado',
+    title: 'Cada keyword es un mercado',
+    excerpt:
+      'Llevo meses con un prototipo que lee todos los search terms de una cuenta y reconstruye lo que rodea a cada búsqueda. La limpieza ya me ahorra horas. Ahora quiero que escriba.',
+    date: '2026-12-15',
+    minutes: 4,
+    blocks: [
+      {
+        t: 'p',
+        text: 'Abro el informe de términos de búsqueda y hay trescientas filas. Trescientas conversaciones que alguien tuvo con Google antes de llegar a mi anuncio. Las leo una por una y me doy cuenta de que llevo años haciéndolo al revés.',
+      },
+      {
+        t: 'p',
+        text: 'Empiezo por la campaña. Elijo presupuesto, armo el grupo de anuncios, escribo el texto y después me asomo al informe a ver qué pasó. Cuando llega el dato, la conversación ya ocurrió. Solo puedo reaccionar.',
+      },
+      { t: 'h2', text: 'El orden correcto es el contrario' },
+      {
+        t: 'p',
+        text: 'Cada keyword es un mercado. No es una palabra que comprar: es un grupo de personas con una intención concreta, un vocabulario propio y una pregunta en la cabeza. Si empiezas por la keyword, decides qué les dices. Si empiezas por la campaña, decides dónde poner el dinero y esperas que salga bien.',
+      },
+      {
+        t: 'p',
+        text: 'La diferencia no es técnica, es de control. Quien entiende el mercado escribe el anuncio. Quien solo mira el panel de campañas lo reescribe cada semana.',
+      },
+      { t: 'h2', text: 'El Wonder Wheel, veinte años después' },
+      {
+        t: 'p',
+        text: 'Había una herramienta de Google que hacía justo eso y ya no existe: el Wonder Wheel. Escribías una búsqueda y te dibujaba un mapa de lo que la rodeaba. No te decía cuánta gente buscaba cada cosa. Te decía qué conversaciones estaban cerca.',
+      },
+      {
+        t: 'p',
+        text: 'Eso es lo que estoy reconstruyendo. Al prototipo lo llamo The Cluetrain Project —con todo el respeto a los autores del manifiesto original; es un nombre de trabajo, no una declaración de principios— y hace esto: toma todos los search terms de una cuenta, los mete en un solo documento y busca la lógica de lo que rodea a cada búsqueda. Qué intenciones conviven, qué términos son el mismo mercado con otro nombre y cuáles parecen iguales pero hablan de otra cosa.',
+      },
+      { t: 'h2', text: 'La primera fase ya funciona: limpiar' },
+      {
+        t: 'p',
+        text: 'Entrené al sistema con mi criterio: qué términos no nos sirven y por qué. No le di una lista de palabras prohibidas, le di el razonamiento que hay detrás de cada negativa.',
+      },
+      {
+        t: 'p',
+        text: 'Hoy analiza los search terms y me propone cómo alimentar las veinte listas de palabras negativas de la cuenta. Cada lista tiene su lógica —competencia, empleo, información gratuita, servicios que no prestamos— y el sistema dice dónde va cada término y con qué argumento.',
+      },
+      {
+        t: 'p',
+        text: 'Solo eso ya me quitó horas de trabajo operativo. Y, lo que más me importa, le quitó esa decisión a mi cabeza cansada del viernes por la tarde.',
+      },
+      { t: 'h2', text: 'La segunda fase es la que me entusiasma: crear' },
+      {
+        t: 'p',
+        text: 'Limpiar es defender. Crear es atacar. Lo que estoy armando ahora es el paso siguiente: que a partir de una sola keyword el sistema baje el discurso comercial y, desde ahí, derive la landing, el anuncio de Search, los posts para redes y el guion del vídeo. Todo contando la misma conversación, con el mismo vocabulario y la misma promesa.',
+      },
+      {
+        t: 'p',
+        text: 'Piensa en lo que cambia. Hoy la landing la escribe una persona, el anuncio otra, el community manager improvisa y el vídeo lo graba alguien que leyó el brief por encima. Cuatro versiones del mismo mensaje que se contradicen en los detalles. El cliente lo nota antes que tú.',
+      },
+      { t: 'h2', text: 'Aquí la IA sola no sirve' },
+      {
+        t: 'p',
+        text: 'En esta fase hay que meterle muchísimo criterio humano. Google está cambiando cómo posiciona, el modo IA ya responde dentro de la búsqueda y llegará a las redes. En ese mundo, automatizar por automatizar no sirve de nada: produce más contenido, más rápido, en la dirección equivocada.',
+      },
+      {
+        t: 'p',
+        text: 'La IA no decide qué mercado merece la pena ni sabe qué cliente quieres y cuál te desgasta. Eso lo decide el dueño. Lo que la IA hace bien es ejecutar ese criterio sin cansarse y sin olvidarlo el lunes.',
+      },
+      { t: 'h2', text: 'Dónde está hoy' },
+      {
+        t: 'p',
+        text: 'Es un prototipo funcional con datos reales del día a día. Todavía no lo vendo ni lo presento como producto: lo uso, lo rompo y lo corrijo cada semana.',
+      },
+      {
+        t: 'p',
+        text: 'Cada vez que abro el documento con los términos agrupados por intención me queda más claro hacia dónde va todo esto: de comprar palabras a entender mercados.',
+      },
+      {
+        t: 'youtube',
+        id: '_CanyO5zRlE',
+        label: 'El prototipo por dentro',
+        title: 'The Cluetrain Project · El prototipo por dentro',
+      },
+      {
+        t: 'quote',
+        text: 'Comprar keywords sin entender el mercado es pagar por interrumpir conversaciones que no has escuchado.',
+      },
+      {
+        t: 'p',
+        text: 'Si diriges un negocio de servicios y la pauta te suena a esto, hablemos. En treinta minutos vemos si tiene sentido ordenar primero la conversación y automatizar después.',
+      },
+      { t: 'cta', to: '/agenda', text: 'Agendar una llamada de 30 minutos' },
+    ],
+  },
 ];
 
 export const getPost = (slug) => posts.find((p) => p.slug === slug);
