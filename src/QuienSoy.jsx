@@ -252,15 +252,19 @@ export default function QuienSoy() {
               <span className="a">01 — El momento</span>
             </div>
             <p className="rv-moment-lead">
-              En octubre de 2024 dejé la dirección de Rebold. <em>Era el momento.</em>
+              En octubre de 2024 dejé la dirección de una compañía de más de 100 personas.{' '}
+              <em>Era el momento.</em>
             </p>
             <div className="rv-moment-body">
               <p>
-                Tenía las herramientas que me habían faltado en mis primeros emprendimientos, y
-                necesitaba tiempo para entender qué estaba pasando de verdad con la IA, más allá del
-                ruido.
+                Trece años dirigiendo empresas de otros me habían dado la seguridad de un cargo y un
+                sueldo. La IA me dio la oportunidad de volver a crear algo mío, para mí y para mi
+                familia.
               </p>
-              <p>Con Camila, mi mujer, construimos Colombian Passport desde casa.</p>
+              <p>
+                Tenía las herramientas que me habían faltado en mis primeros emprendimientos. Con
+                Camila, mi mujer, construimos Colombian Passport desde casa.
+              </p>
             </div>
           </div>
         </section>
