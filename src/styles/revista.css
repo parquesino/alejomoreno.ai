@@ -693,6 +693,9 @@
   border-radius: 4px;
   filter: grayscale(0.25) sepia(0.12) contrast(1.04) saturate(0.92);
 }
+.rv-figure--bw img {
+  filter: grayscale(1) contrast(1.06);
+}
 .rv-figure figcaption {
   margin-top: 12px;
   font-family: var(--rv-mono);

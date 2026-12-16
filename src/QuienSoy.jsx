@@ -36,14 +36,14 @@ const STAGE_1 = (
       atendía a sus ciudadanos por teléfono móvil. Fue finalista en los premios excelGEL 2011 del
       Ministerio TIC y recibió una mención de la Organización de Estados Americanos.
     </p>
-    <figure className="rv-figure">
+    <figure className="rv-figure rv-figure--bw">
       <img
         src="/alejo-laprog.jpg"
         alt="Primera oficina de Laprog Software"
         loading="lazy"
       />
       <figcaption>
-        <b>Fig. 01</b> — Laprog · Colombia · 2003—2010
+        <b>Fig. 01</b> — Inicios de Laprog · 2003
       </figcaption>
     </figure>
   </>
@@ -57,13 +57,13 @@ const STAGE_2 = (
     </p>
     <p>
       Abrí el mercado colombiano de Acceso y, año y medio después, dirigía la operación: 40
-      personas y decenas de clientes. En España fui CMO: reordené la oferta de más de 100
-      productos a 16 servicios y subí un 60% la facturación en las 15 cuentas clave del Ibex.
+      personas y decenas de clientes. En España fui CMO al frente de un equipo de ventas con una
+      cartera de más de 700 clientes, 15 del Ibex.
     </p>
     <p>
-      Después dirigí la región Andina de Rebold, donde llegamos a ser la tercera agencia de medios
+      Después dirigí la región Andina de ISPD, donde llegamos a ser la tercera agencia de medios
       independiente del país, y la cuenta de PepsiCo Foods en Colombia, Perú y Ecuador: más de 40
-      marcas y un equipo de 16 personas solo para esa cuenta.
+      marcas.
     </p>
     <p>
       En mi última etapa creé la división Tech de Rebold Communications y arranqué la modernización
@@ -71,7 +71,8 @@ const STAGE_2 = (
       años.
     </p>
     <p>
-      Escribí <em>Medición y evaluación para la excelencia en la comunicación</em> (Rebold, 2019).
+      Fui coautor de <em>Medición y evaluación para la excelencia en la comunicación</em> (Rebold,
+      2019), con la revisión técnica del equipo.
     </p>
     <figure className="rv-figure">
       <img
