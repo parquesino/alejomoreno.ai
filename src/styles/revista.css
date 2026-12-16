@@ -462,38 +462,6 @@
   border-color: var(--rv-accent-soft);
 }
 
-.rv-cover-proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 40px;
-  margin-top: 46px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(240, 231, 216, 0.2);
-  max-width: 560px;
-}
-.rv-cover-proof .v {
-  font-family: var(--rv-serif);
-  font-weight: 560;
-  font-size: clamp(28px, 2.6vw, 36px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--rv-cream);
-  white-space: nowrap;
-}
-.rv-cover-proof .v:first-child {
-  color: var(--rv-accent-soft);
-}
-.rv-cover-proof .l {
-  margin-top: 8px;
-  max-width: 16ch;
-  font-family: var(--rv-mono);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  line-height: 1.5;
-  color: var(--rv-on-ink-muted);
-}
 
 .rv-cover-visual {
   position: relative;
@@ -1159,19 +1127,6 @@
   }
   .rv-lead {
     font-size: 16.5px;
-  }
-  .rv-cover-proof {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 16px 24px;
-    max-width: none;
-  }
-  .rv-cover-proof .v {
-    font-size: 26px;
-  }
-  .rv-cover-proof .l {
-    max-width: 11ch;
   }
   .rv-cover-visual {
     height: 380px;

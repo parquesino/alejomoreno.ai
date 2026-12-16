@@ -18,12 +18,6 @@ const HOW_I_WORK = [
   'El sistema se documenta y queda en tus manos.',
 ];
 
-const PROOF = [
-  ['US$159.284', 'Acumulado en 24 meses'],
-  ['64', 'Casos por persona al mes'],
-  ['90', 'Automatizaciones en producción'],
-];
-
 const STAGE_1 = (
   <>
     <p>
@@ -198,15 +192,6 @@ export default function QuienSoy() {
               <Link to="/frontier-firms/" className="rv-link-cream">
                 Ver el método ↗
               </Link>
-            </div>
-
-            <div className="rv-cover-proof rv-rise rv-d4">
-              {PROOF.map(([value, label]) => (
-                <div key={label}>
-                  <div className="v">{value}</div>
-                  <div className="l">{label}</div>
-                </div>
-              ))}
             </div>
           </div>
 
