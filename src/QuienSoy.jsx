@@ -183,10 +183,10 @@ export default function QuienSoy() {
               <em>Soy un empresario que dirige con ella.</em>
             </h1>
             <p className="rv-lead rv-rise rv-d2">
-              Fundé una empresa de software en 2003. Dirigí una compañía de más de 100 personas.
-              En 2024 lo dejé para construir, con mi mujer, una de dos. Colombian Passport pasó de{' '}
-              <b>US$493</b> a <b>US$14.000</b> al mes con el sistema que hoy instalo en empresas de
-              servicios.
+              Fundé una empresa de software y una agencia digital en 2003. Dirigí multinacionales
+              con cientos de empleados y clientes. En 2024 lo dejé para volver a construir, con la
+              experiencia y la IA. Colombian Passport pasó de <b>US$493</b> a <b>US$14.000</b> al
+              mes con el sistema que hoy instalo en empresas de servicios.
             </p>
             <div className="rv-cta-row rv-rise rv-d3">
               <Link to="/agenda/" className="rv-pill">
