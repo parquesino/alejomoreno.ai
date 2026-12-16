@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    DIRECCIÓN DE ARTE — REVISTA DE AUTOR ("Revista de autor")
    Sistema visual de alejomoreno.ai definido en DESIGN.md.
    Tokens, fuentes autoalojadas y estilos de la portada (home).
@@ -43,9 +43,12 @@
   --rv-ink-soft: #3b352f;
   --rv-cream: #f0e7d8;
   --rv-cream-b: #f8f2e8;
-  --rv-accent: #c43e26;
-  --rv-accent-soft: #e8795c;
-  --rv-accent-ink: #a6331f;
+  --rv-accent: #2b4c9b;
+  --rv-accent-rgb: 43, 76, 155;
+  --rv-accent-soft: #8fb0e8;
+  --rv-accent-soft-rgb: 143, 176, 232;
+  --rv-accent-ink: #1f3a73;
+  --rv-accent-ink-rgb: 31, 58, 115;
   --rv-olive: #5a6640;
   --rv-muted: #6c6358;
   --rv-line: #d7cbb8;
@@ -956,7 +959,7 @@
   height: 18px;
   margin-top: 2px;
   border-radius: 50%;
-  border: 1px solid rgba(232, 121, 92, 0.6);
+  border: 1px solid rgba(var(--rv-accent-soft-rgb), 0.6);
   display: grid;
   place-items: center;
   color: var(--rv-accent-soft);
@@ -1027,7 +1030,7 @@
   text-wrap: balance;
 }
 .rv-cta-quote .mark {
-  background: linear-gradient(transparent 64%, rgba(196, 62, 38, 0.22) 64%);
+  background: linear-gradient(transparent 64%, rgba(var(--rv-accent-rgb), 0.22) 64%);
   padding: 0 2px;
 }
 .rv-cta-body {

@@ -1,16 +1,16 @@
 ---
 version: alpha
 name: Revista de Autor — alejomoreno.ai
-description: "Sistema visual de alejomoreno.ai. Revista de autor: portada oscura con retrato a sangre, papel cálido, Fraunces en itálica, Geist y Geist Mono, acento bermellón y fotografía con grano."
+description: "Sistema visual de alejomoreno.ai. Revista de autor: portada oscura con retrato a sangre, papel cálido, Fraunces en itálica, Geist y Geist Mono, acento cobalto y fotografía con grano."
 colors:
   primary: "#191614"
   ink: "#191614"
   ink-soft: "#3B352F"
   cream: "#F0E7D8"
   cream-bright: "#F8F2E8"
-  accent: "#C43E26"
-  accent-soft: "#E8795C"
-  accent-ink: "#A6331F"
+  accent: "#2B4C9B"
+  accent-soft: "#8FB0E8"
+  accent-ink: "#1F3A73"
   olive: "#5A6640"
   muted: "#6C6358"
   line: "#D7CBB8"
@@ -204,23 +204,23 @@ components:
 
 Decisiones que sostienen la dirección (todas visibles en `@mockups/b-revista.html` y ya aplicadas a la home):
 
-1. **Portada de revista.** Fondo tinta, retrato en blanco y negro cálido ocupando la columna derecha de arriba abajo, un disco bermellón que asoma por detrás y titular con la segunda línea en itálica.
-2. **Papel y tinta.** Fondo crema `#F0E7D8`, tinta `#191614` y un acento bermellón. Sin degradados en texto; el color se aplica en planos (disco, banda de métricas, tarjeta de tinta).
+1. **Portada de revista.** Fondo tinta, retrato en blanco y negro cálido ocupando la columna derecha de arriba abajo, un disco cobalto que asoma por detrás y titular con la segunda línea en itálica.
+2. **Papel y tinta.** Fondo crema `#F0E7D8`, tinta `#191614` y un acento cobalto. Sin degradados en texto; el color se aplica en planos (disco, banda de métricas, tarjeta de tinta).
 3. **Tipografía con voz.** Fraunces para titulares, cifras y citas (itálica generosa en los momentos emocionales); Geist para texto e interfaz; Geist Mono para etiquetas, folios, captions y datos. Nunca Georgia, nunca Inter.
 4. **Fotografía y material real.** Retrato, imágenes de archivo con tratamiento de película, capturas completas de la app con nombres ficticios, citas reales. Nunca stock ni imágenes generadas de personas.
 5. **Ritmo editorial.** Secciones con composiciones distintas: portada 7/5, apertura con titular grande, etapas como cronología con filete, banda de métricas a sangre, lista serif + tarjeta oscura, foto y texto a dos columnas, cierre centrado. Nada de repetir la misma rejilla de tarjetas.
 
 ## Colors
 
-Reparto 60 / 30 / 8 / 2: papel, tinta, bermellón para lo que exige atención, y acentos menores.
+Reparto 60 / 30 / 8 / 2: papel, tinta, cobalto para lo que exige atención, y acentos menores.
 
 - **Cream (#F0E7D8):** fondo del artículo. El papel nunca es blanco puro.
 - **Cream-bright (#F8F2E8):** marcos de figuras, chips y realces de papel.
 - **Ink / primary (#191614):** portada, banda de métricas, tarjetas oscuras, texto principal.
 - **Ink-soft (#3B352F):** párrafos y texto secundario sobre papel.
-- **Accent (#C43E26):** bermellón: disco de la portada, cifras grandes y fondos de botón. Sobre papel solo en cuerpos grandes (≥24 px) o como fondo con `on-accent`.
-- **Accent-soft (#E8795C):** texto y etiquetas pequeñas sobre tinta (itálica del H1, números destacados de la banda). Contraste AA sobre `primary`.
-- **Accent-ink (#A6331F):** etiquetas, números de lista y enlaces pequeños sobre papel. Contraste AA sobre `cream`.
+- **Accent (#2B4C9B):** cobalto: disco de la portada, cifras grandes y fondos de botón. Sobre papel solo en cuerpos grandes (≥24 px) o como fondo con `on-accent`.
+- **Accent-soft (#8FB0E8):** texto y etiquetas pequeñas sobre tinta (itálica del H1, números destacados de la banda). Contraste AA sobre `primary`.
+- **Accent-ink (#1F3A73):** etiquetas, números de lista y enlaces pequeños sobre papel. Contraste AA sobre `cream`.
 - **Olive (#5A6640):** tercera voz, uso mínimo en etiquetas. Oscurecido para AA sobre papel.
 - **Muted (#6C6358):** metadatos y labels sobre papel.
 - **Line (#D7CBB8):** filetes decorativos.
@@ -250,7 +250,7 @@ Prohibido: degradados de color en texto, sombras de neón, cristal (glassmorphis
 Profundidad editorial, no de app: planos de color, superposiciones y fotografía.
 
 - Sombra suave y larga solo bajo capturas y tarjetas flotantes (`0 36px 70px -46px rgba(25,22,20,.55)`).
-- La solapa bermellón y las bandas de tinta son planos sin sombra.
+- La solapa cobalto y las bandas de tinta son planos sin sombra.
 - Grano de película sutil sobre la home (SVG `feTurbulence`, `mix-blend-mode: multiply`, opacidad ~0.28) y tratamiento de fotografía: `grayscale` + `sepia(.18)` + contraste.
 - Sin `backdrop-filter` salvo en la navegación fija de la portada.
 
@@ -263,7 +263,7 @@ Profundidad editorial, no de app: planos de color, superposiciones y fotografía
 ## Motion & Micro-interaction
 
 - **Un solo momento firma por página** (en la home ya está: entrada en cascada de la portada, una vez, 0,06–0,33 s de retardo, 1 s de duración). El resto es silencio.
-- Hovers: la píldora se aclara y su círculo cambia a bermellón y avanza 2 px; los enlaces subrayados se intensifican. Sin rebotes ni escalados de tarjetas.
+- Hovers: la píldora se aclara y su círculo cambia a cobalto y avanza 2 px; los enlaces subrayados se intensifican. Sin rebotes ni escalados de tarjetas.
 - Prohibido el fade-up repetido en cada sección.
 - Transiciones entre páginas con View Transitions nativo cuando el navegador lo soporta.
 - Duraciones: `quick` 160 ms, `base` 280 ms, `slow` 520 ms, `signature` 900 ms; easing `cubic-bezier(0.16, 1, 0.3, 1)`.

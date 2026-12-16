@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    REVISTA DE AUTOR — páginas interiores (Frontier Firms, Otros servicios,
    Manifiesto, Blog, post y Agenda). Mismos tokens que revista.css.
    ========================================================================== */
@@ -157,7 +157,7 @@
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--rv-accent-soft);
-  border-bottom: 1px solid rgba(232, 121, 92, 0.4);
+  border-bottom: 1px solid rgba(var(--rv-accent-soft-rgb), 0.4);
   padding-bottom: 3px;
   white-space: nowrap;
   transition: color 0.16s var(--rv-ease), border-color 0.16s var(--rv-ease);
@@ -227,7 +227,7 @@
   align-items: center;
   gap: 10px;
   padding-bottom: 5px;
-  border-bottom: 1px solid rgba(166, 51, 31, 0.35);
+  border-bottom: 1px solid rgba(var(--rv-accent-ink-rgb), 0.35);
   font-family: var(--rv-mono);
   font-size: 11px;
   font-weight: 500;
@@ -248,7 +248,7 @@
 }
 .rv-arrow-link.is-light {
   color: var(--rv-accent-soft);
-  border-color: rgba(232, 121, 92, 0.4);
+  border-color: rgba(var(--rv-accent-soft-rgb), 0.4);
 }
 .rv-arrow-link.is-light:hover {
   color: var(--rv-cream);
@@ -380,7 +380,7 @@
   height: 18px;
   margin-top: 2px;
   border-radius: 50%;
-  border: 1px solid rgba(232, 121, 92, 0.6);
+  border: 1px solid rgba(var(--rv-accent-soft-rgb), 0.6);
   display: grid;
   place-items: center;
   color: var(--rv-accent-soft);
@@ -778,7 +778,7 @@
   font-weight: 600;
 }
 .rv-story .mark {
-  background: linear-gradient(transparent 62%, rgba(196, 62, 38, 0.22) 62%);
+  background: linear-gradient(transparent 62%, rgba(var(--rv-accent-rgb), 0.22) 62%);
   padding: 0 1px;
 }
 .rv-side {
@@ -874,7 +874,7 @@
   text-wrap: balance;
 }
 .rv-author-note .mark {
-  background: linear-gradient(transparent 64%, rgba(196, 62, 38, 0.24) 64%);
+  background: linear-gradient(transparent 64%, rgba(var(--rv-accent-rgb), 0.24) 64%);
   padding: 0 2px;
 }
 .rv-author-note .star {
@@ -970,7 +970,7 @@
   text-wrap: balance;
 }
 .rv-cat-close .p3 .mark {
-  background: linear-gradient(transparent 64%, rgba(196, 62, 38, 0.22) 64%);
+  background: linear-gradient(transparent 64%, rgba(var(--rv-accent-rgb), 0.22) 64%);
   padding: 0 2px;
 }
 
@@ -1755,7 +1755,7 @@
   margin-bottom: 20px;
   padding: 14px 16px;
   border-left: 2px solid var(--rv-accent);
-  background: rgba(196, 62, 38, 0.06);
+  background: rgba(var(--rv-accent-rgb), 0.06);
   font-size: 14.5px;
   line-height: 1.65;
   color: var(--rv-ink-soft);
@@ -2716,7 +2716,7 @@
 }
 .rv-calendar-note a {
   color: var(--rv-accent-ink);
-  border-bottom: 1px solid rgba(166, 51, 31, 0.35);
+  border-bottom: 1px solid rgba(var(--rv-accent-ink-rgb), 0.35);
   padding-bottom: 2px;
 }
 .rv-calendar-note a:hover {
@@ -3007,7 +3007,7 @@
   font-size: 15.5px;
   color: var(--rv-ink);
   text-decoration: none;
-  border-bottom: 1px solid rgba(166, 51, 31, 0.35);
+  border-bottom: 1px solid rgba(var(--rv-accent-ink-rgb), 0.35);
   padding-bottom: 2px;
 }
 .rv-notfound-aside a:hover {
