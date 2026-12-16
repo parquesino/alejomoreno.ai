@@ -60,7 +60,7 @@ const routes = [
     route: 'frontier-firms',
     title: 'Método Frontier Firm: convierte lo que sabes en una empresa que escala | alejomoreno.ai',
     description:
-      'Tú en la dirección. Un sistema en la operación. Ordena tu firma, automatiza lo repetible e instala IA que ejecuta con tu criterio. Diagnóstico gratuito para los 5 primeros.',
+      'Tú en la dirección. Un sistema en la operación. Ordena tu firma, automatiza lo repetible e instala IA que ejecuta con tu criterio. Quedan 2 Diagnósticos gratuitos.',
   },
   {
     route: 'servicios',

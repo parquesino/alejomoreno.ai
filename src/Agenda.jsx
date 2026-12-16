@@ -80,7 +80,7 @@ export default function Agenda() {
           </p>
 
           <div className="rv-agenda-note">
-            <p className="lead">Los 5 primeros diagnósticos de esta etapa son gratuitos.</p>
+            <p className="lead">Quedan 2 diagnósticos gratuitos de esta etapa.</p>
             <p className="small">
               Si después de la llamada encajamos, el siguiente paso es el Diagnóstico. A cambio de la
               gratuidad, te pido que me dejes documentar el resultado como caso.

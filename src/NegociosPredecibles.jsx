@@ -132,7 +132,7 @@ const METHOD = [
       'No es una reunión para que me cuentes tu negocio. Es para encontrar los tres o cuatro puntos que hoy te impiden crecer.',
     ],
     out: 'El documento con los cuellos de botella reales y el Diseño Sistémico necesario para resolverlos.',
-    when: 'Siempre. Es la entrada. Gratis para los cinco primeros.',
+    when: 'Siempre. Es la entrada. Quedan dos cupos gratuitos.',
   },
   {
     n: '02',
@@ -809,12 +809,12 @@ export default function NegociosPredecibles() {
         {/* OFERTA */}
         <section id="oferta" className="rv-section">
           <div className="rv-wrap">
-            <KickerRow left="La entrada" right="5 cupos" />
+            <KickerRow left="La entrada" right="Quedan 2 cupos" />
 
             <div className="rv-offer">
               <div className="rv-offer-head">
                 <h2>
-                  Cinco Diagnósticos
+                  Dos Diagnósticos
                   <em>gratuitos.</em>
                 </h2>
                 <p>Estoy construyendo los primeros casos de Frontier Firm.</p>
@@ -823,7 +823,7 @@ export default function NegociosPredecibles() {
               <div className="rv-offer-grid">
                 <div className="rv-offer-main">
                   <p>
-                    A los cinco primeros negocios les hago el Diagnóstico sin coste: dos sesiones de
+                    A los dos negocios que quedan les hago el Diagnóstico sin coste: dos sesiones de
                     90 minutos y un documento con los cuellos de botella de tu empresa y el Diseño
                     Sistémico necesario para resolverlos. A cambio, te pido que me dejes documentar el
                     resultado como caso.
@@ -843,8 +843,8 @@ export default function NegociosPredecibles() {
                   </ul>
 
                   <p className="note">
-                    Después de los cinco, el Diagnóstico vuelve a US$750 y se descuenta al 100% si
-                    sigues con Sistema.
+                    Cuando se llenen los dos cupos, el Diagnóstico vuelve a US$750 y se descuenta al
+                    100% si sigues con Sistema.
                   </p>
                 </div>
 
@@ -862,7 +862,7 @@ export default function NegociosPredecibles() {
                     <PillLink to="/agenda/">Reservar 30 minutos</PillLink>
                     <p className="tiny">
                       Es una llamada de 30 minutos. No te vendo nada: veo si encajas para uno de los
-                      cinco Diagnósticos.
+                      dos Diagnósticos gratuitos.
                     </p>
                   </div>
                 </div>

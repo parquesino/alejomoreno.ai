@@ -77,7 +77,7 @@ const BANDS = [
     tone: 'green',
     title: 'Lista para escalar',
     desc: 'Tu empresa ya tiene estructura: puede crecer sin que todo pase por ti. Lo que falta no es orden, es aprovecharlo.',
-    cta: 'Si quieres el siguiente salto, para que la IA ejecute partes clave de la operación y escalar sin contratar más gente, agenda una charla de 30 minutos y revisamos si aplicas a uno de los 5 Diagnósticos gratuitos.',
+    cta: 'Si quieres el siguiente salto, para que la IA ejecute partes clave de la operación y escalar sin contratar más gente, agenda una charla de 30 minutos y revisamos si aplicas a uno de los dos Diagnósticos gratuitos que quedan.',
   },
   {
     max: 15,
@@ -85,7 +85,7 @@ const BANDS = [
     tone: 'amber',
     title: 'Crece a tu costa',
     desc: 'Puede crecer, pero cada cliente nuevo te cuesta más horas de las que tienes. Estás gastando entre 10 y 15 horas a la semana en decisiones repetitivas y propuestas artesanales.',
-    cta: 'Estás en el punto exacto para instalar arquitectura operativa antes de quemarte. Aplicas a uno de los 5 Diagnósticos gratuitos (US$750). Reserva tu llamada de encaje de 30 minutos.',
+    cta: 'Estás en el punto exacto para instalar arquitectura operativa antes de quemarte. Aplicas a uno de los dos Diagnósticos gratuitos que quedan (US$750). Reserva tu llamada de encaje de 30 minutos.',
   },
   {
     max: 24,
@@ -93,7 +93,7 @@ const BANDS = [
     tone: 'red',
     title: 'El techo está en la operación',
     desc: 'Todo pasa por ti porque nada está escrito. Meter más clientes o más herramientas ahora mismo solo multiplicaría el caos. No es falta de ambición: es falta de estructura.',
-    cta: 'Necesitas ordenar la casa con urgencia. Tienes prioridad para aplicar a uno de los 5 Diagnósticos gratuitos (US$750). Reserva tu llamada de 30 minutos antes de que se llenen los 5 cupos.',
+    cta: 'Necesitas ordenar la casa con urgencia. Tienes prioridad para aplicar a uno de los dos Diagnósticos gratuitos que quedan (US$750). Reserva tu llamada de 30 minutos antes de que se llenen los 2 cupos.',
   },
 ];
 

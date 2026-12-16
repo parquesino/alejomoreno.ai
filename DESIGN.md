@@ -275,7 +275,7 @@ Profundidad editorial, no de app: planos de color, superposiciones y fotografía
 - Hablar al dueño de servicios (firmas, consultoras, agencias, despachos) que quiere escalar. Conectar con la ambición, nunca con el miedo, el agotamiento ni la culpa. No hablar de "su agenda" ni culpar al empresario.
 - Escenas y emociones antes que ideas abstractas. El copy se lee como alguien que ha estado en la trinchera, no como un folleto.
 - Vocabulario de marca: **servicio** como palabra genérica; **Frontier Firm**; **Método Frontier Firm**; los tres documentos juntos (**actas, briefs y As-is**); **Diagnóstico** (un solo nombre, sin "de Orden").
-- Precios cerrados en **US$** sin conversión. 5 cupos gratuitos de Diagnóstico. Sin claims de "3 clientes" ni "en construcción". El MCP se explica en la reunión, nunca con fechas prometidas.
+- Precios cerrados en **US$** sin conversión. 2 cupos gratuitos de Diagnóstico. Sin claims de "3 clientes" ni "en construcción". El MCP se explica en la reunión, nunca con fechas prometidas.
 - Prueba concreta: cifras del caso real (US$493 → US$14.000/mes, 28x, US$159.284 en 24 meses, +137 %, 64 casos/persona/mes, 90 automatizaciones, 3× capacidad, 5,0 en Google). Un dato vale más que un adjetivo.
 - Capturas siempre completas y con nombres de clientes ficticios.
 

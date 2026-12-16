@@ -27,7 +27,7 @@ const CORE = [
     price: 'US$750',
     pain: 'No sé por dónde empezar y todo el mundo me vende herramientas',
     what: 'Dos sesiones de 90 minutos y un mapa escrito de tu negocio: cómo entra el dinero, quién decide qué, dónde se rompe el flujo y qué debe existir antes de tocar la IA. Se descuenta si sigues.',
-    when: 'Siempre. Es el punto de partida, y por eso los cinco primeros son gratuitos.',
+    when: 'Siempre. Es el punto de partida, y por eso quedan dos cupos gratuitos.',
     core: true,
   },
   {
@@ -168,7 +168,7 @@ export default function Servicios() {
           </p>
           <div className="rv-masthead-note">
             <p>
-              <strong>Lanzamiento:</strong> los 5 primeros diagnósticos de esta etapa son gratuitos.
+              <strong>Lanzamiento:</strong> quedan 2 diagnósticos gratuitos de esta etapa.
             </p>
             <Link to="/agenda/">Reservar 30 min →</Link>
           </div>
