@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diario de la operación — alejomoreno.ai</title>
+<meta name="description" content="Un día real de la operación de alejomoreno.ai: siete traspasos entre conversaciones de IA, cuatro decisiones humanas y lo que todavía falta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f0e7d8;
+    --cream-b: #f8f2e8;
+    --ink: #191614;
+    --ink-2: #24201c;
+    --ink-soft: #3b352f;
+    --accent: #2b4c9b;
+    --accent-soft: #8fb0e8;
+    --accent-ink: #1f3a73;
+    --olive: #5a6640;
+    --muted: #6c6358;
+    --line: #d7cbb8;
+    --line-ink: rgba(240, 231, 216, .16);
+    --on-ink-muted: #a39b8e;
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --max: 1280px;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--cream);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  ::selection { background: var(--accent); color: var(--cream-b); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .masthead :focus-visible,
+  .section--dark :focus-visible { outline-color: var(--accent-soft); }
+
+  /* Grano de película, como en la portada de alejomoreno.ai */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: .28;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+  }
+
+  .wrap { width: min(var(--max), 100% - 96px); margin-inline: auto; }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 100;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: top .16s var(--ease);
+  }
+  .skip:focus { top: 16px; }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     PORTADA / CABECERA
+     ============================================================ */
+  .masthead {
+    position: relative;
+    background: var(--ink);
+    color: var(--cream);
+    overflow: hidden;
+  }
+  .masthead-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line-ink);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: .05em;
+    white-space: nowrap;
+    color: var(--cream);
+  }
+  .brand .ai { color: var(--accent-soft); }
+  .brand small {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 9.5px;
+    letter-spacing: .12em;
+    color: var(--on-ink-muted);
+    border-left: 1px solid rgba(240, 231, 216, .25);
+    padding-left: 12px;
+    margin-left: 2px;
+    text-transform: uppercase;
+  }
+  .masthead-edition {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+    text-align: right;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    padding: clamp(48px, 6.5vw, 88px) 0 clamp(40px, 5vw, 64px);
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+  }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; flex: none; }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 560;
+    font-size: clamp(46px, 6.2vw, 92px);
+    line-height: .96;
+    letter-spacing: -.03em;
+    color: var(--cream);
+    text-wrap: balance;
+  }
+  h1 em {
+    display: block;
+    font-style: italic;
+    font-weight: 480;
+    color: var(--accent-soft);
+    letter-spacing: -.025em;
+  }
+  .lead {
+    margin: 28px 0 0;
+    max-width: 48ch;
+    font-size: clamp(17px, 1.4vw, 19px);
+    line-height: 1.65;
+    color: rgba(240, 231, 216, .78);
+    text-wrap: pretty;
+  }
+  .lead b { color: var(--cream); font-weight: 500; }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 26px 0 0;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 14px; }
+  .hero-meta span + span::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(240, 231, 216, .35);
+    flex: none;
+  }
+
+  /* Índice de la edición, a la derecha de la portada */
+  .toc { padding-top: 6px; }
+  .toc-title {
+    margin: 0 0 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-ink);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+  }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { border-bottom: 1px solid var(--line-ink); }
+  .toc a {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 10px;
+    padding: 15px 0;
+    transition: color .16s var(--ease);
+  }
+  .toc-num {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    color: var(--accent-soft);
+  }
+  .toc-name {
+    font-family: var(--serif);
+    font-size: clamp(19px, 1.7vw, 23px);
+    font-weight: 520;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    color: var(--cream);
+    transition: color .16s var(--ease);
+  }
+  .toc-page {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+    text-align: right;
+  }
+  .toc a:hover .toc-name { color: var(--accent-soft); }
+
+  /* Banda de datos */
+  .databand {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--line-ink);
+  }
+  .databand > div {
+    padding: 22px 24px 26px;
+    border-left: 1px solid var(--line-ink);
+  }
+  .databand > div:first-child { padding-left: 0; border-left: 0; }
+  .databand > div:last-child { padding-right: 0; }
+  .databand dt {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+    line-height: 1.5;
+  }
+  .databand dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(36px, 3.8vw, 54px);
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -.025em;
+    color: var(--cream);
+    font-variant-numeric: tabular-nums;
+  }
+  .databand > div:first-child dd { color: var(--accent-soft); }
+
+  /* ============================================================
+     SECCIONES
+     ============================================================ */
+  .section { padding: clamp(64px, 8.5vw, 112px) 0; scroll-margin-top: 12px; }
+  .section--dark { background: var(--ink); color: var(--cream); }
+  .section-head { max-width: 920px; margin-bottom: clamp(34px, 4.5vw, 52px); }
+  .folio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .folio::before { content: ""; width: 28px; height: 1px; background: currentColor; flex: none; }
+  .section--dark .folio { color: var(--accent-soft); }
+
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 560;
+    font-size: clamp(34px, 4.4vw, 58px);
+    line-height: 1.04;
+    letter-spacing: -.025em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h2 em {
+    font-style: italic;
+    font-weight: 460;
+    color: var(--accent-ink);
+    letter-spacing: -.02em;
+  }
+  .section--dark h2 { color: var(--cream); }
+  .section--dark h2 em { color: var(--accent-soft); }
+  .section-lede {
+    margin: 20px 0 0;
+    max-width: 64ch;
+    font-size: clamp(16.5px, 1.35vw, 18px);
+    line-height: 1.65;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .section--dark .section-lede { color: var(--on-ink-muted); }
+
+  /* ============================================================
+     01 · LA CORRESPONDENCIA
+     ============================================================ */
+  .figure { margin: 0 0 clamp(34px, 4.5vw, 52px); }
+  .fig-scroll { overflow-x: auto; padding-bottom: 6px; }
+  .figure svg { width: 100%; min-width: 760px; height: auto; }
+  .fig-hint {
+    display: none;
+    margin: 8px 0 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .figcaption {
+    margin-top: 12px;
+    max-width: 82ch;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: .03em;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .figcaption b { color: var(--ink); font-weight: 500; }
+  .svg-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    fill: var(--ink);
+  }
+  .svg-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: .06em;
+    fill: var(--muted);
+  }
+  .svg-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .svg-rail { stroke: var(--line); stroke-width: 1; }
+  .svg-arc {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: .9;
+    pointer-events: stroke;
+    transition: stroke-width .16s var(--ease), opacity .16s var(--ease);
+  }
+  .svg-arc:hover { stroke-width: 2.6; opacity: 1; }
+  .svg-arc--auto { stroke-dasharray: 4 4; }
+  .svg-dot { fill: var(--accent); }
+
+  .corr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+  }
+  .corr-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .corr-list li { border-bottom: 1px solid var(--line); }
+  .corr-item {
+    display: block;
+    width: 100%;
+    padding: 16px 14px 16px 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .16s var(--ease), padding-left .16s var(--ease), box-shadow .16s var(--ease);
+  }
+  .corr-item:hover { background: rgba(25, 22, 20, .035); }
+  .corr-item[aria-pressed="true"] {
+    background: rgba(43, 76, 155, .055);
+    box-shadow: inset 3px 0 0 var(--accent);
+    padding-left: 14px;
+  }
+  .corr-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-bottom: 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .corr-time { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .corr-route { color: var(--accent-ink); }
+  .corr-route .arr { color: var(--muted); padding: 0 2px; }
+  .corr-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: var(--olive);
+    white-space: nowrap;
+  }
+  .corr-state .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+  }
+  .corr-title {
+    display: block;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(19px, 1.75vw, 22px);
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .letter-wrap { position: sticky; top: 24px; scroll-margin-top: 20px; }
+  .letter-panel {
+    background: var(--cream-b);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--ink);
+    border-radius: 4px;
+    padding: clamp(22px, 2.6vw, 34px);
+  }
+  .letter-panel[hidden] { display: none; }
+  .letter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .letter-folio { color: var(--accent-ink); }
+  .letter-status { color: var(--olive); }
+  .letter-route {
+    margin: 0 0 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .letter-route b { color: var(--accent-ink); font-weight: 500; }
+  .letter-route .arr { padding: 0 4px; }
+  .letter-title {
+    margin: 0 0 16px;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 520;
+    font-size: clamp(24px, 2.3vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .letter-context {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .letter-result {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .letter-label {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .letter-result p:last-child {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .letter-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 22px;
+    margin: 22px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .letter-meta dt {
+    margin: 0 0 3px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .letter-meta dd {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .letter-meta .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .letter-panel:not([hidden]) { animation: letter-in .32s var(--ease) both; }
+    @keyframes letter-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+
+  /* ============================================================
+     02 · LAS FIRMAS
+     ============================================================ */
+  .firmas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line-ink);
+  }
+  .firma {
+    display: flex;
+    flex-direction: column;
+    padding: 26px 24px 0;
+    border-left: 1px solid var(--line-ink);
+  }
+  .firma:first-child { padding-left: 0; border-left: 0; }
+  .firma:last-child { padding-right: 0; }
+  .firma-role {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+  }
+  .firma h3 {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(23px, 2vw, 29px);
+    font-weight: 540;
+    line-height: 1.12;
+    letter-spacing: -.015em;
+    color: var(--cream);
+    text-wrap: balance;
+  }
+  .firma h3 em { font-style: italic; font-weight: 460; color: var(--accent-soft); }
+  .firma p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--on-ink-muted);
+    text-wrap: pretty;
+  }
+  .firma-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    margin: auto 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-ink);
+  }
+  .firma > p:not(.firma-role) { margin-bottom: 22px; }
+  .firma-stats dt {
+    margin: 0 0 5px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+  }
+  .firma-stats dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: var(--cream);
+    font-variant-numeric: tabular-nums;
+  }
+  .firma-stats div:first-child dd { color: var(--accent-soft); }
+
+  /* ============================================================
+     03 · LA FIRMA HUMANA
+     ============================================================ */
+  .dec-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, .68fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+  .decisiones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .decisiones li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .dec-num {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .decisiones h3 {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(21px, 2vw, 26px);
+    font-weight: 520;
+    line-height: 1.2;
+    letter-spacing: -.012em;
+    color: var(--ink);
+    max-width: 36ch;
+    text-wrap: balance;
+  }
+  .decisiones p {
+    margin: 0;
+    max-width: 64ch;
+    font-size: 16px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .pull {
+    margin: 0;
+    padding: 4px 0 4px 22px;
+    border-left: 2px solid var(--accent);
+  }
+  .pull p {
+    margin: 0;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(21px, 2vw, 26px);
+    font-style: italic;
+    font-weight: 440;
+    line-height: 1.32;
+    letter-spacing: -.01em;
+    color: var(--accent-ink);
+    text-wrap: pretty;
+  }
+  .pull .mono {
+    display: block;
+    margin-top: 14px;
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  /* ============================================================
+     04 · SIN HUMO + CIERRE
+     ============================================================ */
+  .abierto-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-ink);
+  }
+  .abierto-item {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 8px 28px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line-ink);
+  }
+  .abierto-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    white-space: nowrap;
+  }
+  .abierto-status .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+  }
+  .abierto-item h3 {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 520;
+    line-height: 1.2;
+    letter-spacing: -.012em;
+    color: var(--cream);
+  }
+  .abierto-item p {
+    margin: 0;
+    max-width: 66ch;
+    font-size: 16px;
+    line-height: 1.62;
+    color: var(--on-ink-muted);
+    text-wrap: pretty;
+  }
+
+  .closing {
+    margin-top: clamp(72px, 9vw, 120px);
+    padding-top: clamp(48px, 6vw, 72px);
+    border-top: 1px solid var(--line-ink);
+    text-align: center;
+  }
+  .closing h2 {
+    margin: 0 auto;
+    max-width: 17ch;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 520;
+    font-size: clamp(40px, 5.5vw, 76px);
+    line-height: 1.03;
+    letter-spacing: -.03em;
+    color: var(--cream);
+    text-wrap: balance;
+  }
+  .closing h2 em {
+    display: block;
+    font-style: italic;
+    font-weight: 460;
+    color: var(--accent-soft);
+    letter-spacing: -.025em;
+  }
+  .closing h2 .tail {
+    display: block;
+    margin-top: 18px;
+    font-size: .58em;
+    font-weight: 420;
+    letter-spacing: -.015em;
+    color: rgba(240, 231, 216, .82);
+  }
+  .closing-copy {
+    margin: 26px auto 0;
+    max-width: 56ch;
+    font-size: 17px;
+    line-height: 1.65;
+    color: rgba(240, 231, 216, .72);
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px 28px;
+    margin-top: 34px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 8px 8px 26px;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color .2s var(--ease);
+  }
+  .pill .arr {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    transition: transform .2s var(--ease), background-color .2s var(--ease);
+  }
+  .pill:hover { background: var(--cream-b); }
+  .pill:hover .arr { background: var(--accent); transform: translateX(2px); }
+  .link-cream {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(240, 231, 216, .4);
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 500;
+    opacity: .82;
+    transition: opacity .16s var(--ease), border-color .16s var(--ease);
+  }
+  .link-cream:hover { opacity: 1; border-color: var(--accent-soft); }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-ink);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: rgba(240, 231, 216, .5);
+  }
+
+  /* ============================================================
+     MOVIMIENTO FIRMA (una sola vez, en la portada)
+     ============================================================ */
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead .kicker,
+    .masthead h1,
+    .masthead .lead,
+    .masthead .hero-meta,
+    .masthead .toc,
+    .masthead .databand {
+      animation: rise 900ms var(--ease) both;
+    }
+    .masthead h1 { animation-delay: .06s; }
+    .masthead .lead { animation-delay: .12s; }
+    .masthead .hero-meta { animation-delay: .18s; }
+    .masthead .toc { animation-delay: .24s; }
+    .masthead .databand { animation-delay: .30s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1040px) {
+    .firmas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .firma { padding: 24px 24px 28px; border-left: 1px solid var(--line-ink); border-bottom: 1px solid var(--line-ink); }
+    .firma:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .firma:nth-child(even) { padding-right: 0; }
+    .firma:nth-last-child(-n+2) { border-bottom: 0; }
+  }
+  @media (max-width: 940px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .toc { max-width: 620px; }
+    .corr { grid-template-columns: minmax(0, 1fr); }
+    .letter-wrap { position: static; }
+    .dec-grid { grid-template-columns: minmax(0, 1fr); }
+    .pull { max-width: 46ch; }
+  }
+  @media (max-width: 760px) {
+    .wrap { width: min(var(--max), 100% - 40px); }
+    .masthead-bar { align-items: flex-start; flex-direction: column; gap: 10px; padding: 16px 0; }
+    .masthead-edition { text-align: left; }
+    .brand small { display: none; }
+    .databand { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .databand > div { padding: 18px 16px 20px; }
+    .databand > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .databand > div:nth-child(even) { padding-right: 0; }
+    .databand > div:nth-child(n+3) { border-top: 1px solid var(--line-ink); }
+    .fig-hint { display: block; }
+    .abierto-item { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .abierto-status { padding-top: 0; }
+  }
+  @media (max-width: 600px) {
+    .firmas { grid-template-columns: minmax(0, 1fr); }
+    .firma,
+    .firma:nth-child(odd),
+    .firma:nth-child(even) {
+      padding: 22px 0 24px;
+      border-left: 0;
+      border-bottom: 1px solid var(--line-ink);
+    }
+    .firma:last-child { border-bottom: 0; padding-bottom: 0; }
+    .decisiones li { grid-template-columns: 44px minmax(0, 1fr); gap: 6px 14px; }
+    .letter-meta { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .corr-state { margin-left: 0; }
+  }
+  @media (max-width: 420px) {
+    .hero-meta { display: grid; gap: 6px; }
+    .hero-meta span + span::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#correspondencia">Saltar a la correspondencia</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-bar">
+      <span class="brand">ALEJOMORENO<span class="ai">.AI</span><small>Diario de la operación</small></span>
+      <span class="masthead-edition">Nº 01 · 22 dic 2026 · Hora de Madrid</span>
+    </div>
+
+    <div class="hero">
+      <div>
+        <p class="kicker">Operación en abierto · Edición de hoy</p>
+        <h1>Mientras vivo,<br><em>la operación sigue.</em></h1>
+        <p class="lead">Esto no es un dashboard. Es el diario de un día real: <b>siete traspasos</b> entre conversaciones de IA, <b>cuatro decisiones</b> que solo podía tomar una persona y un negocio que no se para cuando su dueño se va.</p>
+        <p class="hero-meta"><span>Madrid · 21–22 dic 2026</span><span>Datos reales del loop</span><span>Sin métricas de vanidad</span></p>
+      </div>
+
+      <nav class="toc" aria-label="En este número">
+        <p class="toc-title">En este número</p>
+        <ol>
+          <li><a href="#correspondencia"><span class="toc-num">01</span><span class="toc-name">La correspondencia</span><span class="toc-page">7 traspasos</span></a></li>
+          <li><a href="#firmas"><span class="toc-num">02</span><span class="toc-name">Las firmas</span><span class="toc-page">3 conversaciones + tú</span></a></li>
+          <li><a href="#decisiones"><span class="toc-num">03</span><span class="toc-name">La firma humana</span><span class="toc-page">4 decisiones</span></a></li>
+          <li><a href="#abierto"><span class="toc-num">04</span><span class="toc-name">Sin humo</span><span class="toc-page">Lo que falta</span></a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <dl class="databand">
+      <div><dt>Traspasos entre conversaciones</dt><dd>7</dd></div>
+      <div><dt>Conversaciones</dt><dd>3</dd></div>
+      <div><dt>Decisiones humanas</dt><dd>4</dd></div>
+      <div><dt>Commits verificados</dt><dd>5</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== 01 · LA CORRESPONDENCIA ===================== -->
+  <section class="section" id="correspondencia">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="folio">01 — La correspondencia</p>
+        <h2>Las conversaciones se pasan el trabajo. <em>Nadie lo empuja.</em></h2>
+        <p class="section-lede">Cada fila es un traspaso real: una conversación le pide algo a otra, la otra lo hace, lo prueba y lo cierra. Elige una carta para leer el encargo y el resultado.</p>
+      </header>
+
+      <figure class="figure">
+        <div class="fig-scroll">
+          <svg viewBox="0 0 1200 396" role="img" aria-labelledby="fig-title fig-desc">
+            <title id="fig-title">Mapa de la correspondencia del día</title>
+            <desc id="fig-desc">Siete traspasos entre tres conversaciones: cinco desde CLUETRAIN hacia SOPORTE, con firma humana, y dos desde CLUETRAIN hacia CLUETRAIN: ADS Y LANDINGS, de riesgo bajo y despachados solos.</desc>
+
+            <!-- Raíles -->
+            <g aria-hidden="true">
+              <line class="svg-rail" x1="240" y1="52" x2="240" y2="374"/>
+              <line class="svg-rail" x1="600" y1="52" x2="600" y2="374"/>
+              <line class="svg-rail" x1="960" y1="52" x2="960" y2="374"/>
+              <text class="svg-label" x="240" y="26" text-anchor="middle">CLUETRAIN</text>
+              <text class="svg-label" x="600" y="26" text-anchor="middle">CLUETRAIN: ADS Y LANDINGS</text>
+              <text class="svg-label" x="960" y="26" text-anchor="middle">SOPORTE</text>
+              <text class="svg-sub" x="240" y="44" text-anchor="middle">estudios · landings · growth</text>
+              <text class="svg-sub" x="600" y="44" text-anchor="middle">landings · anuncios</text>
+              <text class="svg-sub" x="960" y="44" text-anchor="middle">producción</text>
+            </g>
+
+            <!-- Traspasos 1–5: con firma humana -->
+            <g aria-hidden="true">
+              <text class="svg-time" x="24" y="92">23:46</text>
+              <g>
+                <title>23:46 · CLUETRAIN → SOPORTE · Aviso y versión en inglés para la ruta de residencia</title>
+                <path class="svg-arc" d="M240 88 C480 110, 720 110, 960 88"/>
+                <circle class="svg-dot" cx="240" cy="88" r="3.5"/>
+                <circle class="svg-dot" cx="960" cy="88" r="3.5"/>
+              </g>
+
+              <text class="svg-time" x="24" y="134">00:43</text>
+              <g>
+                <title>00:43 · CLUETRAIN → SOPORTE · Ruta de Visa M al correo automático</title>
+                <path class="svg-arc" d="M240 130 C480 152, 720 152, 960 130"/>
+                <circle class="svg-dot" cx="240" cy="130" r="3.5"/>
+                <circle class="svg-dot" cx="960" cy="130" r="3.5"/>
+              </g>
+
+              <text class="svg-time" x="24" y="176">00:54</text>
+              <g>
+                <title>00:54 · CLUETRAIN → SOPORTE · Corregir el asunto del correo de Visa M</title>
+                <path class="svg-arc" d="M240 172 C480 194, 720 194, 960 172"/>
+                <circle class="svg-dot" cx="240" cy="172" r="3.5"/>
+                <circle class="svg-dot" cx="960" cy="172" r="3.5"/>
+              </g>
+
+              <text class="svg-time" x="24" y="218">00:56</text>
+              <g>
+                <title>00:56 · CLUETRAIN → SOPORTE · Verificar los 3 pasos y todos los requisitos</title>
+                <path class="svg-arc" d="M240 214 C480 236, 720 236, 960 214"/>
+                <circle class="svg-dot" cx="240" cy="214" r="3.5"/>
+                <circle class="svg-dot" cx="960" cy="214" r="3.5"/>
+              </g>
+
+              <text class="svg-time" x="24" y="260">20:09</text>
+              <g>
+                <title>20:09 · CLUETRAIN → SOPORTE · Rutas de Nómada Digital ES/EN en producción</title>
+                <path class="svg-arc" d="M240 256 C480 278, 720 278, 960 256"/>
+                <circle class="svg-dot" cx="240" cy="256" r="3.5"/>
+                <circle class="svg-dot" cx="960" cy="256" r="3.5"/>
+              </g>
+
+              <!-- Traspasos 6–7: riesgo bajo, sin firma humana -->
+              <text class="svg-time" x="24" y="302">20:44</text>
+              <g>
+                <title>20:44 · CLUETRAIN → ADS Y LANDINGS · Brief SEO+AIO de arraigo</title>
+                <path class="svg-arc svg-arc--auto" d="M240 298 C360 316, 480 316, 600 298"/>
+                <circle class="svg-dot" cx="240" cy="298" r="3.5"/>
+                <circle class="svg-dot" cx="600" cy="298" r="3.5"/>
+              </g>
+
+              <text class="svg-time" x="24" y="344">21:28</text>
+              <g>
+                <title>21:28 · CLUETRAIN → ADS Y LANDINGS · Brief v2 de Arraigo social</title>
+                <path class="svg-arc svg-arc--auto" d="M240 340 C360 358, 480 358, 600 340"/>
+                <circle class="svg-dot" cx="240" cy="340" r="3.5"/>
+                <circle class="svg-dot" cx="600" cy="340" r="3.5"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <p class="fig-hint">Desliza para ver el mapa →</p>
+        <figcaption class="figcaption"><b>Fig. 01</b> — Siete traspasos entre tres conversaciones. Línea continua: tocaba producción y esperó la firma de Alejo. Línea discontinua: riesgo bajo, se despachó solo. Horas en Europe/Madrid.</figcaption>
+      </figure>
+
+      <div class="corr">
+        <ol class="corr-list" aria-label="Traspasos del día">
+          <li>
+            <button class="corr-item" type="button" data-target="carta-1" aria-pressed="true" aria-controls="carta-1">
+              <span class="corr-top">
+                <span class="corr-time">23:46 → 00:27</span>
+                <span class="corr-route">CLUETRAIN <span class="arr">→</span> SOPORTE</span>
+                <span class="corr-state"><span class="dot"></span>Cerrado · 41 min</span>
+              </span>
+              <span class="corr-title">Aviso y versión en inglés para la ruta de residencia por correo.</span>
+            </button>
+          </li>
+          <li>
+            <button class="corr-item" type="button" data-target="carta-2" aria-pressed="false" aria-controls="carta-2">
+              <span class="corr-top">
+                <span class="corr-time">00:43 → 00:47</span>
+                <span class="corr-route">CLUETRAIN <span class="arr">→</span> SOPORTE</span>
+                <span class="corr-state"><span class="dot"></span>Cerrado · 3 min</span>
+              </span>
+              <span class="corr-title">Añadir la ruta de Visa M al correo automático de la landing.</span>
+            </button>
+          </li>
+          <li>
+            <button class="corr-item" type="button" data-target="carta-3" aria-pressed="false" aria-controls="carta-3">
+              <span class="corr-top">
+                <span class="corr-time">00:54 → 01:00</span>
+                <span class="corr-route">CLUETRAIN <span class="arr">→</span> SOPORTE</span>
+                <span class="corr-state"><span class="dot"></span>Cerrado · 6 min</span>
+              </span>
+              <span class="corr-title">Corregir el asunto del correo de Visa M.</span>
+            </button>
+          </li>
+          <li>
+            <button class="corr-item" type="button" data-target="carta-4" aria-pressed="false" aria-controls="carta-4">
+              <span class="corr-top">
+                <span class="corr-time">00:56 → 01:00</span>
+                <span class="corr-route">CLUETRAIN <span class="arr">→</span> SOPORTE</span>
+                <span class="corr-state"><span class="dot"></span>Cerrado · 5 min</span>
+              </span>
+              <span class="corr-title">Verificar que el correo de Visa M lleve los 3 pasos y todos los requisitos.</span>
+            </button>
+          </li>
+          <li>
+            <button class="corr-item" type="button" data-target="carta-5" aria-pressed="false" aria-controls="carta-5">
+              <span class="corr-top">
+                <span class="corr-time">20:09 → 20:22</span>
+                <span class="corr-route">CLUETRAIN <span class="arr">→</span> SOPORTE</span>
+                <span class="corr-state"><span class="dot"></span>Cerrado · 13 min</span>
+              </span>
+              <span class="corr-title">Soportar las rutas de Nómada Digital ES/EN en producción.</span>
+            </button>
+          </li>
+          <li>
+            <button class="corr-item" type="button" data-target="carta-6" aria-pressed="false" aria-controls="carta-6">
+              <span class="corr-top">
+                <span class="corr-time">20:44 → 20:45</span>
+                <span class="corr-route">CLUETRAIN <span class="arr">→</span> ADS Y LANDINGS</span>
+                <span class="corr-state"><span class="dot"></span>Cerrado · 48 s</span>
+              </span>
+              <span class="corr-title">Entregar el brief SEO+AIO de arraigo como referencia.</span>
+            </button>
+          </li>
+          <li>
+            <button class="corr-item" type="button" data-target="carta-7" aria-pressed="false" aria-controls="carta-7">
+              <span class="corr-top">
+                <span class="corr-time">21:28 → 21:35</span>
+                <span class="corr-route">CLUETRAIN <span class="arr">→</span> ADS Y LANDINGS</span>
+                <span class="corr-state"><span class="dot"></span>Cerrado · 7 min</span>
+              </span>
+              <span class="corr-title">Actualizar la referencia al brief v2 de Arraigo social.</span>
+            </button>
+          </li>
+        </ol>
+
+        <aside class="letter-wrap" aria-live="polite">
+          <article class="letter-panel" id="carta-1" aria-labelledby="carta-1-title">
+            <div class="letter-head"><span class="letter-folio">Carta 01 / 07</span><span class="letter-status">Cerrado</span></div>
+            <p class="letter-route"><b>CLUETRAIN</b> <span class="arr">→</span> <b>SOPORTE</b></p>
+            <h3 class="letter-title" id="carta-1-title">Agregar meta.route.aviso y soporte lang=en a sendRouteEmail</h3>
+            <p class="letter-context">La landing de residencia ya enviaba la ruta por correo. Faltaban el aviso de los seis meses y el envío en inglés.</p>
+            <div class="letter-result">
+              <p class="letter-label">Resultado</p>
+              <p>Commit 938955d en SOFI-Dev. sendRouteEmail y leadsCapture aceptan el formulario colombian-residency-ruta, el correo sale en inglés y el aviso se ve en texto y HTML. Probado en producción con sent y already_sent.</p>
+            </div>
+            <dl class="letter-meta">
+              <div><dt>Traspaso</dt><dd class="mono">20261221-1746-001</dd></div>
+              <div><dt>Firma</dt><dd>Aprobado por Alejo</dd></div>
+              <div><dt>Riesgo</dt><dd>Medio</dd></div>
+              <div><dt>Commit</dt><dd class="mono">938955d</dd></div>
+              <div><dt>Creado</dt><dd class="mono">23:46 · 21 dic</dd></div>
+              <div><dt>Cerrado</dt><dd class="mono">00:27 · 22 dic</dd></div>
+            </dl>
+          </article>
+
+          <article class="letter-panel" id="carta-2" aria-labelledby="carta-2-title" hidden>
+            <div class="letter-head"><span class="letter-folio">Carta 02 / 07</span><span class="letter-status">Cerrado</span></div>
+            <p class="letter-route"><b>CLUETRAIN</b> <span class="arr">→</span> <b>SOPORTE</b></p>
+            <h3 class="letter-title" id="carta-2-title">Agregar formId visa-m-colombia-ruta a ALLOWED_ROUTE_FORM_IDS en leadsCapture</h3>
+            <p class="letter-context">La landing /visa-m-colombia/ ya tenía su formulario de ruta. El backend todavía no reconocía su formId.</p>
+            <div class="letter-result">
+              <p class="letter-label">Resultado</p>
+              <p>Commit aad46ef. leadsCapture acepta visa-m-colombia-ruta y el correo de ruta sale para el perfil pensionado: sent y already_sent en producción. Solo leadsCapture quedó ACTIVE.</p>
+            </div>
+            <dl class="letter-meta">
+              <div><dt>Traspaso</dt><dd class="mono">20261221-1843-001</dd></div>
+              <div><dt>Firma</dt><dd>Aprobado por Alejo</dd></div>
+              <div><dt>Riesgo</dt><dd>Medio</dd></div>
+              <div><dt>Commit</dt><dd class="mono">aad46ef</dd></div>
+              <div><dt>Creado</dt><dd class="mono">00:43 · 22 dic</dd></div>
+              <div><dt>Cerrado</dt><dd class="mono">00:47 · 22 dic</dd></div>
+            </dl>
+          </article>
+
+          <article class="letter-panel" id="carta-3" aria-labelledby="carta-3-title" hidden>
+            <div class="letter-head"><span class="letter-folio">Carta 03 / 07</span><span class="letter-status">Cerrado</span></div>
+            <p class="letter-route"><b>CLUETRAIN</b> <span class="arr">→</span> <b>SOPORTE</b></p>
+            <h3 class="letter-title" id="carta-3-title">Corregir asunto, encabezado e intro del correo de ruta para la landing Visa M (formId visa-m-colombia-ruta)</h3>
+            <p class="letter-context">Alejo detectó que el correo de Visa M llegaba con el asunto de residencia: «Tu ruta de residencia en Colombia».</p>
+            <div class="letter-result">
+              <p class="letter-label">Resultado</p>
+              <p>Commit 1b7127f. El correo de Visa M usa «Tu ruta de Visa M en Colombia» en asunto, encabezado e intro, sin tocar los correos de residencia ES/EN.</p>
+            </div>
+            <dl class="letter-meta">
+              <div><dt>Traspaso</dt><dd class="mono">20261221-1854-001</dd></div>
+              <div><dt>Firma</dt><dd>Aprobado por Alejo</dd></div>
+              <div><dt>Riesgo</dt><dd>Medio</dd></div>
+              <div><dt>Commit</dt><dd class="mono">1b7127f</dd></div>
+              <div><dt>Creado</dt><dd class="mono">00:54 · 22 dic</dd></div>
+              <div><dt>Cerrado</dt><dd class="mono">01:00 · 22 dic</dd></div>
+            </dl>
+          </article>
+
+          <article class="letter-panel" id="carta-4" aria-labelledby="carta-4-title" hidden>
+            <div class="letter-head"><span class="letter-folio">Carta 04 / 07</span><span class="letter-status">Cerrado</span></div>
+            <p class="letter-route"><b>CLUETRAIN</b> <span class="arr">→</span> <b>SOPORTE</b></p>
+            <h3 class="letter-title" id="carta-4-title">Verificar con payload real que el correo de ruta Visa M incluya los 3 pasos y todos los requisitos completos de cada paso</h3>
+            <p class="letter-context">No bastaba con que el correo saliera: tenía que llevar la ruta completa.</p>
+            <div class="letter-result">
+              <p class="letter-label">Resultado</p>
+              <p>Verificado con el payload real de pensionado: 3 pasos y 12 requisitos en texto y HTML; sent y already_sent en producción. Mismo commit 1b7127f.</p>
+            </div>
+            <dl class="letter-meta">
+              <div><dt>Traspaso</dt><dd class="mono">20261221-1856-001</dd></div>
+              <div><dt>Firma</dt><dd>Aprobado por Alejo</dd></div>
+              <div><dt>Riesgo</dt><dd>Medio</dd></div>
+              <div><dt>Commit</dt><dd class="mono">1b7127f</dd></div>
+              <div><dt>Creado</dt><dd class="mono">00:56 · 22 dic</dd></div>
+              <div><dt>Cerrado</dt><dd class="mono">01:00 · 22 dic</dd></div>
+            </dl>
+          </article>
+
+          <article class="letter-panel" id="carta-5" aria-labelledby="carta-5-title" hidden>
+            <div class="letter-head"><span class="letter-folio">Carta 05 / 07</span><span class="letter-status">Cerrado</span></div>
+            <p class="letter-route"><b>CLUETRAIN</b> <span class="arr">→</span> <b>SOPORTE</b></p>
+            <h3 class="letter-title" id="carta-5-title">Soportar productos VND-EMP y VND-OWN y las nuevas rutas de Visa de Nómada Digital (ES/EN) en leadsCapture y sendRouteEmail</h3>
+            <p class="letter-context">Las landings de Nómada Digital ES y EN ya estaban publicadas. Los formularios enviaban VND-EMP (empleado) y VND-OWN (dueño), pero el backend solo aceptaba la ruta de residencia.</p>
+            <div class="letter-result">
+              <p class="letter-label">Resultado</p>
+              <p>Commit 35c3b31. VND-EMP y VND-OWN confirmados en producción; leadsCapture acepta los dos formIds nuevos y sendRouteEmail tiene copy de Nómada en ES y EN. Probado con payloads reales: sent y already_sent. Solo leadsCapture y sendRouteEmail ACTIVE.</p>
+            </div>
+            <dl class="letter-meta">
+              <div><dt>Traspaso</dt><dd class="mono">20261222-1409-001</dd></div>
+              <div><dt>Firma</dt><dd>Aprobado por Alejo</dd></div>
+              <div><dt>Riesgo</dt><dd>Medio</dd></div>
+              <div><dt>Commit</dt><dd class="mono">35c3b31</dd></div>
+              <div><dt>Creado</dt><dd class="mono">20:09 · 22 dic</dd></div>
+              <div><dt>Cerrado</dt><dd class="mono">20:22 · 22 dic</dd></div>
+            </dl>
+          </article>
+
+          <article class="letter-panel" id="carta-6" aria-labelledby="carta-6-title" hidden>
+            <div class="letter-head"><span class="letter-folio">Carta 06 / 07</span><span class="letter-status">Cerrado</span></div>
+            <p class="letter-route"><b>CLUETRAIN</b> <span class="arr">→</span> <b>ADS Y LANDINGS</b></p>
+            <h3 class="letter-title" id="carta-6-title">Usar el brief de paridad SEO+AIO de arraigo (España) como referencia para landings y anuncios</h3>
+            <p class="letter-context">Brief informativo: no autorizaba publicar landings ni tocar Google Ads.</p>
+            <div class="letter-result">
+              <p class="letter-label">Resultado</p>
+              <p>Recibido y leído; verificado el estudio en la web. Queda como insumo para cuando Alejo lo pida, sin copiar contenido, precios ni reseñas ajenas.</p>
+            </div>
+            <dl class="letter-meta">
+              <div><dt>Traspaso</dt><dd class="mono">20261222-1444-001</dd></div>
+              <div><dt>Firma</dt><dd>No requerida · riesgo bajo</dd></div>
+              <div><dt>Riesgo</dt><dd>Bajo</dd></div>
+              <div><dt>Commit</dt><dd class="mono">—</dd></div>
+              <div><dt>Creado</dt><dd class="mono">20:44 · 22 dic</dd></div>
+              <div><dt>Cerrado</dt><dd class="mono">20:45 · 22 dic</dd></div>
+            </dl>
+          </article>
+
+          <article class="letter-panel" id="carta-7" aria-labelledby="carta-7-title" hidden>
+            <div class="letter-head"><span class="letter-folio">Carta 07 / 07</span><span class="letter-status">Cerrado</span></div>
+            <p class="letter-route"><b>CLUETRAIN</b> <span class="arr">→</span> <b>ADS Y LANDINGS</b></p>
+            <h3 class="letter-title" id="carta-7-title">Actualizar la referencia al brief de mercado v2 de Arraigo social (hechos, metas y territorios)</h3>
+            <p class="letter-context">El brief anterior se sustituyó en la misma ruta: ahora son hechos y metas, no un manual de SEO.</p>
+            <div class="letter-result">
+              <p class="letter-label">Resultado</p>
+              <p>Brief v2 leído; la referencia obsoleta se sustituyó en prototype/arraigo-sociolaboral/README.md y en el estado del proyecto. Commit 7acbec9 en cluetrain-mvp1.</p>
+            </div>
+            <dl class="letter-meta">
+              <div><dt>Traspaso</dt><dd class="mono">20261222-1528-001</dd></div>
+              <div><dt>Firma</dt><dd>No requerida · riesgo bajo</dd></div>
+              <div><dt>Riesgo</dt><dd>Bajo</dd></div>
+              <div><dt>Commit</dt><dd class="mono">7acbec9</dd></div>
+              <div><dt>Creado</dt><dd class="mono">21:28 · 22 dic</dd></div>
+              <div><dt>Cerrado</dt><dd class="mono">21:35 · 22 dic</dd></div>
+            </dl>
+          </article>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 · LAS FIRMAS ===================== -->
+  <section class="section section--dark" id="firmas">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="folio">02 — Quién escribe</p>
+        <h2>No hay muñequitos. <em>Hay firmas.</em></h2>
+        <p class="section-lede">Cada conversación tiene un oficio y un nombre. Se pasan el trabajo como se pasan las notas en una redacción: con hora, con firma y con responsable.</p>
+      </header>
+
+      <div class="firmas">
+        <article class="firma">
+          <p class="firma-role">Estudios, landings y growth</p>
+          <h3>CLUETRAIN</h3>
+          <p>Lee el mercado, escribe los briefs, construye los prototipos y decide a quién pedir ayuda. Si algo toca producción, lo pasa a SOPORTE y espera la firma.</p>
+          <dl class="firma-stats">
+            <div><dt>Entregó</dt><dd>7</dd></div>
+            <div><dt>Recibió</dt><dd>0</dd></div>
+          </dl>
+        </article>
+
+        <article class="firma">
+          <p class="firma-role">Landings y anuncios</p>
+          <h3>CLUETRAIN: <em>ADS Y LANDINGS</em></h3>
+          <p>Recibe los briefs de mercado y los convierte en landings y anuncios. Trabaja con lo que el estudio ya demostró; no inventa cifras.</p>
+          <dl class="firma-stats">
+            <div><dt>Recibió</dt><dd>2</dd></div>
+            <div><dt>Cerró</dt><dd>2</dd></div>
+          </dl>
+        </article>
+
+        <article class="firma">
+          <p class="firma-role">Producción</p>
+          <h3>SOPORTE</h3>
+          <p>La única conversación con llave de producción. Recibe el traspaso, despliega, prueba con datos reales y cierra con commit. No toca nada que no esté en el encargo.</p>
+          <dl class="firma-stats">
+            <div><dt>Recibió</dt><dd>5</dd></div>
+            <div><dt>Cerró</dt><dd>5</dd></div>
+          </dl>
+        </article>
+
+        <article class="firma">
+          <p class="firma-role">La firma humana</p>
+          <h3>TÚ</h3>
+          <p>Decides lo que toca producción, presupuesto o criterio. Lo que es riesgo bajo no te espera; lo que importa, sí.</p>
+          <dl class="firma-stats">
+            <div><dt>Aprobaste</dt><dd>5</dd></div>
+            <div><dt>Sin tu firma</dt><dd>2</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 · LA FIRMA HUMANA ===================== -->
+  <section class="section" id="decisiones">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="folio">03 — La firma humana</p>
+        <h2>El sistema propone. <em>Tú firmas.</em></h2>
+        <p class="section-lede">Cuatro decisiones del día. Ninguna se podía automatizar: eran criterio, riesgo o negocio.</p>
+      </header>
+
+      <div class="dec-grid">
+        <ol class="decisiones">
+          <li>
+            <span class="dec-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Aprobar el traspaso a SOPORTE para las rutas de Nómada Digital.</h3>
+              <p>CLUETRAIN lo dejó listo a las 20:09. Trece minutos después, SOPORTE lo había desplegado, probado en producción y cerrado con commit.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dec-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Techo de CPC: 4,50 USD.</h3>
+              <p>La campaña de Nómada Digital EN podía pujar más. La cifra la firmaste tú.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dec-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Fuera las tres keywords que no estaban en inglés.</h3>
+              <p>La campaña quedó con 34 activas y 7 pausadas.</p>
+            </div>
+          </li>
+          <li>
+            <span class="dec-num" aria-hidden="true">04</span>
+            <div>
+              <h3>El brief de mercado son hechos y metas, no un manual.</h3>
+              <p>El cómo es del especialista que ejecuta. Los briefs de Arraigo se reescribieron con ese criterio.</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="pull">
+          <p>Los traspasos de riesgo bajo se despacharon solos. Los que tocaban producción esperaron tu firma.</p>
+          <span class="mono">Regla del loop</span>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 · SIN HUMO + CIERRE ===================== -->
+  <section class="section section--dark" id="abierto">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="folio">04 — Sin humo</p>
+        <h2>Lo que todavía <em>no está resuelto.</em></h2>
+        <p class="section-lede">Un sistema que solo enseña lo que sale bien es marketing. Esto sigue abierto, en revisión o pendiente de una decisión.</p>
+      </header>
+
+      <ul class="abierto-list">
+        <li class="abierto-item">
+          <span class="abierto-status"><span class="dot"></span>En revisión</span>
+          <div>
+            <h3>Los anuncios de Nómada Digital</h3>
+            <p>Los dos anuncios están activos y en revisión por Google. La campaña arranca cuando Google apruebe.</p>
+          </div>
+        </li>
+        <li class="abierto-item">
+          <span class="abierto-status"><span class="dot"></span>Pendiente de decisión</span>
+          <div>
+            <h3>El estudio diario de search terms</h3>
+            <p>El diseño está acordado. Falta un método fiable para ver resultados reales de Colombia y EE. UU., no los de España.</p>
+          </div>
+        </li>
+        <li class="abierto-item">
+          <span class="abierto-status"><span class="dot"></span>Bloqueado</span>
+          <div>
+            <h3>Arraigo social</h3>
+            <p>El brief v2 está hecho. Los productos de arraigo social, familiar y socioformativo todavía no existen en SOFI: sin ellos no hay landing ni campaña.</p>
+          </div>
+        </li>
+        <li class="abierto-item">
+          <span class="abierto-status"><span class="dot"></span>Pendiente</span>
+          <div>
+            <h3>El home de abogadosdemigracion</h3>
+            <p>Algunas tarjetas todavía muestran $540. El anuncio de Nómada ya está alineado.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="closing">
+        <h2>El humo se acabó. <em>Queda el trabajo.</em><span class="tail">Y el tiempo, para vivirlo.</span></h2>
+        <p class="closing-copy">No es un truco para trabajar más rápido. Es una operación que se sostiene sin mí: las reglas hacen lo que se repite, yo decido lo que importa. Lo que sobra es tiempo.</p>
+        <div class="actions">
+          <a class="pill" href="/servicios">Ver cómo trabajo <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link-cream" href="/agenda">Agendar diagnóstico →</a>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>alejomoreno.ai · Diario de la operación</span>
+        <span>Datos reales del loop · 21–22 dic 2026 · Hora de Madrid</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    const items = Array.from(document.querySelectorAll('.corr-item'));
+    const panels = Array.from(document.querySelectorAll('.letter-panel'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = window.matchMedia('(max-width: 940px)');
+
+    function select(item, moveFocus) {
+      const targetId = item.getAttribute('data-target');
+      items.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn === item ? 'true' : 'false');
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.id !== targetId;
+      });
+      if (moveFocus) item.focus();
+      if (narrow.matches) {
+        const active = document.getElementById(targetId);
+        if (active) {
+          const rect = active.getBoundingClientRect();
+          const outOfView = rect.top > window.innerHeight || rect.bottom < 0;
+          if (outOfView) {
+            active.scrollIntoView({
+              behavior: reduceMotion.matches ? 'auto' : 'smooth',
+              block: 'nearest'
+            });
+          }
+        }
+      }
+    }
+
+    items.forEach(function (item, index) {
+      item.addEventListener('click', function () {
+        select(item, false);
+      });
+      item.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        const nextIndex = (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        select(items[nextIndex], true);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
