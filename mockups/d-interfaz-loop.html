@@ -1,0 +1,2343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop — alejomoreno.ai</title>
+<meta name="description" content="Interfaz Loop: conversaciones, outcomes, decisiones y handoffs de la operación de alejomoreno.ai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f0e7d8;
+    --cream-b: #f8f2e8;
+    --ink: #191614;
+    --ink-2: #24201c;
+    --ink-soft: #3b352f;
+    --accent: #2b4c9b;
+    --accent-soft: #8fb0e8;
+    --accent-ink: #1f3a73;
+    --olive: #5a6640;
+    --live: #2f6b45;
+    --mid: #8a5a12;
+    --high: #a82a1e;
+    --muted: #6c6358;
+    --line: #d7cbb8;
+    --line-ink: rgba(240, 231, 216, .16);
+    --on-ink-muted: #a39b8e;
+    --tint: rgba(43, 76, 155, .055);
+    --tint-ink: rgba(25, 22, 20, .035);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; background: var(--cream); }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button, textarea { font: inherit; color: inherit; }
+  ::selection { background: var(--accent); color: var(--cream-b); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .side :focus-visible { outline-color: var(--accent-soft); }
+
+  /* Grano de película, como en alejomoreno.ai */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: .26;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+  }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 100;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: top .16s var(--ease);
+  }
+  .skip:focus { top: 16px; }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     APP SHELL
+     ============================================================ */
+  .app {
+    display: grid;
+    grid-template-columns: 282px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .side {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px 26px 26px;
+  }
+  .side-top { flex: none; }
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: .05em;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  .brand .ai { color: var(--accent-soft); }
+  .side-sub {
+    margin: 8px 0 0;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+    border-top: 1px solid var(--line-ink);
+  }
+  .nav-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 8px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-ink);
+    transition: padding-left .16s var(--ease), color .16s var(--ease);
+  }
+  .nav-num {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    color: var(--accent-soft);
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+    color: rgba(240, 231, 216, .7);
+    transition: color .16s var(--ease);
+  }
+  .nav-count {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: var(--on-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .nav-item:hover .nav-name { color: var(--cream); }
+  .nav-item[aria-current="page"] { padding-left: 12px; }
+  .nav-item[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--accent-soft);
+  }
+  .nav-item[aria-current="page"] .nav-name { color: var(--cream); }
+  .nav-item[aria-current="page"] .nav-count { color: var(--accent-soft); }
+  .nav-count[data-alert="true"] { color: var(--accent-soft); }
+
+  .side-foot { margin-top: auto; padding-top: 28px; }
+  .side-label {
+    margin: 0 0 10px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+  }
+  .side-live {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--cream);
+  }
+  .live-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    flex: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-soft);
+      opacity: 0;
+      animation: pulse 2.4s var(--ease) infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(.55); opacity: .75; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { opacity: 0; }
+    }
+  }
+  .side-meta {
+    margin: 0 0 4px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--on-ink-muted);
+  }
+  .side-note {
+    margin: 18px 0 0;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.65;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: rgba(240, 231, 216, .38);
+  }
+
+  /* ---------- Main ---------- */
+  .main {
+    min-width: 0;
+    padding: 24px clamp(24px, 4vw, 56px) 40px;
+  }
+  .topline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .view { padding-top: 30px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .view:not([hidden]) { animation: view-in .28s var(--ease) both; }
+    @keyframes view-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  .view-head { max-width: 880px; margin-bottom: 26px; }
+  .folio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .folio::before { content: ""; width: 28px; height: 1px; background: currentColor; flex: none; }
+  .view-head h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 550;
+    font-size: clamp(36px, 4vw, 54px);
+    line-height: 1.03;
+    letter-spacing: -.026em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .view-head h1 em {
+    font-style: italic;
+    font-weight: 460;
+    color: var(--accent-ink);
+    letter-spacing: -.02em;
+  }
+  .view-lede {
+    margin: 16px 0 0;
+    max-width: 64ch;
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  /* ---------- Banda de datos ---------- */
+  .statband {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .statband > div { padding: 14px 18px 16px; border-left: 1px solid var(--line); }
+  .statband > div:first-child { padding-left: 0; border-left: 0; }
+  .statband > div:last-child { padding-right: 0; }
+  .stat-label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .statband strong {
+    font-family: var(--serif);
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .statband > div:first-child strong { color: var(--accent-ink); }
+
+  /* ---------- Master / detail ---------- */
+  .master {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    gap: clamp(24px, 3.5vw, 44px);
+    align-items: start;
+  }
+
+  /* ---------- Conversaciones ---------- */
+  .conv-list { border-top: 1px solid var(--ink); }
+  .conv-item {
+    display: block;
+    width: 100%;
+    padding: 15px 14px 16px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .16s var(--ease), padding-left .16s var(--ease), box-shadow .16s var(--ease);
+  }
+  .conv-item:hover { background: var(--tint-ink); }
+  .conv-item[aria-pressed="true"] {
+    background: var(--tint);
+    box-shadow: inset 3px 0 0 var(--accent);
+    padding-left: 14px;
+  }
+  .conv-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 12px;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .conv-status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  .conv-status[data-status="working"] { color: var(--live); }
+  .conv-status .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .conv-turns { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .conv-name {
+    display: block;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(23px, 2.1vw, 29px);
+    font-weight: 520;
+    line-height: 1.1;
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .conv-role {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .detail {
+    position: sticky;
+    top: 24px;
+    padding: clamp(22px, 2.4vw, 32px);
+    background: var(--cream-b);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--ink);
+    border-radius: 4px;
+    scroll-margin-top: 14px;
+  }
+  .detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .detail-role {
+    margin: 0 0 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .detail h2 {
+    margin: 0 0 16px;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(32px, 3.2vw, 42px);
+    font-weight: 540;
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    color: var(--ink);
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .status-pill[data-status="working"] { color: var(--live); border-color: rgba(47, 107, 69, .35); }
+  .detail-block { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .detail-label {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .obj-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .obj-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .obj-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .empty-objectives {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .today-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .today-list li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .today-time {
+    padding-top: 2px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .detail-stats dt {
+    margin: 0 0 4px;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .detail-stats dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 540;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .detail-stats dd.small {
+    padding-top: 4px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Chips ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .16s var(--ease), color .16s var(--ease), background-color .16s var(--ease);
+  }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
+  .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+  .chip .n { font-family: var(--mono); font-size: 10px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Outcomes ---------- */
+  .outcome-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .outcome { border-bottom: 1px solid var(--line); }
+  .outcome-row {
+    display: grid;
+    grid-template-columns: 58px 96px minmax(0, 1fr) auto;
+    gap: 8px 20px;
+    align-items: start;
+    padding: 18px 0;
+  }
+  .outcome-date {
+    padding-top: 5px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .outcome-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding-top: 5px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .outcome-type .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .outcome-type[data-type="Página"] .dot { background: var(--olive); }
+  .outcome-type[data-type="Campaña"] .dot { background: var(--mid); }
+  .outcome-type[data-type="Contenido"] .dot { background: var(--muted); }
+  .outcome-title {
+    margin: 0 0 5px;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(21px, 1.9vw, 25px);
+    font-weight: 520;
+    line-height: 1.18;
+    letter-spacing: -.012em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .outcome-summary {
+    margin: 0;
+    max-width: 68ch;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .outcome-action { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 2px; }
+  .link-out {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    white-space: nowrap;
+    transition: border-color .16s var(--ease), color .16s var(--ease);
+  }
+  .link-out:hover { border-color: var(--accent); color: var(--accent); }
+  .preview-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color .16s var(--ease), background-color .16s var(--ease);
+  }
+  .preview-btn:hover { border-color: var(--ink); background: var(--cream-b); }
+  .preview-btn .chev { display: inline-block; transition: transform .2s var(--ease); }
+  .preview-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
+
+  .campaign-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 22px 32px;
+    margin: 0 0 20px 78px;
+    padding: 20px 22px;
+    background: var(--cream-b);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--ink);
+    border-radius: 4px;
+  }
+  .cp-label {
+    margin: 0 0 10px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 0; }
+  .cp-grid dt {
+    margin: 0 0 2px;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cp-grid dd { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+  .ad-preview { padding: 14px 16px; background: #fffdf8; border: 1px solid var(--line); border-radius: 4px; }
+  .ad-tag {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--ink);
+  }
+  .ad-url { margin-bottom: 2px; font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .ad-title { margin-bottom: 3px; font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--accent-ink); }
+  .ad-desc { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
+  .cp-metrics { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0; }
+  .cp-metrics dt {
+    margin: 0 0 4px;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cp-metrics dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 540;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .cp-note {
+    margin: 12px 0 0;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .03em;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* ---------- Decisiones ---------- */
+  .notice {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    background: var(--cream-b);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .notice[data-tone="ok"] { border-left-color: var(--live); }
+  .notice[data-tone="no"] { border-left-color: var(--high); }
+
+  .decision-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .decision {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 10px 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .decision-side { display: flex; flex-direction: column; gap: 8px; }
+  .decision-date {
+    padding-top: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .status-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .status-stamp .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .status-stamp[data-tone="pending"] { color: var(--mid); }
+  .status-stamp[data-tone="ok"] { color: var(--live); }
+  .status-stamp[data-tone="no"] { color: var(--high); }
+  .decision-title {
+    margin: 0 0 6px;
+    max-width: 46ch;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(21px, 1.95vw, 26px);
+    font-weight: 520;
+    line-height: 1.18;
+    letter-spacing: -.012em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .decision-context {
+    margin: 0;
+    max-width: 68ch;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .decision-source {
+    margin: 10px 0 0;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .decision-source b { color: var(--accent-ink); font-weight: 500; }
+  .decision-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 18px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease);
+  }
+  .btn-primary { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-danger { background: transparent; border-color: rgba(168, 42, 30, .4); color: var(--high); }
+  .btn-danger:hover { border-color: var(--high); background: rgba(168, 42, 30, .05); }
+
+  .decision-result {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-left: 2px solid var(--accent);
+    background: var(--tint);
+  }
+  .decision-result[data-tone="no"] { border-left-color: var(--high); background: rgba(168, 42, 30, .045); }
+  .res-label {
+    margin: 0 0 4px;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .decision-result[data-tone="no"] .res-label { color: var(--high); }
+  .res-value {
+    margin: 0;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: 21px;
+    font-style: italic;
+    font-weight: 480;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .res-detail { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+  .res-meta {
+    margin: 8px 0 0;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- Handoffs ---------- */
+  .handoff-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .handoff-list li { border-bottom: 1px solid var(--line); }
+  .handoff-item {
+    display: block;
+    width: 100%;
+    padding: 15px 14px 16px 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .16s var(--ease), padding-left .16s var(--ease), box-shadow .16s var(--ease);
+  }
+  .handoff-item:hover { background: var(--tint-ink); }
+  .handoff-item[aria-pressed="true"] {
+    background: var(--tint);
+    box-shadow: inset 3px 0 0 var(--accent);
+    padding-left: 14px;
+  }
+  .ho-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 12px;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ho-time { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ho-route { color: var(--accent-ink); }
+  .ho-route .arr { color: var(--muted); padding: 0 2px; }
+  .ho-state { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; white-space: nowrap; }
+  .ho-state .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .ho-state[data-status="done"] { color: var(--olive); }
+  .ho-state[data-status="needs_approval"] { color: var(--mid); }
+  .ho-state[data-status="dispatched"] { color: var(--accent-ink); }
+  .ho-state[data-status="blocked"] { color: var(--high); }
+  .ho-title {
+    display: block;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(18px, 1.65vw, 21px);
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .letter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .letter-folio { color: var(--accent-ink); }
+  .letter-route {
+    margin: 0 0 10px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .letter-route b { color: var(--accent-ink); font-weight: 500; }
+  .letter-route .arr { padding: 0 4px; }
+  .letter-title {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(22px, 2.15vw, 28px);
+    font-weight: 520;
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .letter-context {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .letter-block { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+  .letter-label {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .letter-block p:last-child { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+  .acceptance { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .acceptance li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.55; color: var(--ink); }
+  .acceptance li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .letter-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+    margin: 20px 0 0;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+  }
+  .letter-meta dt {
+    margin: 0 0 3px;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .letter-meta dd { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+  .letter-meta dd.mono { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; }
+  .ho-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .reject-form { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--cream); }
+  .reject-form label { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .reject-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 68px;
+    resize: vertical;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--cream-b);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .reject-form .reject-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+  /* ---------- Footer ---------- */
+  .main-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .reset {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .16s var(--ease), border-color .16s var(--ease);
+  }
+  .reset:hover { color: var(--ink); border-color: var(--ink); }
+
+  .noscript {
+    margin: 24px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    background: var(--cream-b);
+    font-size: 14px;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 240px minmax(0, 1fr); }
+    .side { padding: 24px 20px; }
+    .nav-item { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 6px; }
+    .nav-name { font-size: 18px; }
+    .campaign-preview { margin-left: 0; }
+  }
+  @media (max-width: 900px) {
+    .master { grid-template-columns: minmax(0, 1fr); }
+    .detail { position: static; }
+    .outcome-row { grid-template-columns: 54px 90px minmax(0, 1fr); }
+    .outcome-action { grid-column: 3; align-items: flex-start; flex-direction: row; padding-top: 4px; }
+  }
+  @media (max-width: 860px) {
+    .app { display: block; }
+    .side { position: static; height: auto; padding: 18px 20px 0; overflow: visible; }
+    .side-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .side-sub { margin: 0; text-align: right; }
+    .nav {
+      flex-direction: row;
+      margin-top: 14px;
+      border-top: 1px solid var(--line-ink);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex: none;
+      padding: 12px 16px 11px 0;
+      margin-right: 14px;
+      border-bottom: 0;
+      white-space: nowrap;
+    }
+    .nav-item[aria-current="page"] { padding-left: 0; box-shadow: inset 0 -2px 0 var(--accent-soft); }
+    .nav-item[aria-current="page"]::before { display: none; }
+    .nav-num { display: none; }
+    .nav-name { font-size: 18px; }
+    .side-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+      margin-top: 0;
+      padding: 11px 0 12px;
+      border-top: 1px solid var(--line-ink);
+    }
+    .side-label, .side-note { display: none; }
+    .side-live { margin: 0; font-size: 16px; }
+    .side-meta { margin: 0; }
+    .main { padding: 18px 20px 36px; }
+    .view { padding-top: 22px; }
+  }
+  @media (max-width: 700px) {
+    .statband { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .statband > div { padding: 12px 14px 14px; }
+    .statband > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .statband > div:nth-child(even) { padding-right: 0; }
+    .statband > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .outcome-row { display: block; padding: 16px 0; }
+    .outcome-date { display: inline-block; margin-right: 14px; padding-top: 0; }
+    .outcome-type { padding-top: 0; }
+    .outcome-title { margin-top: 8px; }
+    .outcome-action { flex-direction: row; align-items: center; margin-top: 10px; }
+    .campaign-preview { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .decision { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px 0; }
+    .decision-side { flex-direction: row; align-items: center; gap: 12px; }
+    .letter-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 18px;
+      overflow: visible;
+    }
+    .nav-item {
+      margin-right: 0;
+      padding: 10px 0 9px;
+      border-bottom: 1px solid var(--line-ink);
+    }
+    .nav-name { font-size: 17px; }
+    .nav-count { font-size: 10px; }
+  }
+  @media (max-width: 480px) {
+    .side-top { display: block; }
+    .side-sub { text-align: left; margin-top: 6px; }
+    .detail-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .detail-stats dd { font-size: 20px; }
+    .cp-grid { grid-template-columns: minmax(0, 1fr); }
+    .letter-meta { grid-template-columns: minmax(0, 1fr); }
+    .ho-state { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<noscript><p class="noscript">La interfaz Loop necesita JavaScript para mostrar conversaciones, outcomes, decisiones y handoffs.</p></noscript>
+
+<div class="app">
+  <aside class="side">
+    <div class="side-top">
+      <a class="brand" href="#conversaciones">ALEJOMORENO<span class="ai">.AI</span></a>
+      <p class="side-sub">Interfaz Loop · Nº 01</p>
+    </div>
+
+    <nav class="nav" aria-label="Secciones del loop">
+      <a class="nav-item" href="#conversaciones" data-nav="conversaciones">
+        <span class="nav-num">01</span><span class="nav-name">Conversaciones</span><span class="nav-count" id="nav-count-conv">5</span>
+      </a>
+      <a class="nav-item" href="#outcomes" data-nav="outcomes">
+        <span class="nav-num">02</span><span class="nav-name">Outcomes</span><span class="nav-count" id="nav-count-out">14</span>
+      </a>
+      <a class="nav-item" href="#decisiones" data-nav="decisiones">
+        <span class="nav-num">03</span><span class="nav-name">Decisiones</span><span class="nav-count" id="nav-count-dec">4</span>
+      </a>
+      <a class="nav-item" href="#handoffs" data-nav="handoffs">
+        <span class="nav-num">04</span><span class="nav-name">Handoffs</span><span class="nav-count" id="nav-count-ho">1</span>
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <p class="side-label">Ahora mismo</p>
+      <p class="side-live"><span class="live-dot" aria-hidden="true"></span><span id="side-live-text">3 trabajando ahora</span></p>
+      <p class="side-meta">109 turnos hoy</p>
+      <p class="side-meta">Última actividad: hace 2 min</p>
+      <p class="side-meta">22 dic 2026 · Madrid</p>
+      <p class="side-note">Datos de ejemplo con hechos reales del hub · prototipo local</p>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topline">
+      <span>Loop / <span id="crumb">Conversaciones</span></span>
+      <span>Edición de ejemplo · 22 dic 2026</span>
+    </div>
+
+    <!-- ===================== 01 CONVERSACIONES ===================== -->
+    <section class="view" id="view-conversaciones" data-view="conversaciones" aria-labelledby="h-conversaciones">
+      <header class="view-head">
+        <p class="folio">01 — Conversaciones</p>
+        <h1 id="h-conversaciones">Quién está en el loop. <em>Y qué hace hoy.</em></h1>
+        <p class="view-lede">Cinco conversaciones con un oficio. Algunas tienen objetivos; otras todavía no. Elige una para ver su rol, sus objetivos y lo que hizo hoy.</p>
+      </header>
+
+      <div class="statband" id="conv-stats" aria-label="Resumen de conversaciones"></div>
+
+      <div class="master">
+        <div class="conv-list" id="conv-list" role="list" aria-label="Conversaciones del loop"></div>
+        <aside class="detail" id="conv-detail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ===================== 02 OUTCOMES ===================== -->
+    <section class="view" id="view-outcomes" data-view="outcomes" aria-labelledby="h-outcomes" hidden>
+      <header class="view-head">
+        <p class="folio">02 — Outcomes</p>
+        <h1 id="h-outcomes">Lo que dejó el trabajo. <em>Con enlaces.</em></h1>
+        <p class="view-lede">Estudios, páginas, campañas y contenido, del más nuevo al más viejo. Todo abre en su destino; las campañas se quedan aquí como preview de la API de Google Ads.</p>
+      </header>
+
+      <div class="chips" id="outcome-chips" role="group" aria-label="Filtrar outcomes por tipo"></div>
+      <ol class="outcome-list" id="outcome-list" aria-live="polite"></ol>
+    </section>
+
+    <!-- ===================== 03 DECISIONES ===================== -->
+    <section class="view" id="view-decisiones" data-view="decisiones" aria-labelledby="h-decisiones" hidden>
+      <header class="view-head">
+        <p class="folio">03 — Decisiones</p>
+        <h1 id="h-decisiones">Lo que espera tu firma. <em>De lo nuevo a lo viejo.</em></h1>
+        <p class="view-lede">Cada decisión dice si ya se tomó o si sigue esperándote. Las pendientes se resuelven aquí mismo.</p>
+      </header>
+
+      <div class="notice" id="decision-notice" role="status" hidden></div>
+      <div class="chips" id="decision-chips" role="group" aria-label="Filtrar decisiones"></div>
+      <ol class="decision-list" id="decision-list" aria-live="polite"></ol>
+    </section>
+
+    <!-- ===================== 04 HANDOFFS ===================== -->
+    <section class="view" id="view-handoffs" data-view="handoffs" aria-labelledby="h-handoffs" hidden>
+      <header class="view-head">
+        <p class="folio">04 — Handoffs</p>
+        <h1 id="h-handoffs">Lo que se pasan las conversaciones. <em>Con firma o sin ella.</em></h1>
+        <p class="view-lede">La bandeja de traspasos: qué pidió cada conversación, a quién, en qué acabó y cuáles esperan tu aprobación.</p>
+      </header>
+
+      <div class="notice" id="handoff-notice" role="status" hidden></div>
+      <div class="chips" id="handoff-chips" role="group" aria-label="Filtrar handoffs"></div>
+      <div class="master">
+        <ol class="handoff-list" id="handoff-list" aria-label="Handoffs entre conversaciones"></ol>
+        <aside class="detail letter-wrap" id="handoff-detail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <footer class="main-foot">
+      <span>alejomoreno.ai · Interfaz Loop · Datos de ejemplo con hechos reales del hub</span>
+      <button type="button" class="reset" id="reset-demo">Reiniciar demo</button>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     DATOS
+     ============================================================ */
+
+  var CONVERSATIONS = [
+    {
+      id: 'ads',
+      name: 'Ads y Landings',
+      role: 'Landings y anuncios sobre los estudios de Mercados.',
+      objectives: [
+        'Norte Ads a 30 días: 80 % IS por campaña Search activa, 10 % CTR y CPC medio ponderado ≤ 2 USD.',
+        'Sprints semanales por campaña y landings alineadas con cada estudio.'
+      ],
+      status: 'working',
+      statusLabel: 'Trabajando ahora',
+      turns: 24,
+      last: 'hace 2 min',
+      summary: 'Alineó Nómada Digital EN y levantó la campaña 25 de Arraigo sociolaboral.',
+      today: [
+        { time: '23:24', text: 'Dejó en la bandeja un handoff para Soporte: eventos nomad_* en GTM.' },
+        { time: '21:40', text: 'Recibió el brief v2 de Arraigo social y cerró la referencia.' },
+        { time: '20:44', text: 'Recibió el brief SEO+AIO de Arraigo para landings y anuncios.' },
+        { time: '18:20', text: 'Alineó el anuncio de Nómada EN y activó el segundo RSA.' },
+        { time: '16:05', text: 'Levantó la campaña 25 de Arraigo sociolaboral ES.' },
+        { time: '07:58', text: 'Vigilancia diaria de Ads: sin incidencias.' }
+      ],
+      sent: 1,
+      received: 2
+    },
+    {
+      id: 'posicionamiento',
+      name: 'Posicionamiento',
+      role: 'Contenido y posicionamiento en Wix, con revisión de Camila.',
+      objectives: [],
+      status: 'idle',
+      statusLabel: 'En espera',
+      turns: 11,
+      last: 'hace 6 min',
+      summary: 'Preparó hipótesis de contenido a partir del estudio de Arraigo social.',
+      today: [
+        { time: '23:18', text: 'Recibió de Mercados el encargo de hipótesis de Arraigo social.' },
+        { time: '22:40', text: 'Organizó las hipótesis de posicionamiento para revisión de Camila.' },
+        { time: '18:10', text: 'Revisó el calendario de contenido de Wix.' }
+      ],
+      sent: 0,
+      received: 1
+    },
+    {
+      id: 'soporte',
+      name: 'Soporte',
+      role: 'Producción de SOFI. La única conversación con llave de producción.',
+      objectives: [],
+      status: 'idle',
+      statusLabel: 'En espera',
+      turns: 14,
+      last: 'hace 18 min',
+      summary: 'Cerró los traspasos de Nómada Digital ES/EN y de Visa M con commits y pruebas reales.',
+      today: [
+        { time: '20:22', text: 'Cerró el traspaso de Nómada Digital ES/EN; commit 35c3b31.' },
+        { time: '20:16', text: 'Recibió el handoff aprobado por Alejo.' },
+        { time: '01:00', text: 'Cerró los traspasos de Visa M; commits aad46ef y 1b7127f.' },
+        { time: '00:27', text: 'Cerró el traspaso de aviso + lang=en; commit 938955d.' }
+      ],
+      sent: 0,
+      received: 5
+    },
+    {
+      id: 'mercados',
+      name: 'Mercados',
+      role: 'Estudios de mercado, prototipos y evidencia.',
+      objectives: [],
+      status: 'working',
+      statusLabel: 'Trabajando ahora',
+      turns: 42,
+      last: 'hace 4 min',
+      summary: 'Publicó el estudio de Nómada digital España y el brief v2 de Arraigo social.',
+      today: [
+        { time: '23:18', text: 'Envió a Posicionamiento las hipótesis de Arraigo social.' },
+        { time: '21:35', text: 'Cerró el traspaso del brief v2 con Ads y Landings; commit 7acbec9.' },
+        { time: '21:28', text: 'Envió el brief v2 de Arraigo social a Ads y Landings.' },
+        { time: '20:45', text: 'Cerró el traspaso del brief SEO+AIO de Arraigo.' },
+        { time: '20:09', text: 'Envió a Soporte el traspaso de Nómada Digital ES/EN; aprobado por Alejo.' },
+        { time: '17:00', text: 'Publicó el estudio de Nómada digital España: 173 keywords y brief.' },
+        { time: '13:00', text: 'Publicó el estudio España: 3.473 keywords, intención y quién aparece.' }
+      ],
+      sent: 9,
+      received: 0
+    },
+    {
+      id: 'interfaz',
+      name: 'Interfaz Loop',
+      role: 'La interfaz para ver el loop: conversaciones, outcomes, decisiones y handoffs.',
+      objectives: [
+        'Mostrar la operación del loop con buen gusto: conversaciones, outcomes, decisiones y handoffs en un solo lugar.'
+      ],
+      status: 'working',
+      statusLabel: 'Trabajando ahora',
+      turns: 18,
+      last: 'ahora',
+      summary: 'Armó la primera versión de la interfaz Loop con datos reales del hub.',
+      today: [
+        { time: '23:40', text: 'Armó las vistas de conversaciones, outcomes, decisiones y handoffs.' },
+        { time: '23:10', text: 'Revisó el Diario de la operación y el sistema visual.' }
+      ],
+      sent: 0,
+      received: 0
+    }
+  ];
+
+  var OUTCOMES = [
+    {
+      date: '22 dic', type: 'Estudio', title: 'Mercado España',
+      summary: '3.473 keywords y 5,65 M de búsquedas/mes. Ocho CSV, intención, quién aparece, cotizaciones y brief de mercado.',
+      url: 'https://cluetrain-mvp1-969963026129.europe-west1.run.app/market/espana'
+    },
+    {
+      date: '22 dic', type: 'Estudio', title: 'Nómada digital España',
+      summary: '173 keywords y 9.490 búsquedas/mes; 9 consultas manuales, 20 fichas de competidores y brief de mercado.',
+      url: 'https://cluetrain-mvp1-969963026129.europe-west1.run.app/market/espana-nomada'
+    },
+    {
+      date: '22 dic', type: 'Página', title: 'Visa Nómada Digital ES',
+      summary: 'Nueva landing publicada: formulario VND-EMP / VND-OWN, ruta V→M→R→nacionalidad y envío de la ruta por correo.',
+      url: 'https://www.abogadosdemigracion.com/visa-nomada-digital/'
+    },
+    {
+      date: '22 dic', type: 'Página', title: 'Digital Nomad Visa EN',
+      summary: 'Landing EN publicada con etiqueta de la campaña 2, selector empleado/dueño y ruta por correo.',
+      url: 'https://www.abogadosdemigracion.com/en/digital-nomad-visa/'
+    },
+    {
+      date: '22 dic', type: 'Página', title: 'Arraigo sociolaboral ES (2027)',
+      summary: 'Landing reemplazada y guía publicada: copy 2027, Claudia González como autora, schema y reseñas enlazadas.',
+      url: 'https://www.abogadosdemigracion.com/arraigo-laboral-espana/'
+    },
+    {
+      date: '22 dic', type: 'Campaña', title: '25 · Tráfico Arraigo Sociolaboral ES',
+      summary: 'Campaña nueva: 10 €/día, 12 keywords, geo España y un RSA en revisión por Google.',
+      campaign: {
+        id: '24657041958',
+        status: 'ENABLED / SERVING',
+        budget: '10 €/día',
+        bid: 'IS absoluto top 80 % · techo 1,00 €',
+        geo: 'España',
+        keywords: '12 activas · PHRASE',
+        ads: '1 RSA · 14 titulares / 4 descripciones',
+        policy: 'En revisión por Google',
+        adPreview: {
+          url: 'www.abogadosdemigracion.com/arraigo-laboral-espana',
+          title: 'Arraigo sociolaboral 2027',
+          desc: 'Preparamos y presentamos tu solicitud de arraigo sociolaboral de principio a fin.'
+        },
+        note: 'Preview de campaña · datos del hub al 22 dic 2026.'
+      }
+    },
+    {
+      date: '22 dic', type: 'Campaña', title: '2 · Digital Nomad Visa EN',
+      summary: 'Dos anuncios activos en revisión, techo de CPC 4,50 USD y 34 keywords activas.',
+      campaign: {
+        id: '22313192614',
+        status: 'ENABLED / SERVING',
+        budget: '40 €/día',
+        bid: 'IS top 80 % · techo 4,50 USD',
+        geo: 'Colombia · EE. UU. · Canadá · Reino Unido',
+        keywords: '34 activas · 7 pausadas',
+        ads: '2 RSA activos · en revisión por Google',
+        policy: 'En revisión por Google',
+        metrics: [
+          { label: 'Impresiones · 1–21 dic', value: '440' },
+          { label: 'Clics', value: '20' },
+          { label: 'Coste', value: '$59,41' },
+          { label: 'IS', value: '35,2 %' }
+        ],
+        note: 'Preview de campaña · datos del hub al 22 dic 2026.'
+      }
+    },
+    {
+      date: '22 dic', type: 'Contenido', title: 'Brief v2 de Arraigo social',
+      summary: 'Hechos, metas y territorios para landings y anuncios; reemplaza al brief anterior en la misma ruta.',
+      url: 'https://cluetrain-mvp1-969963026129.europe-west1.run.app/market/espana#brief-seo-aio'
+    },
+    {
+      date: '21 dic', type: 'Campaña', title: '24 · Tráfico Visa M ES',
+      summary: 'Campaña de Visa M: 19 keywords, geo Colombia y un RSA en revisión por Google.',
+      campaign: {
+        id: '24658760630',
+        status: 'ENABLED / SERVING',
+        budget: '10 M micros/día',
+        bid: 'TOP_OF_PAGE 80 % · puja de c18',
+        geo: 'Colombia',
+        keywords: '19 activas',
+        ads: '1 RSA · en revisión por Google',
+        policy: 'En revisión por Google',
+        note: 'Preview de campaña · datos del hub al 22 dic 2026.'
+      }
+    },
+    {
+      date: '21 dic', type: 'Campaña', title: '23 · Tráfico Residencia Amplia EN',
+      summary: 'Campaña EN: 13 keywords, geo Colombia y un RSA en revisión por Google.',
+      campaign: {
+        id: '24665240059',
+        status: 'ENABLED / SERVING',
+        budget: '10 M micros/día',
+        bid: 'TOP_OF_PAGE 80 % · techo 1,00',
+        geo: 'Colombia',
+        keywords: '13 activas',
+        ads: '1 RSA · 14 titulares / 4 descripciones',
+        policy: 'En revisión por Google',
+        note: 'Preview de campaña · datos del hub al 22 dic 2026.'
+      }
+    },
+    {
+      date: '21 dic', type: 'Página', title: 'Visa M Colombia',
+      summary: 'Landing enfocada solo en Visa M: 6 tarjetas M, ruta por correo y publicación en producción.',
+      url: 'https://www.abogadosdemigracion.com/visa-m-colombia/'
+    },
+    {
+      date: '21 dic', type: 'Página', title: 'Residencia colombiana ES',
+      summary: 'Landing actualizada: selector de 9 perfiles, requisitos clave, costos solo de gobierno y agenda real.',
+      url: 'https://www.abogadosdemigracion.com/residencia-colombiana/'
+    },
+    {
+      date: '21 dic', type: 'Contenido', title: 'No consigues cita de Cédula de Extranjería en Bogotá o Medellín',
+      summary: 'Post de Camila en la sala de prensa de abogadosdemigracion.com.co con datos de diciembre.',
+      url: 'https://abogadosdemigracion.com.co/sala-de-prensa/no-consigues-cita-cedula-extranjeria-bogota-medellin'
+    },
+    {
+      date: '15 dic', type: 'Contenido', title: 'Cada keyword es un mercado',
+      summary: 'Post en alejomoreno.ai sobre el prototipo de Cluetrain: leer el mercado antes de comprar la palabra.',
+      url: 'https://alejomoreno.ai/blog/cada-keyword-es-un-mercado'
+    }
+  ];
+
+  var DECISIONS_INITIAL = [
+    {
+      id: 'dec-diario', status: 'pending', date: 'Hoy', time: '',
+      source: 'Interfaz Loop',
+      title: '¿Integrar el Diario de la operación a alejomoreno.ai o mantenerlo en local?',
+      context: 'El mockup está listo y verificado en local, fuera del build. Falta decidir si se integra a la web y en qué ruta vive.',
+      options: ['Integrar a la web', 'Mantener en local']
+    },
+    {
+      id: 'dec-tarjetas', status: 'pending', date: 'Hoy', time: '',
+      source: 'Ads y Landings',
+      title: '¿Alinear las tarjetas del home de abogadosdemigracion que todavía muestran $540?',
+      context: 'El anuncio de Nómada ya está alineado con la landing nueva; en el home quedan tarjetas con el precio viejo.',
+      options: ['Alinear tarjetas', 'Dejar como está']
+    },
+    {
+      id: 'dec-serp', status: 'pending', date: 'Hoy', time: '',
+      source: 'Mercados · Posicionamiento',
+      title: '¿Aprobar presupuesto para un método fiable de SERP por país?',
+      context: 'El loop diario de search terms necesita ver resultados reales de Colombia y EE. UU., no los de España. Opciones: API SERP con location o VPN/proxy con salida real.',
+      options: ['Aprobar presupuesto', 'Posponer']
+    },
+    {
+      id: 'dec-laitom', status: 'pending', date: 'Hoy', time: '',
+      source: 'Mercados',
+      title: '¿Enviar el correo pendiente a LAITOM para cotizar arraigo sociolaboral?',
+      context: '10 de 11 despachos ya recibieron la solicitud. LAITOM no tiene formulario web: solo email y teléfono.',
+      options: ['Enviar correo', 'Dejar pendiente']
+    },
+    {
+      id: 'dec-cpc', status: 'decided', date: '22 dic', time: '21:40',
+      source: 'Ads y Landings',
+      title: 'Techo de CPC de Nómada Digital EN',
+      decision: '4,50 USD',
+      detail: 'Sube de 3,00 a 4,50 USD; se mantiene el objetivo de 80 % de impresiones.',
+      context: 'La campaña de Nómada Digital EN podía pujar más. La cifra la firmaste tú.'
+    },
+    {
+      id: 'dec-rsa2', status: 'decided', date: '22 dic', time: '20:55',
+      source: 'Ads y Landings',
+      title: 'Segundo anuncio de Nómada Digital EN',
+      decision: 'Activado',
+      detail: 'Queda en revisión por Google junto al anuncio principal; arranca cuando Google apruebe.',
+      context: 'El segundo RSA estaba en pausa esperando tu decisión.'
+    },
+    {
+      id: 'dec-kw', status: 'decided', date: '22 dic', time: '20:30',
+      source: 'Ads y Landings',
+      title: 'Keywords no inglesas de Nómada Digital EN',
+      decision: 'Pausadas las 3',
+      detail: 'La campaña queda con 34 keywords activas y 7 pausadas.',
+      context: 'Tres keywords en ruso y francés no encajaban con una landing en inglés.'
+    },
+    {
+      id: 'dec-handoff', status: 'decided', date: '22 dic', time: '20:16',
+      source: 'Mercados → Soporte',
+      title: 'Traspaso a Soporte de las rutas de Nómada Digital ES/EN',
+      decision: 'Aprobado y enviado',
+      detail: 'Soporte lo desplegó y probó en producción; cerrado en 13 minutos con commit 35c3b31.',
+      context: 'El handoff 20261222-1409-001 esperaba tu firma para tocar producción.'
+    },
+    {
+      id: 'dec-brief', status: 'decided', date: '22 dic', time: '13:20',
+      source: 'Mercados',
+      title: 'Alcance del brief de mercado',
+      decision: 'Hechos y metas',
+      detail: 'Sin how-to de SEO/AIO: el cómo es del especialista que ejecuta. Los briefs de Arraigo se reescribieron con ese criterio.',
+      context: 'Corrección de enfoque: un brief no le dice a un experto cómo hacer su trabajo.'
+    },
+    {
+      id: 'dec-arraigo', status: 'decided', date: '22 dic', time: '12:40',
+      source: 'Ads y Landings',
+      title: 'Landing de arraigo sociolaboral',
+      decision: 'Reemplazar y actualizar a 2027',
+      detail: 'La nueva landing sustituye a la anterior en la misma URL; la guía queda en /guia/ (commit 80c0758).',
+      context: 'La landing anterior seguía sirviendo arraigo laboral/sociolaboral con copy viejo.'
+    },
+    {
+      id: 'dec-publicar', status: 'decided', date: '21 dic', time: '18:10',
+      source: 'Mercados · Ads y Landings',
+      title: 'Publicación de las landings de Nómada Digital ES/EN',
+      decision: 'Publicar en producción',
+      detail: 'Publicadas con formularios VND-EMP / VND-OWN y consent.js + GTM (commit bf1a0ff).',
+      context: 'Los prototipos estaban verificados en local y faltaba el visto bueno para producción.'
+    },
+    {
+      id: 'dec-honorarios', status: 'decided', date: '21 dic', time: '11:30',
+      source: 'Mercados',
+      title: 'Honorarios legales en las tarjetas de residencia',
+      decision: 'Quitar todas las tarifas',
+      detail: 'Quedan solo la consulta de $80 y las tasas de gobierno; los honorarios se hablan en consulta.',
+      context: 'Las tarjetas mostraban honorarios legales que podían exponer la cuenta en Google Ads.'
+    }
+  ];
+
+  var HANDOFFS_INITIAL = [
+    {
+      id: '20261222-2324-001', status: 'needs_approval', timeLabel: '23:24',
+      createdLabel: '23:24 · 22 dic', closedLabel: '—',
+      from: 'Ads y Landings', to: 'Soporte',
+      request: 'Añadir los eventos nomad_* a GTM y verificar Consent Mode en las landings de Nómada Digital',
+      context: 'Las landings de Nómada ya tienen consent.js y GTM. Falta activar los eventos nomad_hero_submit, nomad_hero_success, nomad_route_email, nomad_route_email_error, nomad_consult_click, nomad_whatsapp_click y nomad_profile_select, y verificar que Consent Mode siga en denied por defecto.',
+      acceptance: [
+        'Añadir los 7 eventos a GTM sin tocar los de otras landings.',
+        'Verificar Consent Mode: denied por defecto; Aceptar → granted.',
+        'Probar en local y en vivo; no tocar Ads ni landings.'
+      ],
+      risk: 'Medio', approvalLabel: 'Espera tu firma', commit: '—',
+      result: '', repo: 'abogadosdemigracion'
+    },
+    {
+      id: '20261222-2318-001', status: 'dispatched', timeLabel: '23:18',
+      createdLabel: '23:18 · 22 dic', closedLabel: '—',
+      from: 'Mercados', to: 'Posicionamiento',
+      request: 'Preparar las hipótesis de posicionamiento de Arraigo social a partir del brief v2 y el estudio España',
+      context: 'El brief v2 de Arraigo social y el estudio España ya están publicados. Posicionamiento convierte los hallazgos en hipótesis de contenido para revisar con Camila antes de tocar Wix.',
+      risk: 'Bajo', approvalLabel: 'No requerida · riesgo bajo', commit: '—',
+      result: 'En curso · reclamado por Posicionamiento.', repo: 'cluetrain-mvp1'
+    },
+    {
+      id: '20261222-1528-001', status: 'done', timeLabel: '21:28',
+      createdLabel: '21:28 · 22 dic', closedLabel: '21:35 · 22 dic',
+      from: 'Mercados', to: 'Ads y Landings',
+      request: 'Actualizar la referencia al brief de mercado v2 de Arraigo social (hechos, metas y territorios)',
+      context: 'El brief anterior se sustituyó en la misma ruta: ahora son hechos y metas, no un manual de SEO.',
+      result: 'Brief v2 leído; la referencia obsoleta se sustituyó en prototype/arraigo-sociolaboral/README.md y en el estado del proyecto. Commit 7acbec9 en cluetrain-mvp1.',
+      risk: 'Bajo', approvalLabel: 'No requerida · riesgo bajo', commit: '7acbec9', repo: 'cluetrain-mvp1'
+    },
+    {
+      id: '20261222-1444-001', status: 'done', timeLabel: '20:44',
+      createdLabel: '20:44 · 22 dic', closedLabel: '20:45 · 22 dic',
+      from: 'Mercados', to: 'Ads y Landings',
+      request: 'Usar el brief de paridad SEO+AIO de arraigo (España) como referencia para landings y anuncios',
+      context: 'Brief informativo: no autorizaba publicar landings ni tocar Google Ads.',
+      result: 'Recibido y leído; verificado el estudio en la web. Queda como insumo para cuando Alejo lo pida, sin copiar contenido, precios ni reseñas ajenas.',
+      risk: 'Bajo', approvalLabel: 'No requerida · riesgo bajo', commit: '—', repo: 'cluetrain-mvp1'
+    },
+    {
+      id: '20261222-1409-001', status: 'done', timeLabel: '20:09',
+      createdLabel: '20:09 · 22 dic', closedLabel: '20:22 · 22 dic',
+      from: 'Mercados', to: 'Soporte',
+      request: 'Soportar productos VND-EMP y VND-OWN y las nuevas rutas de Visa de Nómada Digital (ES/EN) en leadsCapture y sendRouteEmail',
+      context: 'Las landings de Nómada Digital ES y EN ya estaban publicadas. Los formularios enviaban VND-EMP (empleado) y VND-OWN (dueño), pero el backend solo aceptaba la ruta de residencia.',
+      result: 'Commit 35c3b31. VND-EMP y VND-OWN confirmados en producción; leadsCapture acepta los dos formIds nuevos y sendRouteEmail tiene copy de Nómada en ES y EN. Probado con payloads reales: sent y already_sent. Solo leadsCapture y sendRouteEmail ACTIVE.',
+      risk: 'Medio', approvalLabel: 'Aprobado por Alejo', commit: '35c3b31', repo: 'Visa-de-Pensionado---Checklist-de-Documentos'
+    },
+    {
+      id: '20261221-1856-001', status: 'done', timeLabel: '00:56',
+      createdLabel: '00:56 · 22 dic', closedLabel: '01:00 · 22 dic',
+      from: 'Mercados', to: 'Soporte',
+      request: 'Verificar con payload real que el correo de ruta Visa M incluya los 3 pasos y todos los requisitos completos de cada paso',
+      context: 'No bastaba con que el correo saliera: tenía que llevar la ruta completa.',
+      result: 'Verificado con el payload real de pensionado: 3 pasos y 12 requisitos en texto y HTML; sent y already_sent en producción. Mismo commit 1b7127f.',
+      risk: 'Medio', approvalLabel: 'Aprobado por Alejo', commit: '1b7127f', repo: 'Visa-de-Pensionado---Checklist-de-Documentos'
+    },
+    {
+      id: '20261221-1854-001', status: 'done', timeLabel: '00:54',
+      createdLabel: '00:54 · 22 dic', closedLabel: '01:00 · 22 dic',
+      from: 'Mercados', to: 'Soporte',
+      request: 'Corregir asunto, encabezado e intro del correo de ruta para la landing Visa M (formId visa-m-colombia-ruta)',
+      context: 'Alejo detectó que el correo de Visa M llegaba con el asunto de residencia: «Tu ruta de residencia en Colombia».',
+      result: 'Commit 1b7127f. El correo de Visa M usa «Tu ruta de Visa M en Colombia» en asunto, encabezado e intro, sin tocar los correos de residencia ES/EN.',
+      risk: 'Medio', approvalLabel: 'Aprobado por Alejo', commit: '1b7127f', repo: 'Visa-de-Pensionado---Checklist-de-Documentos'
+    },
+    {
+      id: '20261221-1843-001', status: 'done', timeLabel: '00:43',
+      createdLabel: '00:43 · 22 dic', closedLabel: '00:47 · 22 dic',
+      from: 'Mercados', to: 'Soporte',
+      request: 'Agregar formId visa-m-colombia-ruta a ALLOWED_ROUTE_FORM_IDS en leadsCapture',
+      context: 'La landing /visa-m-colombia/ ya tenía su formulario de ruta. El backend todavía no reconocía su formId.',
+      result: 'Commit aad46ef. leadsCapture acepta visa-m-colombia-ruta y el correo de ruta sale para el perfil pensionado: sent y already_sent en producción. Solo leadsCapture quedó ACTIVE.',
+      risk: 'Medio', approvalLabel: 'Aprobado por Alejo', commit: 'aad46ef', repo: 'Visa-de-Pensionado---Checklist-de-Documentos'
+    },
+    {
+      id: '20261221-1746-001', status: 'done', timeLabel: '23:46 · 21 dic',
+      createdLabel: '23:46 · 21 dic', closedLabel: '00:27 · 22 dic',
+      from: 'Mercados', to: 'Soporte',
+      request: 'Agregar meta.route.aviso y soporte lang=en a sendRouteEmail',
+      context: 'La landing de residencia ya enviaba la ruta por correo. Faltaban el aviso de los seis meses y el envío en inglés.',
+      result: 'Commit 938955d en SOFI-Dev. sendRouteEmail y leadsCapture aceptan el formulario colombian-residency-ruta, el correo sale en inglés y el aviso se ve en texto y HTML. Probado en producción con sent y already_sent.',
+      risk: 'Medio', approvalLabel: 'Aprobado por Alejo', commit: '938955d', repo: 'Visa-de-Pensionado---Checklist-de-Documentos'
+    }
+  ];
+
+  /* ============================================================
+     ESTADO
+     ============================================================ */
+  var STORAGE_DEC = 'loop-demo-decisions-v1';
+  var STORAGE_HO = 'loop-demo-handoffs-v1';
+
+  var state = {
+    view: 'conversaciones',
+    conversation: 'ads',
+    outcomeFilter: 'Todos',
+    openPreview: null,
+    decisionFilter: 'all',
+    handoffFilter: 'all',
+    handoff: '20261222-2324-001',
+    rejectOpen: false,
+    decisions: clone(DECISIONS_INITIAL),
+    handoffs: clone(HANDOFFS_INITIAL)
+  };
+
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+  function $(id) { return document.getElementById(id); }
+  function esc(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function revealOnNarrow(el) {
+    if (!el || !window.matchMedia('(max-width: 900px)').matches) return;
+    var rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight || rect.bottom < 0) {
+      el.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+  }
+
+  function loadState() {
+    try {
+      var savedDec = JSON.parse(localStorage.getItem(STORAGE_DEC) || '{}');
+      state.decisions.forEach(function (d) {
+        if (savedDec[d.id]) {
+          d.status = 'decided';
+          d.decision = savedDec[d.id].decision;
+          d.detail = savedDec[d.id].detail || '';
+          d.decidedMeta = savedDec[d.id].decidedMeta || 'Decidido por ti · ahora';
+          d.tone = savedDec[d.id].tone || 'ok';
+        }
+      });
+    } catch (e) {}
+    try {
+      var savedHo = JSON.parse(localStorage.getItem(STORAGE_HO) || '{}');
+      state.handoffs.forEach(function (h) {
+        if (savedHo[h.id]) {
+          h.status = savedHo[h.id].status;
+          h.result = savedHo[h.id].result || h.result;
+          h.approvalLabel = savedHo[h.id].approvalLabel || h.approvalLabel;
+          h.closedLabel = savedHo[h.id].closedLabel || h.closedLabel;
+          h.rejectReason = savedHo[h.id].rejectReason || '';
+        }
+      });
+    } catch (e) {}
+  }
+  function saveDecisions() {
+    var out = {};
+    state.decisions.forEach(function (d) {
+      if (d.decidedMeta) {
+        out[d.id] = { decision: d.decision, detail: d.detail, decidedMeta: d.decidedMeta, tone: d.tone || 'ok' };
+      }
+    });
+    try { localStorage.setItem(STORAGE_DEC, JSON.stringify(out)); } catch (e) {}
+  }
+  function saveHandoffs() {
+    var out = {};
+    state.handoffs.forEach(function (h) {
+      if (h.changedByUser) {
+        out[h.id] = { status: h.status, result: h.result, approvalLabel: h.approvalLabel, closedLabel: h.closedLabel, rejectReason: h.rejectReason || '' };
+      }
+    });
+    try { localStorage.setItem(STORAGE_HO, JSON.stringify(out)); } catch (e) {}
+  }
+
+  /* ============================================================
+     NAVEGACIÓN
+     ============================================================ */
+  var VIEW_TITLES = {
+    conversaciones: 'Conversaciones',
+    outcomes: 'Outcomes',
+    decisiones: 'Decisiones',
+    handoffs: 'Handoffs'
+  };
+
+  function showView(view) {
+    if (!VIEW_TITLES[view]) view = 'conversaciones';
+    state.view = view;
+    document.querySelectorAll('.view').forEach(function (sec) {
+      sec.hidden = sec.getAttribute('data-view') !== view;
+    });
+    document.querySelectorAll('.nav-item').forEach(function (link) {
+      if (link.getAttribute('data-nav') === view) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    $('crumb').textContent = VIEW_TITLES[view];
+    document.title = VIEW_TITLES[view] + ' — Loop · alejomoreno.ai';
+  }
+
+  function onHashChange() {
+    var view = (location.hash || '#conversaciones').replace('#', '');
+    showView(view);
+  }
+
+  /* ============================================================
+     CONVERSACIONES
+     ============================================================ */
+  function renderConversations() {
+    var working = CONVERSATIONS.filter(function (c) { return c.status === 'working'; }).length;
+    var turns = CONVERSATIONS.reduce(function (acc, c) { return acc + c.turns; }, 0);
+    var withObj = CONVERSATIONS.filter(function (c) { return c.objectives.length > 0; }).length;
+    $('conv-stats').innerHTML =
+      '<div><span class="stat-label">Conversaciones</span><strong>' + CONVERSATIONS.length + '</strong></div>' +
+      '<div><span class="stat-label">Trabajando ahora</span><strong>' + working + '</strong></div>' +
+      '<div><span class="stat-label">Turnos hoy</span><strong>' + turns + '</strong></div>' +
+      '<div><span class="stat-label">Con objetivos</span><strong>' + withObj + '</strong></div>';
+
+    $('conv-list').innerHTML = CONVERSATIONS.map(function (c) {
+      var pressed = c.id === state.conversation;
+      return '<button type="button" class="conv-item" data-conv="' + c.id + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' +
+        '<span class="conv-top">' +
+          '<span class="conv-status" data-status="' + c.status + '"><span class="dot"></span>' + esc(c.statusLabel) + '</span>' +
+          '<span class="conv-turns">' + c.turns + ' turnos hoy</span>' +
+        '</span>' +
+        '<span class="conv-name">' + esc(c.name) + '</span>' +
+        '<span class="conv-role">' + esc(c.role) + '</span>' +
+      '</button>';
+    }).join('');
+
+    renderConversationDetail();
+  }
+
+  function renderConversationDetail() {
+    var c = CONVERSATIONS.filter(function (x) { return x.id === state.conversation; })[0] || CONVERSATIONS[0];
+    var objectivesHtml = c.objectives.length
+      ? '<ul class="obj-list">' + c.objectives.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>'
+      : '<p class="empty-objectives">Sin objetivos</p>';
+    var todayHtml = c.today.map(function (t) {
+      return '<li><span class="today-time">' + esc(t.time) + '</span><span>' + esc(t.text) + '</span></li>';
+    }).join('');
+    var handoffsText = c.received + (c.received === 1 ? ' recibido' : ' recibidos') + ' · ' + c.sent + (c.sent === 1 ? ' enviado' : ' enviados');
+    $('conv-detail').innerHTML =
+      '<div class="detail-head"><span>Ficha de la conversación</span><span>' + c.turns + ' turnos hoy</span></div>' +
+      '<p class="detail-role">' + esc(c.role) + '</p>' +
+      '<h2>' + esc(c.name) + '</h2>' +
+      '<span class="status-pill" data-status="' + c.status + '"><span class="live-dot" aria-hidden="true" style="width:6px;height:6px;background:currentColor"></span>' + esc(c.statusLabel) + '</span>' +
+      '<div class="detail-block">' +
+        '<p class="detail-label">Objetivos</p>' + objectivesHtml +
+      '</div>' +
+      '<div class="detail-block">' +
+        '<p class="detail-label">Hoy</p>' +
+        '<ul class="today-list">' + todayHtml + '</ul>' +
+      '</div>' +
+      '<dl class="detail-stats">' +
+        '<div><dt>Turnos hoy</dt><dd>' + c.turns + '</dd></div>' +
+        '<div><dt>Handoffs</dt><dd class="small">' + handoffsText + '</dd></div>' +
+        '<div><dt>Última actividad</dt><dd class="small">' + esc(c.last) + '</dd></div>' +
+      '</dl>';
+  }
+
+  /* ============================================================
+     OUTCOMES
+     ============================================================ */
+  function outcomeTypes() {
+    var order = ['Todos', 'Estudios', 'Páginas', 'Campañas', 'Contenido'];
+    var map = { 'Estudios': 'Estudio', 'Páginas': 'Página', 'Campañas': 'Campaña', 'Contenido': 'Contenido' };
+    return order.map(function (label) {
+      var count = label === 'Todos' ? OUTCOMES.length : OUTCOMES.filter(function (o) { return o.type === map[label]; }).length;
+      return { label: label, count: count, value: label === 'Todos' ? 'Todos' : map[label] };
+    });
+  }
+
+  function renderOutcomes() {
+    var chips = outcomeTypes();
+    $('outcome-chips').innerHTML = chips.map(function (c) {
+      return '<button type="button" class="chip" data-outcome-filter="' + c.value + '" aria-pressed="' + (state.outcomeFilter === c.value ? 'true' : 'false') + '">' +
+        esc(c.label) + ' <span class="n">' + c.count + '</span></button>';
+    }).join('');
+
+    var list = OUTCOMES.filter(function (o) {
+      return state.outcomeFilter === 'Todos' || o.type === state.outcomeFilter;
+    });
+
+    $('outcome-list').innerHTML = list.map(function (o, idx) {
+      var key = o.date + '|' + o.type + '|' + o.title;
+      var action;
+      if (o.url) {
+        var label = o.type === 'Estudio' ? 'Ver estudio' : o.type === 'Página' ? 'Ver página' : 'Leer';
+        action = '<a class="link-out" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + label + ' ↗</a>';
+      } else {
+        var open = state.openPreview === key;
+        action = '<button type="button" class="preview-btn" data-preview="' + esc(key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="chev" aria-hidden="true">›</span> ' + (open ? 'Cerrar preview' : 'Ver preview') + '</button>';
+      }
+      var preview = '';
+      if (o.campaign) {
+        preview = renderCampaignPreview(o.campaign, key);
+      }
+      return '<li class="outcome" data-outcome-item="' + idx + '">' +
+        '<div class="outcome-row">' +
+          '<span class="outcome-date">' + esc(o.date) + '</span>' +
+          '<span class="outcome-type" data-type="' + esc(o.type) + '"><span class="dot"></span>' + esc(o.type) + '</span>' +
+          '<div><h3 class="outcome-title">' + esc(o.title) + '</h3><p class="outcome-summary">' + esc(o.summary) + '</p></div>' +
+          '<div class="outcome-action">' + action + '</div>' +
+        '</div>' +
+        preview +
+      '</li>';
+    }).join('');
+  }
+
+  function renderCampaignPreview(c, key) {
+    var open = state.openPreview === key;
+    var grid = [
+      ['ID', c.id], ['Estado', c.status], ['Presupuesto', c.budget], ['Puja', c.bid],
+      ['Geo', c.geo], ['Keywords', c.keywords], ['Anuncios', c.ads], ['Policy', c.policy]
+    ].map(function (row) {
+      return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+    }).join('');
+
+    var right = '';
+    if (c.adPreview) {
+      right = '<div><p class="cp-label">Vista previa del anuncio</p>' +
+        '<div class="ad-preview">' +
+          '<span class="ad-tag">Anuncio</span>' +
+          '<div class="ad-url">' + esc(c.adPreview.url) + '</div>' +
+          '<div class="ad-title">' + esc(c.adPreview.title) + '</div>' +
+          '<div class="ad-desc">' + esc(c.adPreview.desc) + '</div>' +
+        '</div>' +
+        '<p class="cp-note">' + esc(c.note) + '</p></div>';
+    } else if (c.metrics) {
+      right = '<div><p class="cp-label">Últimos datos</p>' +
+        '<dl class="cp-metrics">' + c.metrics.map(function (m) {
+          return '<div><dt>' + esc(m.label) + '</dt><dd>' + esc(m.value) + '</dd></div>';
+        }).join('') + '</dl>' +
+        '<p class="cp-note">' + esc(c.note) + '</p></div>';
+    } else {
+      right = '<div><p class="cp-label">Vista previa</p><p class="cp-note" style="margin-top:0">' + esc(c.note) + '</p></div>';
+    }
+
+    return '<div class="campaign-preview" data-preview-panel="' + esc(key) + '"' + (open ? '' : ' hidden') + '>' +
+      '<div><p class="cp-label">Ficha de campaña</p><dl class="cp-grid">' + grid + '</dl></div>' +
+      right +
+    '</div>';
+  }
+
+  /* ============================================================
+     DECISIONES
+     ============================================================ */
+  function decisionCounts() {
+    var pending = state.decisions.filter(function (d) { return d.status === 'pending'; }).length;
+    return { pending: pending, decided: state.decisions.length - pending, total: state.decisions.length };
+  }
+
+  function renderDecisions() {
+    var counts = decisionCounts();
+    var filters = [
+      { key: 'all', label: 'Todas', n: counts.total },
+      { key: 'pending', label: 'Pendientes', n: counts.pending },
+      { key: 'decided', label: 'Decididas', n: counts.decided }
+    ];
+    $('decision-chips').innerHTML = filters.map(function (f) {
+      return '<button type="button" class="chip" data-decision-filter="' + f.key + '" aria-pressed="' + (state.decisionFilter === f.key ? 'true' : 'false') + '">' +
+        f.label + ' <span class="n">' + f.n + '</span></button>';
+    }).join('');
+
+    var list = state.decisions.filter(function (d) {
+      if (state.decisionFilter === 'pending') return d.status === 'pending';
+      if (state.decisionFilter === 'decided') return d.status === 'decided';
+      return true;
+    });
+
+    $('decision-list').innerHTML = list.map(function (d) {
+      var side = '<div class="decision-side">' +
+        '<span class="decision-date">' + esc(d.date) + (d.time ? ' · ' + esc(d.time) : '') + '</span>' +
+        (d.status === 'pending'
+          ? '<span class="status-stamp" data-tone="pending"><span class="dot"></span>Pendiente</span>'
+          : '<span class="status-stamp" data-tone="' + (d.tone || 'ok') + '"><span class="dot"></span>Decidida</span>') +
+        '</div>';
+
+      var body = '<div>' +
+        '<h3 class="decision-title">' + esc(d.title) + '</h3>' +
+        '<p class="decision-context">' + esc(d.context) + '</p>' +
+        '<p class="decision-source">Propone: <b>' + esc(d.source) + '</b></p>';
+
+      if (d.status === 'pending') {
+        body += '<div class="decision-actions">' + d.options.map(function (opt, i) {
+          return '<button type="button" class="btn ' + (i === 0 ? 'btn-primary' : 'btn-ghost') + '" data-decide="' + esc(d.id) + '" data-option="' + esc(opt) + '">' + esc(opt) + '</button>';
+        }).join('') + '</div>';
+      } else {
+        body += '<div class="decision-result" data-tone="' + (d.tone || 'ok') + '">' +
+          '<p class="res-label">Decisión tomada</p>' +
+          '<p class="res-value">' + esc(d.decision) + '</p>' +
+          (d.detail ? '<p class="res-detail">' + esc(d.detail) + '</p>' : '') +
+          '<p class="res-meta">' + esc(d.decidedMeta || ('Decidido por ti · ' + d.date + (d.time ? ' · ' + d.time : ''))) + '</p>' +
+        '</div>';
+      }
+      body += '</div>';
+      return '<li class="decision">' + side + body + '</li>';
+    }).join('');
+
+    updateNavCounts();
+  }
+
+  function decide(id, option) {
+    var d = state.decisions.filter(function (x) { return x.id === id; })[0];
+    if (!d || d.status !== 'pending') return;
+    d.status = 'decided';
+    d.decision = option;
+    d.detail = '';
+    d.decidedMeta = 'Decidido por ti · ahora';
+    d.tone = option.indexOf('Dejar') === 0 || option === 'Posponer' || option === 'Mantener en local' ? 'no' : 'ok';
+    saveDecisions();
+    var notice = $('decision-notice');
+    notice.hidden = false;
+    notice.setAttribute('data-tone', d.tone);
+    notice.textContent = 'Decisión registrada: ' + option + '.';
+    renderDecisions();
+  }
+
+  /* ============================================================
+     HANDOFFS
+     ============================================================ */
+  var STATUS_LABEL = {
+    done: 'Cerrado',
+    needs_approval: 'Necesita tu firma',
+    dispatched: 'En curso',
+    blocked: 'Rechazado'
+  };
+
+  function handoffCounts() {
+    return {
+      all: state.handoffs.length,
+      needs: state.handoffs.filter(function (h) { return h.status === 'needs_approval'; }).length,
+      active: state.handoffs.filter(function (h) { return h.status === 'dispatched'; }).length,
+      resolved: state.handoffs.filter(function (h) { return h.status === 'done' || h.status === 'blocked'; }).length
+    };
+  }
+
+  function renderHandoffs() {
+    var counts = handoffCounts();
+    var filters = [
+      { key: 'all', label: 'Todos', n: counts.all },
+      { key: 'needs', label: 'Necesitan tu firma', n: counts.needs },
+      { key: 'active', label: 'En curso', n: counts.active },
+      { key: 'resolved', label: 'Resueltos', n: counts.resolved }
+    ];
+    $('handoff-chips').innerHTML = filters.map(function (f) {
+      return '<button type="button" class="chip" data-handoff-filter="' + f.key + '" aria-pressed="' + (state.handoffFilter === f.key ? 'true' : 'false') + '">' +
+        f.label + ' <span class="n">' + f.n + '</span></button>';
+    }).join('');
+
+    var list = state.handoffs.filter(function (h) {
+      if (state.handoffFilter === 'needs') return h.status === 'needs_approval';
+      if (state.handoffFilter === 'active') return h.status === 'dispatched';
+      if (state.handoffFilter === 'resolved') return h.status === 'done' || h.status === 'blocked';
+      return true;
+    });
+
+    if (list.length && !list.some(function (h) { return h.id === state.handoff; })) {
+      state.handoff = list[0].id;
+      state.rejectOpen = false;
+    }
+
+    $('handoff-list').innerHTML = list.map(function (h) {
+      var pressed = h.id === state.handoff;
+      return '<li><button type="button" class="handoff-item" data-handoff="' + esc(h.id) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' +
+        '<span class="ho-top">' +
+          '<span class="ho-time">' + esc(h.timeLabel) + '</span>' +
+          '<span class="ho-route">' + esc(h.from) + ' <span class="arr">→</span> ' + esc(h.to) + '</span>' +
+          '<span class="ho-state" data-status="' + h.status + '"><span class="dot"></span>' + STATUS_LABEL[h.status] + '</span>' +
+        '</span>' +
+        '<span class="ho-title">' + esc(h.request) + '</span>' +
+      '</button></li>';
+    }).join('');
+
+    renderHandoffDetail();
+    updateNavCounts();
+  }
+
+  function renderHandoffDetail() {
+    var h = state.handoffs.filter(function (x) { return x.id === state.handoff; })[0];
+    var wrap = $('handoff-detail');
+    if (!h) {
+      wrap.innerHTML = '<div class="letter-head"><span class="letter-folio">Handoff</span></div><p class="letter-context">No hay handoffs en este filtro.</p>';
+      return;
+    }
+    var statusTone = h.status === 'needs_approval' ? 'pending' : h.status === 'blocked' ? 'no' : 'ok';
+    var statusHtml = '<span class="status-stamp" data-tone="' + statusTone + '"><span class="dot"></span>' + STATUS_LABEL[h.status] + '</span>';
+
+    var blocks = '';
+
+    if (h.acceptance && h.status === 'needs_approval') {
+      blocks += '<div class="letter-block"><p class="letter-label">Criterio de aceptación</p><ul class="acceptance">' +
+        h.acceptance.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+    }
+
+    if (h.result) {
+      blocks += '<div class="letter-block"><p class="letter-label">Resultado</p><p>' + esc(h.result) + '</p></div>';
+    }
+
+    var meta = '<dl class="letter-meta">' +
+      '<div><dt>Traspaso</dt><dd class="mono">' + esc(h.id) + '</dd></div>' +
+      '<div><dt>Firma</dt><dd>' + esc(h.approvalLabel) + '</dd></div>' +
+      '<div><dt>Riesgo</dt><dd>' + esc(h.risk) + '</dd></div>' +
+      '<div><dt>Commit</dt><dd class="mono">' + esc(h.commit) + '</dd></div>' +
+      '<div><dt>Creado</dt><dd class="mono">' + esc(h.createdLabel) + '</dd></div>' +
+      '<div><dt>Cerrado</dt><dd class="mono">' + esc(h.closedLabel) + '</dd></div>' +
+    '</dl>';
+
+    var actions = '';
+    if (h.status === 'needs_approval') {
+      actions = '<div class="ho-actions">' +
+        '<button type="button" class="btn btn-primary" data-ho-approve="' + esc(h.id) + '">Aprobar y enviar</button>' +
+        '<button type="button" class="btn btn-danger" data-ho-reject="' + esc(h.id) + '">Rechazar</button>' +
+      '</div>';
+      if (state.rejectOpen) {
+        actions += '<div class="reject-form">' +
+          '<label for="reject-reason">Motivo del rechazo</label>' +
+          '<textarea id="reject-reason" placeholder="Explica brevemente por qué se rechaza."></textarea>' +
+          '<div class="reject-buttons">' +
+            '<button type="button" class="btn btn-danger" data-ho-confirm-reject="' + esc(h.id) + '">Confirmar rechazo</button>' +
+            '<button type="button" class="btn btn-ghost" data-ho-cancel-reject>Cancelar</button>' +
+          '</div>' +
+        '</div>';
+      }
+    }
+
+    wrap.innerHTML =
+      '<div class="letter-head"><span class="letter-folio">Handoff · ' + esc(h.id) + '</span>' + statusHtml + '</div>' +
+      '<p class="letter-route"><b>' + esc(h.from) + '</b> <span class="arr">→</span> <b>' + esc(h.to) + '</b></p>' +
+      '<h3 class="letter-title">' + esc(h.request) + '</h3>' +
+      '<p class="letter-context">' + esc(h.context) + '</p>' +
+      blocks +
+      meta +
+      actions;
+  }
+
+  function approveHandoff(id) {
+    var h = state.handoffs.filter(function (x) { return x.id === id; })[0];
+    if (!h || h.status !== 'needs_approval') return;
+    h.status = 'dispatched';
+    h.approvalLabel = 'Aprobado por ti · ahora';
+    h.result = 'Aprobado por ti y enviado a ' + h.to + ' · ahora.';
+    h.changedByUser = true;
+    state.rejectOpen = false;
+    saveHandoffs();
+    var notice = $('handoff-notice');
+    notice.hidden = false;
+    notice.setAttribute('data-tone', 'ok');
+    notice.textContent = 'Handoff aprobado y enviado a ' + h.to + '.';
+    renderHandoffs();
+  }
+
+  function rejectHandoff(id, reason) {
+    var h = state.handoffs.filter(function (x) { return x.id === id; })[0];
+    if (!h || h.status !== 'needs_approval') return;
+    h.status = 'blocked';
+    h.approvalLabel = 'Rechazado por ti · ahora';
+    h.rejectReason = reason || 'Sin motivo indicado.';
+    h.result = 'Rechazado por ti: ' + h.rejectReason;
+    h.changedByUser = true;
+    state.rejectOpen = false;
+    saveHandoffs();
+    var notice = $('handoff-notice');
+    notice.hidden = false;
+    notice.setAttribute('data-tone', 'no');
+    notice.textContent = 'Handoff rechazado. ' + h.from + ' no lo enviará a ' + h.to + '.';
+    renderHandoffs();
+  }
+
+  function updateNavCounts() {
+    var dc = decisionCounts();
+    var hc = handoffCounts();
+    var decCount = $('nav-count-dec');
+    var hoCount = $('nav-count-ho');
+    decCount.textContent = dc.pending;
+    decCount.setAttribute('data-alert', dc.pending > 0 ? 'true' : 'false');
+    hoCount.textContent = hc.needs;
+    hoCount.setAttribute('data-alert', hc.needs > 0 ? 'true' : 'false');
+  }
+
+  /* ============================================================
+     EVENTOS
+     ============================================================ */
+  document.addEventListener('click', function (event) {
+    var t = event.target;
+    var convBtn = t.closest('[data-conv]');
+    if (convBtn) {
+      state.conversation = convBtn.getAttribute('data-conv');
+      renderConversations();
+      revealOnNarrow($('conv-detail'));
+      return;
+    }
+    var outChip = t.closest('[data-outcome-filter]');
+    if (outChip) {
+      state.outcomeFilter = outChip.getAttribute('data-outcome-filter');
+      state.openPreview = null;
+      renderOutcomes();
+      return;
+    }
+    var prevBtn = t.closest('[data-preview]');
+    if (prevBtn) {
+      var key = prevBtn.getAttribute('data-preview');
+      state.openPreview = state.openPreview === key ? null : key;
+      renderOutcomes();
+      return;
+    }
+    var decChip = t.closest('[data-decision-filter]');
+    if (decChip) {
+      state.decisionFilter = decChip.getAttribute('data-decision-filter');
+      renderDecisions();
+      return;
+    }
+    var decideBtn = t.closest('[data-decide]');
+    if (decideBtn) {
+      decide(decideBtn.getAttribute('data-decide'), decideBtn.getAttribute('data-option'));
+      return;
+    }
+    var hoChip = t.closest('[data-handoff-filter]');
+    if (hoChip) {
+      state.handoffFilter = hoChip.getAttribute('data-handoff-filter');
+      state.rejectOpen = false;
+      renderHandoffs();
+      return;
+    }
+    var hoItem = t.closest('[data-handoff]');
+    if (hoItem) {
+      state.handoff = hoItem.getAttribute('data-handoff');
+      state.rejectOpen = false;
+      renderHandoffs();
+      revealOnNarrow($('handoff-detail'));
+      return;
+    }
+    var approveBtn = t.closest('[data-ho-approve]');
+    if (approveBtn) {
+      approveHandoff(approveBtn.getAttribute('data-ho-approve'));
+      return;
+    }
+    var rejectBtn = t.closest('[data-ho-reject]');
+    if (rejectBtn) {
+      state.rejectOpen = true;
+      renderHandoffs();
+      var ta = $('reject-reason');
+      if (ta) ta.focus();
+      return;
+    }
+    var cancelReject = t.closest('[data-ho-cancel-reject]');
+    if (cancelReject) {
+      state.rejectOpen = false;
+      renderHandoffs();
+      return;
+    }
+    var confirmReject = t.closest('[data-ho-confirm-reject]');
+    if (confirmReject) {
+      var ta2 = $('reject-reason');
+      rejectHandoff(confirmReject.getAttribute('data-ho-confirm-reject'), ta2 ? ta2.value.trim() : '');
+      return;
+    }
+    var reset = t.closest('#reset-demo');
+    if (reset) {
+      try {
+        localStorage.removeItem(STORAGE_DEC);
+        localStorage.removeItem(STORAGE_HO);
+      } catch (e) {}
+      state.decisions = clone(DECISIONS_INITIAL);
+      state.handoffs = clone(HANDOFFS_INITIAL);
+      state.decisionFilter = 'all';
+      state.handoffFilter = 'all';
+      state.outcomeFilter = 'Todos';
+      state.openPreview = null;
+      state.rejectOpen = false;
+      $('decision-notice').hidden = true;
+      $('handoff-notice').hidden = true;
+      renderAll();
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    var active = document.activeElement;
+    if (!active) return;
+    var selector = null;
+    var list = null;
+    if (active.classList.contains('conv-item')) {
+      selector = '.conv-item';
+      list = active.parentElement.querySelectorAll(selector);
+    } else if (active.classList.contains('handoff-item')) {
+      selector = '.handoff-item';
+      list = document.querySelectorAll(selector);
+    } else {
+      return;
+    }
+    var arr = Array.prototype.slice.call(list);
+    var idx = arr.indexOf(active);
+    if (idx === -1) return;
+    event.preventDefault();
+    var next = arr[(idx + (event.key === 'ArrowDown' ? 1 : -1) + arr.length) % arr.length];
+    next.focus();
+    next.click();
+  });
+
+  function renderAll() {
+    renderConversations();
+    renderOutcomes();
+    renderDecisions();
+    renderHandoffs();
+    updateNavCounts();
+  }
+
+  loadState();
+  window.addEventListener('hashchange', onHashChange);
+  renderAll();
+  onHashChange();
+})();
+</script>
+</body>
+</html>
